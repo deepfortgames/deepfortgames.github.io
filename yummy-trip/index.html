@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yummy Trip · jeu de cuisine</title>
+<meta name="description" content="Yummy Trip : cuisine et sers dans 85 restaurants de 17 pays, du hot-dog à la grande table.">
+<link rel="icon" href="/assets/yummy-trip-icone.png">
+<style>@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(/assets/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(/assets/fredoka-700.woff2) format('woff2')}
+:root{--ink:#2B1A0E;--ink2:#6B5440;--paper:#FFF8EA;--card:#FFFFFF;--line:#EAD9B8;--mustard:#FFC43A;--ketchup:#D8412F;--deep:#0B1511;--green:#46A33F;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:#B4321F}a:hover{color:var(--ketchup)}
+header.top{background:var(--deep);color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 22px/1 Fredoka,system-ui,sans-serif}
+.brand img{height:44px;width:auto}
+nav.main{display:flex;gap:14px;flex-wrap:wrap}nav.main a{color:#F6E7C6;text-decoration:none;font-weight:600}nav.main a:hover{color:var(--mustard)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.15;margin:1.2em 0 .5em}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(22px,4vw,30px)}h3{font-size:20px}
+.hero{background:radial-gradient(ellipse at 50% 0%,#24402F,var(--deep) 70%);color:#fff;text-align:center;padding:40px 0 48px}
+.hero img.logo{max-width:min(360px,80vw);height:auto}
+.hero p{color:#F6E7C6;font-size:18px;max-width:640px;margin:10px auto 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 0 #EFD9AE}
+.game{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.game img.ico{width:120px;height:120px;border-radius:26px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+@media (max-width:560px){.game{grid-template-columns:1fr;text-align:center}.game img.ico{margin:0 auto}}
+.btn{display:inline-block;background:linear-gradient(#6CCB5A,var(--green));color:#fff;text-decoration:none;font:700 17px Fredoka,system-ui,sans-serif;padding:10px 20px;border-radius:14px;box-shadow:0 3px 0 #2B7A2A}
+.btn:hover{color:#fff;filter:brightness(1.05)}
+.btn.soon{background:#8C7A63;box-shadow:0 3px 0 #5E5040}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:16px 0}
+.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.banner{width:100%;height:auto;border-radius:16px;margin-top:8px}
+ul.feat{padding-left:1.2em}ul.feat li{margin:.25em 0}
+footer{margin-top:48px;background:#F3E6CB;color:var(--ink2);font-size:14px}
+footer .wrap{padding:20px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+mark.todo{background:#FFE58A;color:#5A3A00;padding:0 4px;border-radius:4px}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.langs a{display:inline-block;padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
+.langs a.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.policy section{margin-bottom:28px}.policy .upd{color:var(--ink2);font-size:14px}
+.policy p{margin:.5em 0}.policy p.b{margin:.2em 0 .2em .6em}
+[dir=rtl] .policy p.b{margin:.2em .6em .2em 0}
+.js .policy section.hide{display:none}
+.en-only{display:none}.lang-en .en-only{display:block}.lang-en .fr-only{display:none}
+.switch{font-size:14px}</style>
+<script>(function(){var en=/[?&]lang=en/.test(location.search)||(!/[?&]lang=fr/.test(location.search)&&!/^fr/i.test(navigator.language||''));if(en)document.documentElement.classList.add('lang-en');})();</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="56" height="44">Deepfort Games</a>
+  <nav class="main"><a href="/#jeux">Jeux · Games</a><a href="/yummy-trip/">Yummy Trip</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Yummy Trip</h1>
+  <img class="banner" src="/assets/yummy-trip-banniere.png" alt="Yummy Trip" width="1024" height="500">
+  <div class="fr-only">
+    <p>Yummy Trip, c’est un tour du monde de la cuisine, un resto à la fois. Tu démarres avec un petit chariot à hot-dogs au coin d’une rue de New York : les clients commandent, tu cuisines, tu sers… et plus tu vas vite, plus les pourboires tombent !</p>
+    <ul class="feat"><li>17 pays, 85 restaurants, du stand de rue à la grande table</li><li>30 niveaux par restaurant : défis chrono, rushs, niveaux détente</li><li>Améliore ta cuisine, tes ingrédients et ta déco</li><li>16 langues, se joue sans connexion</li></ul>
+    <p>Gratuit, avec des publicités et des achats intégrés facultatifs.</p>
+  </div>
+  <div class="en-only">
+    <p>Yummy Trip is a cooking trip around the world, one restaurant at a time. You start with a little hot dog cart on a New York street corner: customers order, you cook, you serve… and the faster you are, the bigger the tips!</p>
+    <ul class="feat"><li>17 countries, 85 restaurants, from street stall to fine dining</li><li>30 levels per restaurant: time challenges, rushes, chill levels</li><li>Upgrade your kitchen, ingredients and decor</li><li>16 languages, plays offline</li></ul>
+    <p>Free to play, with ads and optional in-app purchases.</p>
+  </div>
+  <p><span class="btn soon">Google Play · <span class="fr-only">bientôt</span><span class="en-only">coming soon</span></span></p>
+  <div class="shots"><img src="/assets/yt-fr_1_service.jpg" alt="Yummy Trip" loading="lazy" width="1920" height="1080"><img src="/assets/yt-fr_2_cuisines.jpg" alt="Yummy Trip" loading="lazy" width="1920" height="1080"><img src="/assets/yt-fr_3_restos.jpg" alt="Yummy Trip" loading="lazy" width="1920" height="1080"><img src="/assets/yt-fr_4_monde.jpg" alt="Yummy Trip" loading="lazy" width="1920" height="1080"><img src="/assets/yt-fr_5_ameliorations.jpg" alt="Yummy Trip" loading="lazy" width="1920" height="1080"><img src="/assets/yt-fr_6_bravo.jpg" alt="Yummy Trip" loading="lazy" width="1920" height="1080"></div>
+  <p><a href="/yummy-trip/confidentialite/"><span class="fr-only">Politique de confidentialité</span><span class="en-only">Privacy policy</span></a></p>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Deepfort Games · <mark class="todo">[À COMPLÉTER : forme juridique et adresse du siège]</mark></span>
+  <span><a href="/yummy-trip/confidentialite/">Confidentialité / Privacy</a> · <a href="/mentions-legales/">Mentions légales / Legal notice</a> · <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></span>
+</div></footer>
+</body>
+</html>
