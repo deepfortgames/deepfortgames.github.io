@@ -49,7 +49,7 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, logo: '/assets/tc-logo.webp',
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp',
     genre: T('Tower defense', 'Tower defense'),
     line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
 ];
@@ -187,7 +187,6 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .game footer{background:rgba(25,22,20,.92);border-top:0}
 /* carte Turncore sur l'accueil */
 .gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
-.tcc .hd .lg{width:auto;height:58px;border-radius:0}.tcc .gn{color:var(--mu);font-size:13.5px;font-weight:600}
 /* page Turncore : ambiance du jeu seulement (le jeu n'est pas figé) : forge, laiton, braises, bandeaux rouges, boutons or, Barlow Semi Condensed */
 .tcg body{position:relative;min-height:100vh;background:#1E120C;color:#FFF7EA}
 .tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% 115%,#FF8A2A 0%,#C9461A 22%,#6A2412 45%,rgba(42,22,14,0) 70%),radial-gradient(60% 50% at 85% 10%,rgba(217,165,75,.28),transparent 70%),radial-gradient(50% 40% at 8% 30%,rgba(201,57,43,.35),transparent 70%),linear-gradient(#2E1B12,#1E120C 60%)}
@@ -206,13 +205,14 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tcg .gh{align-items:center}
 .tcg .gh .txt{border-radius:22px;background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
 .tcg .gh .txt p{color:#E9D6BB}
-.tclogo{display:block;width:min(430px,100%);height:auto;margin:-6px 0 0 -8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.tcname{display:flex;align-items:center;gap:18px}.tcname img{width:96px;height:96px;border-radius:24px;border:2px solid #8A5418;box-shadow:0 4px 0 #170C08,0 10px 20px rgba(0,0,0,.4)}
+.tcname h1{margin:0;font-size:clamp(44px,6vw,68px);line-height:1;text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(#FFF1B8 10%,#FFC43A 50%,#E8781E 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #5A2C08) drop-shadow(0 8px 12px rgba(0,0,0,.4))}
 .tctag{display:inline-block;margin-bottom:12px;padding:7px 14px 6px;border-radius:99px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 3px 0 #5A2C08,inset 0 2px 0 rgba(255,250,220,.6)}
 .core{position:relative;justify-self:center;width:min(330px,80%);aspect-ratio:1}
 .core svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));animation:spin 30s linear infinite}
 .core i{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF6C8,#FFC43A 30%,#F07A12 65%,#8A3A08);border:6px solid #C9802A;box-shadow:0 0 0 4px #5A2C08,0 0 40px 10px rgba(255,160,40,.55),inset 0 -8px 16px rgba(120,40,0,.5);animation:beat 1.8s ease-in-out infinite}
 @keyframes beat{50%{box-shadow:0 0 0 4px #5A2C08,0 0 70px 22px rgba(255,170,50,.8),inset 0 -8px 16px rgba(120,40,0,.5)}}
-@media (max-width:860px){.tclogo{margin:0 auto}.core{width:200px;order:1;margin:6px 0 14px}}
+@media (max-width:860px){.tcname{justify-content:center}.tcname img{width:72px;height:72px;border-radius:18px}.core{width:200px;order:1;margin:6px 0 14px}}
 .tcg .stats{grid-template-columns:repeat(3,1fr)}
 .tcg .stat{text-align:left;display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
 .tcg .stat svg{flex:none;width:46px;height:46px}
@@ -361,8 +361,7 @@ const gameCard = g => g.statut === 'sorti'
   : g.page ? `<a class="gc card tcc" href="/${g.id}/">
       <div class="cover"><div class="tccover" aria-hidden="true">${gear(12, 14, 'width:55%;left:-14%;top:-30%;--d:50s')}${gear(10, 12, 'width:42%;right:-10%;bottom:-28%;--d:36s', 'gr r')}<div class="core">${gear(14, 22, '', '')}<i></i></div></div><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
       <div class="body">
-        <div class="hd"><img class="lg" src="${g.logo}" alt="${esc(g.name)}" width="640" height="244"></div>
-        <small class="gn">${g.genre}</small>
+        <div class="hd"><img src="${g.icon}" alt="" width="52" height="52"><div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
         <p class="mu">${g.line}</p>
         <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
       </div>
@@ -455,7 +454,7 @@ write('index.html', page({
   <section class="gh">
     <div class="txt">
       <span class="tctag bsc">${T('En fabrication', 'In the works')}</span>
-      <img class="tclogo" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244">
+      <div class="tcname"><img src="/assets/tc-icon.webp" alt="" width="96" height="96"><h1 class="bsc" translate="no">Turncore</h1></div>
       <p>${T('Le prochain jeu du studio : un tower defense plein de fracas, d’engrenages et d’étincelles. Prépare tes défenses, la Forge s’allume bientôt.', 'The studio’s next game: a tower defense full of clatter, gears and sparks. Get your defenses ready, the Forge lights up soon.')}</p>
       ${stores()}
     </div>
