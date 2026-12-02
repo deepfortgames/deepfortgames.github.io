@@ -104,7 +104,20 @@ main{padding:28px 0 20px}
 .doc p{margin:.55em 0;color:rgba(255,255,255,.88)}.doc p.b{margin:.3em 0 .3em .8em}
 [dir=rtl] .doc p.b{margin:.3em .8em .3em 0}
 .doc .upd{color:var(--mu);font-size:14px}
-.doc a{color:#FFD08A}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:10px;font:600 15px/1.2 var(--ff);color:#fff;cursor:pointer;padding:11px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.chip:hover{background:rgba(255,255,255,.2)}.chip.on{background:#fff;color:#0B1B2E}
+.chip img{width:28px;height:28px;border-radius:8px}
+.ans{margin-top:16px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.sf{display:grid;gap:14px;margin-top:10px}
+.sf label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.sf input,.sf textarea{font:16px/1.4 var(--ff);color:#fff;padding:12px 14px;border-radius:14px;border:0;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);width:100%}
+.sf input:focus,.sf textarea:focus{outline:2px solid #FFD08A;outline-offset:1px}
+.sf .btn{justify-self:start;border:0;cursor:pointer}.sf .btn:disabled{opacity:.6}
+.sf .small{font-size:13.5px;color:var(--mu);margin:0}.sf .status{margin:0;font-weight:600;min-height:1.2em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+[hidden]{display:none!important}
+.doc a{color:#FFD08A;overflow-wrap:anywhere}
 @media (max-width:640px){.doc{padding:28px 20px 30px}}
 .langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
 .langs a{display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-decoration:none;color:#fff;font-size:14px;font-weight:600}
@@ -132,19 +145,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <nav class="langs" aria-label="Langue / Language"><a href="#fr" lang="fr">Français</a><a href="#en" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#pt" lang="pt">Português (Brasil)</a><a href="#de" lang="de">Deutsch</a><a href="#it" lang="it">Italiano</a><a href="#nl" lang="nl">Nederlands</a><a href="#pl" lang="pl">Polski</a><a href="#tr" lang="tr">Türkçe</a><a href="#ru" lang="ru">Русский</a><a href="#ar" lang="ar">العربية</a><a href="#hi" lang="hi">हिन्दी</a><a href="#id" lang="id">Bahasa Indonesia</a><a href="#ja" lang="ja">日本語</a><a href="#ko" lang="ko">한국어</a><a href="#zh" lang="zh">中文（简体）</a></nav>
   <section id="fr" lang="fr" dir="ltr">
   <h1>Politique de confidentialité de Yummy Trip</h1>
-  <p class="upd">Dernière mise à jour : 1er décembre 2026</p>
+  <p class="upd">Dernière mise à jour : 2 décembre 2026</p>
   <h2>Qui sommes-nous ?</h2>
-  <p>Yummy Trip est un jeu édité par Deepfort Games. Pour toute question : <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip est un jeu édité par Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Pour toute question : <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>L’essentiel</h2>
-  <p class="b">• Pas de compte ni d’inscription. Deepfort Games n’a pas de serveur pour le jeu et ne reçoit aucune donnée personnelle.</p>
+  <p class="b">• Pas de compte ni d’inscription. Deepfort Games n’a pas de serveur pour le jeu et ne reçoit aucune donnée personnelle, sauf si tu nous écris.</p>
   <p class="b">• Ta progression reste sur ton téléphone.</p>
   <p class="b">• Le jeu est gratuit grâce à la publicité de Google AdMob, qui collecte certaines données (voir plus bas). Dans l’Espace économique européen, au Royaume-Uni et en Suisse, Google te demande ton choix au premier lancement.</p>
-  <p class="b">• Les achats passent par Google Play : nous ne voyons jamais tes informations de paiement.</p>
+  <p class="b">• Les achats passent par Google Play ou l’App Store : nous ne voyons jamais tes informations de paiement.</p>
   <h2>Données enregistrées sur ton téléphone</h2>
   <p>Le jeu enregistre sur ton appareil ta progression (pièces, toques d’or, étoiles, améliorations, nom d’enseigne que tu choisis), tes réglages (langue, son, musique), ton choix sur la publicité et la liste des achats déjà livrés. Ces données ne nous sont pas envoyées.</p>
   <p>Elles sont effacées si tu désinstalles le jeu ou si tu effaces ses données ; tu peux aussi tout remettre à zéro dans Réglages &gt; Effacer ma progression. Si la sauvegarde Android de ton compte Google est activée, Android peut sauvegarder ces données chez Google pour les remettre sur un nouveau téléphone ; cette sauvegarde est gérée par Google, pas par nous. Le nom d’enseigne reste sur ton téléphone : évite d’y mettre ton vrai nom.</p>
   <h2>Publicité (Google AdMob)</h2>
-  <p>Le jeu affiche des publicités fournies par Google AdMob (Google Ireland Limited dans l’Espace économique européen et en Suisse, Google LLC ailleurs) : de temps en temps une publicité plein écran entre deux niveaux (jamais pendant les 5 premières minutes de jeu, jamais après un échec, au plus une tous les 3 niveaux), et des vidéos bonus, uniquement quand tu choisis de les regarder.</p>
+  <p>Le jeu affiche des publicités fournies par Google AdMob (Google Ireland Limited dans l’Espace économique européen et en Suisse, Google LLC ailleurs) : de temps en temps une publicité plein écran entre deux niveaux (jamais pendant les 5 premières minutes de jeu, jamais après un échec, au plus une tous les 2 niveaux), et des vidéos bonus, uniquement quand tu choisis de les regarder.</p>
   <p>Pour cela, le kit publicitaire de Google intégré au jeu collecte et transmet à Google, de façon chiffrée : ton adresse IP (qui donne une localisation approximative), l’identifiant publicitaire Android et d’autres identifiants de l’appareil et de l’appli, tes interactions avec l’appli et les publicités (lancement, touches, vidéos vues) et des informations de diagnostic (performances de l’appli). Google utilise ces données pour afficher et mesurer les publicités, établir des statistiques et lutter contre la fraude, selon ses propres règles : <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> et <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Ton choix : dans l’Espace économique européen, au Royaume-Uni et en Suisse, le formulaire officiel de Google s’affiche au premier lancement. Si tu refuses, tu vois des publicités non personnalisées ou limitées. Tu peux changer d’avis à tout moment dans Réglages &gt; Confidentialité et pubs &gt; Gérer mes choix publicitaires. Partout, tu peux réinitialiser ou supprimer ton identifiant publicitaire dans les paramètres Android (rubrique Google &gt; Annonces, ou Confidentialité &gt; Annonces).</p>
   <p>L’achat « Sans pub » retire les publicités entre les niveaux. Les vidéos bonus restent disponibles si tu veux les regarder.</p>
@@ -154,6 +167,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>Sur iPhone, les achats sont payés avec le système d’achat intégré d’Apple (App Store), selon la politique de confidentialité d’Apple : nous ne voyons jamais tes informations de paiement.</p>
   <p>L’identifiant publicitaire de l’iPhone (IDFA) n’est utilisé par Google AdMob que si tu l’autorises dans la fenêtre « Autoriser le suivi » d’Apple. Tu peux changer d’avis à tout moment dans Réglages &gt; Confidentialité et sécurité &gt; Suivi. Sans autorisation, les pubs restent là mais ne sont pas personnalisées.</p>
   <p>Ta progression peut être incluse dans la sauvegarde iCloud de ton iPhone si elle est activée.</p>
+  <h2>Si tu nous écris</h2>
+  <p>Si tu nous contactes (formulaire « Aide et contact » de <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> ou e-mail), nous recevons ton adresse e-mail, ton message et, si tu viens du jeu, le nom du jeu, sa version, ton type de téléphone (Android ou iPhone) et un identifiant technique aléatoire créé par le jeu, qui ne permet pas de t’identifier. Le formulaire est transmis par le service Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), qui nous fait suivre le message par e-mail. Nous utilisons ces informations seulement pour te répondre (base : notre intérêt légitime à traiter ta demande) et les gardons au plus 3 ans après notre dernier échange.</p>
   <h2>Ce que nous ne faisons pas</h2>
   <p class="b">• Pas de compte, pas de messagerie, pas de localisation précise (GPS).</p>
   <p class="b">• Aucun accès à tes contacts, photos, fichiers, micro ou caméra.</p>
@@ -169,19 +184,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="en" lang="en" dir="ltr">
   <h1>Yummy Trip Privacy Policy</h1>
-  <p class="upd">Last updated: December 1, 2026</p>
+  <p class="upd">Last updated: December 2, 2026</p>
   <h2>Who we are</h2>
-  <p>Yummy Trip is a game published by Deepfort Games. Questions: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip is a game published by Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Questions: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>The short version</h2>
-  <p class="b">• No account, no sign-up. Deepfort Games has no server for the game and receives no personal data.</p>
+  <p class="b">• No account, no sign-up. Deepfort Games has no server for the game and receives no personal data, unless you write to us.</p>
   <p class="b">• Your progress stays on your phone.</p>
   <p class="b">• The game is free thanks to ads from Google AdMob, which collects some data (see below). In the European Economic Area, the United Kingdom and Switzerland, Google asks for your choice the first time you play.</p>
-  <p class="b">• Purchases go through Google Play: we never see your payment details.</p>
+  <p class="b">• Purchases go through Google Play or the App Store: we never see your payment details.</p>
   <h2>Data stored on your phone</h2>
   <p>The game saves on your device your progress (coins, Gold Toques, stars, upgrades, the restaurant name you choose), your settings (language, sound, music), your ad choice and the list of purchases already delivered. This data is not sent to us.</p>
   <p>It is deleted if you uninstall the game or clear its data; you can also reset everything in Settings &gt; Erase my progress. If Android backup is turned on for your Google account, Android may back up this data with Google to restore it on a new phone; that backup is managed by Google, not by us. The restaurant name stays on your phone: avoid using your real name.</p>
   <h2>Advertising (Google AdMob)</h2>
-  <p>The game shows ads provided by Google AdMob (Google Ireland Limited in the European Economic Area and Switzerland, Google LLC elsewhere): from time to time a full-screen ad between two levels (never during your first 5 minutes of play, never after a failed level, at most one every 3 levels), and bonus videos, only when you choose to watch them.</p>
+  <p>The game shows ads provided by Google AdMob (Google Ireland Limited in the European Economic Area and Switzerland, Google LLC elsewhere): from time to time a full-screen ad between two levels (never during your first 5 minutes of play, never after a failed level, at most one every 2 levels), and bonus videos, only when you choose to watch them.</p>
   <p>To do this, Google’s ad kit built into the game collects and sends to Google, encrypted: your IP address (which gives an approximate location), the Android advertising ID and other device and app identifiers, your interactions with the app and the ads (launches, taps, videos watched) and diagnostic information (app performance). Google uses this data to show and measure ads, produce statistics and prevent fraud, under its own rules: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Your choice: in the European Economic Area, the United Kingdom and Switzerland, Google’s official consent form appears the first time you play. If you decline, you see non-personalized or limited ads. You can change your mind at any time in Settings &gt; Privacy and ads &gt; Manage my ad choices. Everywhere, you can reset or delete your advertising ID in Android settings (Google &gt; Ads, or Privacy &gt; Ads).</p>
   <p>The “No ads” purchase removes the ads between levels. Bonus videos remain available if you want to watch them.</p>
@@ -191,6 +206,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>On iPhone, purchases are paid with Apple’s in-app purchase system (App Store), under Apple’s privacy policy: we never see your payment details.</p>
   <p>Your iPhone’s advertising identifier (IDFA) is used by Google AdMob only if you allow it in Apple’s “Allow tracking” prompt. You can change your mind at any time in Settings &gt; Privacy &amp; Security &gt; Tracking. Without permission, ads still appear but are not personalized.</p>
   <p>Your progress may be included in your iPhone’s iCloud backup if it is turned on.</p>
+  <h2>If you write to us</h2>
+  <p>If you contact us (the “Help and contact” form at <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> or email), we receive your email address, your message and, if you come from the game, the game name, its version, your type of phone (Android or iPhone) and a random technical ID created by the game, which does not identify you. The form is delivered by the Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) service, which forwards the message to us by email. We use this information only to reply to you (basis: our legitimate interest in handling your request) and keep it for at most 3 years after our last exchange.</p>
   <h2>What we don’t do</h2>
   <p class="b">• No account, no messaging, no precise location (GPS).</p>
   <p class="b">• No access to your contacts, photos, files, microphone or camera.</p>
@@ -206,19 +223,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="es" lang="es" dir="ltr">
   <h1>Política de privacidad de Yummy Trip</h1>
-  <p class="upd">Última actualización: 1 de diciembre de 2026</p>
+  <p class="upd">Última actualización: 2 de diciembre de 2026</p>
   <h2>Quiénes somos</h2>
-  <p>Yummy Trip es un juego publicado por Deepfort Games. Consultas: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip es un juego publicado por Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Consultas: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>Lo esencial</h2>
-  <p class="b">• Sin cuenta ni registro. Deepfort Games no tiene servidor para el juego y no recibe ningún dato personal.</p>
+  <p class="b">• Sin cuenta ni registro. Deepfort Games no tiene servidor para el juego y no recibe ningún dato personal, salvo si nos escribes.</p>
   <p class="b">• Tu progreso se queda en tu teléfono.</p>
   <p class="b">• El juego es gratis gracias a la publicidad de Google AdMob, que recoge algunos datos (ver más abajo). En el Espacio Económico Europeo, el Reino Unido y Suiza, Google te pide tu elección la primera vez que juegas.</p>
-  <p class="b">• Las compras pasan por Google Play: nunca vemos tus datos de pago.</p>
+  <p class="b">• Las compras pasan por Google Play o la App Store: nunca vemos tus datos de pago.</p>
   <h2>Datos guardados en tu teléfono</h2>
   <p>El juego guarda en tu dispositivo tu progreso (monedas, gorros de oro, estrellas, mejoras, el nombre de restaurante que elijas), tus ajustes (idioma, sonido, música), tu elección sobre la publicidad y la lista de compras ya entregadas. Estos datos no se nos envían.</p>
   <p>Se borran si desinstalas el juego o borras sus datos; también puedes reiniciarlo todo en Ajustes &gt; Borrar mi progreso. Si la copia de seguridad de Android de tu cuenta de Google está activada, Android puede guardar estos datos en Google para recuperarlos en un teléfono nuevo; esa copia la gestiona Google, no nosotros. El nombre del restaurante se queda en tu teléfono: evita poner tu nombre real.</p>
   <h2>Publicidad (Google AdMob)</h2>
-  <p>El juego muestra anuncios de Google AdMob (Google Ireland Limited en el Espacio Económico Europeo y Suiza, Google LLC en otros lugares): de vez en cuando un anuncio a pantalla completa entre dos niveles (nunca durante tus primeros 5 minutos de juego, nunca después de perder un nivel, como máximo uno cada 3 niveles) y vídeos de bonificación, solo cuando eliges verlos.</p>
+  <p>El juego muestra anuncios de Google AdMob (Google Ireland Limited en el Espacio Económico Europeo y Suiza, Google LLC en otros lugares): de vez en cuando un anuncio a pantalla completa entre dos niveles (nunca durante tus primeros 5 minutos de juego, nunca después de perder un nivel, como máximo uno cada 2 niveles) y vídeos de bonificación, solo cuando eliges verlos.</p>
   <p>Para ello, el kit publicitario de Google integrado en el juego recoge y envía a Google, de forma cifrada: tu dirección IP (que da una ubicación aproximada), el ID de publicidad de Android y otros identificadores del dispositivo y de la app, tus interacciones con la app y los anuncios (inicios, toques, vídeos vistos) e información de diagnóstico (rendimiento de la app). Google usa estos datos para mostrar y medir anuncios, hacer estadísticas y prevenir el fraude, según sus propias normas: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> y <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Tu elección: en el Espacio Económico Europeo, el Reino Unido y Suiza, el formulario oficial de Google aparece la primera vez que juegas. Si lo rechazas, verás anuncios no personalizados o limitados. Puedes cambiar de opinión cuando quieras en Ajustes &gt; Privacidad y anuncios &gt; Gestionar mis opciones de anuncios. En cualquier país, puedes restablecer o eliminar tu ID de publicidad en los ajustes de Android (Google &gt; Anuncios, o Privacidad &gt; Anuncios).</p>
   <p>La compra «Sin anuncios» quita los anuncios entre niveles. Los vídeos de bonificación siguen disponibles si quieres verlos.</p>
@@ -228,6 +245,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>En iPhone, las compras se pagan con el sistema de compras integradas de Apple (App Store), según la política de privacidad de Apple: nunca vemos tus datos de pago.</p>
   <p>Google AdMob solo usa el identificador de publicidad del iPhone (IDFA) si lo permites en la ventana «Permitir el rastreo» de Apple. Puedes cambiar de opinión cuando quieras en Ajustes &gt; Privacidad y seguridad &gt; Rastreo. Sin permiso, los anuncios siguen apareciendo, pero no son personalizados.</p>
   <p>Tu progreso puede incluirse en la copia de seguridad de iCloud de tu iPhone si está activada.</p>
+  <h2>Si nos escribes</h2>
+  <p>Si nos contactas (formulario «Ayuda y contacto» de <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> o correo), recibimos tu correo electrónico, tu mensaje y, si vienes desde el juego, el nombre del juego, su versión, tu tipo de teléfono (Android o iPhone) y un identificador técnico aleatorio creado por el juego, que no permite identificarte. El formulario se transmite mediante el servicio Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), que nos reenvía el mensaje por correo. Usamos esta información solo para responderte (base: nuestro interés legítimo en atender tu solicitud) y la conservamos como máximo 3 años tras nuestro último intercambio.</p>
   <h2>Lo que no hacemos</h2>
   <p class="b">• Sin cuenta, sin mensajería, sin ubicación precisa (GPS).</p>
   <p class="b">• Sin acceso a tus contactos, fotos, archivos, micrófono o cámara.</p>
@@ -243,19 +262,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="pt" lang="pt" dir="ltr">
   <h1>Política de privacidade do Yummy Trip</h1>
-  <p class="upd">Última atualização: 1º de dezembro de 2026</p>
+  <p class="upd">Última atualização: 2 de dezembro de 2026</p>
   <h2>Quem somos</h2>
-  <p>Yummy Trip é um jogo publicado pela Deepfort Games. Dúvidas: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip é um jogo publicado pela Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Dúvidas: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>O essencial</h2>
-  <p class="b">• Sem conta e sem cadastro. A Deepfort Games não tem servidor para o jogo e não recebe nenhum dado pessoal.</p>
+  <p class="b">• Sem conta e sem cadastro. A Deepfort Games não tem servidor para o jogo e não recebe nenhum dado pessoal, a não ser que você nos escreva.</p>
   <p class="b">• Seu progresso fica no seu celular.</p>
   <p class="b">• O jogo é grátis graças aos anúncios do Google AdMob, que coleta alguns dados (veja abaixo). No Espaço Econômico Europeu, no Reino Unido e na Suíça, o Google pede a sua escolha na primeira vez que você joga.</p>
-  <p class="b">• As compras passam pelo Google Play: nunca vemos seus dados de pagamento.</p>
+  <p class="b">• As compras passam pelo Google Play ou pela App Store: nunca vemos seus dados de pagamento.</p>
   <h2>Dados salvos no seu celular</h2>
   <p>O jogo salva no seu aparelho o seu progresso (moedas, toucas de ouro, estrelas, melhorias, o nome de restaurante que você escolher), suas configurações (idioma, som, música), sua escolha sobre anúncios e a lista de compras já entregues. Esses dados não são enviados para nós.</p>
   <p>Eles são apagados se você desinstalar o jogo ou limpar os dados dele; você também pode zerar tudo em Configurações &gt; Apagar meu progresso. Se o backup do Android da sua conta Google estiver ativado, o Android pode guardar esses dados no Google para restaurá-los em um celular novo; esse backup é gerenciado pelo Google, não por nós. O nome do restaurante fica no seu celular: evite usar seu nome verdadeiro.</p>
   <h2>Publicidade (Google AdMob)</h2>
-  <p>O jogo mostra anúncios do Google AdMob (Google Ireland Limited no Espaço Econômico Europeu e na Suíça, Google LLC nos outros lugares): de vez em quando um anúncio em tela cheia entre duas fases (nunca nos seus primeiros 5 minutos de jogo, nunca depois de perder uma fase, no máximo um a cada 3 fases) e vídeos bônus, só quando você escolhe assistir.</p>
+  <p>O jogo mostra anúncios do Google AdMob (Google Ireland Limited no Espaço Econômico Europeu e na Suíça, Google LLC nos outros lugares): de vez em quando um anúncio em tela cheia entre duas fases (nunca nos seus primeiros 5 minutos de jogo, nunca depois de perder uma fase, no máximo um a cada 2 fases) e vídeos bônus, só quando você escolhe assistir.</p>
   <p>Para isso, o kit de anúncios do Google dentro do jogo coleta e envia ao Google, de forma criptografada: seu endereço IP (que indica uma localização aproximada), o ID de publicidade do Android e outros identificadores do aparelho e do app, suas interações com o app e com os anúncios (aberturas, toques, vídeos assistidos) e informações de diagnóstico (desempenho do app). O Google usa esses dados para exibir e medir anúncios, gerar estatísticas e combater fraudes, segundo as próprias regras: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> e <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Sua escolha: no Espaço Econômico Europeu, no Reino Unido e na Suíça, o formulário oficial do Google aparece na primeira vez que você joga. Se recusar, você verá anúncios não personalizados ou limitados. Você pode mudar de ideia quando quiser em Configurações &gt; Privacidade e anúncios &gt; Gerenciar minhas escolhas de anúncios. Em qualquer lugar, você pode redefinir ou excluir seu ID de publicidade nas configurações do Android (Google &gt; Anúncios, ou Privacidade &gt; Anúncios).</p>
   <p>A compra &quot;Sem anúncios&quot; remove os anúncios entre as fases. Os vídeos bônus continuam disponíveis se você quiser assistir.</p>
@@ -265,6 +284,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>No iPhone, as compras são pagas com o sistema de compras dentro do app da Apple (App Store), segundo a política de privacidade da Apple: nunca vemos seus dados de pagamento.</p>
   <p>O identificador de publicidade do iPhone (IDFA) só é usado pelo Google AdMob se você permitir na janela “Permitir rastreamento” da Apple. Você pode mudar de ideia a qualquer momento em Ajustes &gt; Privacidade e Segurança &gt; Rastreamento. Sem permissão, os anúncios continuam, mas não são personalizados.</p>
   <p>Seu progresso pode ser incluído no backup do iCloud do seu iPhone, se ele estiver ativado.</p>
+  <h2>Se você nos escrever</h2>
+  <p>Se você entrar em contato (formulário «Ajuda e contato» em <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> ou e-mail), recebemos seu e-mail, sua mensagem e, se você vier do jogo, o nome do jogo, a versão, seu tipo de celular (Android ou iPhone) e um identificador técnico aleatório criado pelo jogo, que não permite identificar você. O formulário é enviado pelo serviço Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), que nos encaminha a mensagem por e-mail. Usamos essas informações só para responder (base: nosso interesse legítimo em tratar seu pedido) e as guardamos por no máximo 3 anos após nosso último contato.</p>
   <h2>O que não fazemos</h2>
   <p class="b">• Sem conta, sem mensagens, sem localização precisa (GPS).</p>
   <p class="b">• Sem acesso aos seus contatos, fotos, arquivos, microfone ou câmera.</p>
@@ -280,19 +301,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="de" lang="de" dir="ltr">
   <h1>Datenschutzerklärung von Yummy Trip</h1>
-  <p class="upd">Zuletzt aktualisiert: 1. Dezember 2026</p>
+  <p class="upd">Zuletzt aktualisiert: 2. Dezember 2026</p>
   <h2>Wer wir sind</h2>
-  <p>Yummy Trip ist ein Spiel von Deepfort Games. Fragen: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip ist ein Spiel von Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Fragen: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>Das Wichtigste</h2>
-  <p class="b">• Kein Konto, keine Anmeldung. Deepfort Games hat keinen Server für das Spiel und erhält keine personenbezogenen Daten.</p>
+  <p class="b">• Kein Konto, keine Anmeldung. Deepfort Games hat keinen Server für das Spiel und erhält keine personenbezogenen Daten, außer wenn du uns schreibst.</p>
   <p class="b">• Dein Spielstand bleibt auf deinem Handy.</p>
   <p class="b">• Das Spiel ist dank Werbung von Google AdMob kostenlos; AdMob erhebt einige Daten (siehe unten). Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragt Google beim ersten Start nach deiner Wahl.</p>
-  <p class="b">• Käufe laufen über Google Play: Deine Zahlungsdaten sehen wir nie.</p>
+  <p class="b">• Käufe laufen über Google Play oder den App Store: Deine Zahlungsdaten sehen wir nie.</p>
   <h2>Auf deinem Handy gespeicherte Daten</h2>
   <p>Das Spiel speichert auf deinem Gerät deinen Spielstand (Münzen, Goldmützen, Sterne, Verbesserungen, den von dir gewählten Restaurantnamen), deine Einstellungen (Sprache, Ton, Musik), deine Werbeauswahl und die Liste bereits gelieferter Käufe. Diese Daten werden nicht an uns gesendet.</p>
   <p>Sie werden gelöscht, wenn du das Spiel deinstallierst oder seine Daten löschst; du kannst auch alles unter Einstellungen &gt; Meinen Fortschritt löschen zurücksetzen. Ist die Android-Sicherung deines Google-Kontos aktiviert, kann Android diese Daten bei Google sichern, um sie auf einem neuen Handy wiederherzustellen; diese Sicherung verwaltet Google, nicht wir. Der Restaurantname bleibt auf deinem Handy: Verwende besser nicht deinen echten Namen.</p>
   <h2>Werbung (Google AdMob)</h2>
-  <p>Das Spiel zeigt Werbung von Google AdMob (Google Ireland Limited im Europäischen Wirtschaftsraum und in der Schweiz, sonst Google LLC): ab und zu eine Vollbildanzeige zwischen zwei Leveln (nie in deinen ersten 5 Spielminuten, nie nach einem verlorenen Level, höchstens eine alle 3 Level) und Bonusvideos, nur wenn du sie ansehen möchtest.</p>
+  <p>Das Spiel zeigt Werbung von Google AdMob (Google Ireland Limited im Europäischen Wirtschaftsraum und in der Schweiz, sonst Google LLC): ab und zu eine Vollbildanzeige zwischen zwei Leveln (nie in deinen ersten 5 Spielminuten, nie nach einem verlorenen Level, höchstens eine alle 2 Level) und Bonusvideos, nur wenn du sie ansehen möchtest.</p>
   <p>Dafür erhebt das im Spiel eingebaute Werbe-SDK von Google und übermittelt verschlüsselt an Google: deine IP-Adresse (ungefährer Standort), die Android-Werbe-ID und weitere Geräte- und App-Kennungen, deine Interaktionen mit der App und der Werbung (Starts, Tipps, angesehene Videos) sowie Diagnosedaten (App-Leistung). Google nutzt diese Daten, um Werbung auszuliefern und zu messen, Statistiken zu erstellen und Betrug zu verhindern, nach seinen eigenen Regeln: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> und <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Deine Wahl: Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz erscheint beim ersten Start das offizielle Einwilligungsformular von Google. Lehnst du ab, siehst du nicht personalisierte oder eingeschränkte Werbung. Du kannst deine Meinung jederzeit ändern unter Einstellungen &gt; Datenschutz und Werbung &gt; Meine Werbeeinstellungen verwalten. Überall kannst du deine Werbe-ID in den Android-Einstellungen zurücksetzen oder löschen (Google &gt; Anzeigen oder Datenschutz &gt; Anzeigen).</p>
   <p>Der Kauf „Ohne Werbung“ entfernt die Werbung zwischen den Leveln. Bonusvideos bleiben verfügbar, wenn du sie ansehen möchtest.</p>
@@ -302,6 +323,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>Auf dem iPhone werden Käufe über Apples In-App-Kauf-System (App Store) bezahlt, gemäß Apples Datenschutzrichtlinie: Wir sehen deine Zahlungsdaten nie.</p>
   <p>Die Werbe-ID des iPhones (IDFA) wird von Google AdMob nur genutzt, wenn du es in Apples Fenster „Tracking erlauben“ zulässt. Du kannst deine Wahl jederzeit unter Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Tracking ändern. Ohne Erlaubnis gibt es weiterhin Werbung, aber nicht personalisiert.</p>
   <p>Dein Spielstand kann im iCloud-Backup deines iPhones enthalten sein, wenn es aktiviert ist.</p>
+  <h2>Wenn du uns schreibst</h2>
+  <p>Wenn du uns kontaktierst (Formular „Hilfe und Kontakt“ auf <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> oder E-Mail), erhalten wir deine E-Mail-Adresse, deine Nachricht und, wenn du aus dem Spiel kommst, den Spielnamen, die Version, deinen Handytyp (Android oder iPhone) und eine zufällige technische ID, die das Spiel erzeugt und die dich nicht identifiziert. Das Formular wird über den Dienst Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) übermittelt, der uns die Nachricht per E-Mail weiterleitet. Wir nutzen diese Angaben nur für unsere Antwort (Grundlage: unser berechtigtes Interesse, deine Anfrage zu bearbeiten) und bewahren sie höchstens 3 Jahre nach unserem letzten Austausch auf.</p>
   <h2>Was wir nicht tun</h2>
   <p class="b">• Kein Konto, keine Nachrichten, kein genauer Standort (GPS).</p>
   <p class="b">• Kein Zugriff auf Kontakte, Fotos, Dateien, Mikrofon oder Kamera.</p>
@@ -317,19 +340,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="it" lang="it" dir="ltr">
   <h1>Informativa sulla privacy di Yummy Trip</h1>
-  <p class="upd">Ultimo aggiornamento: 1° dicembre 2026</p>
+  <p class="upd">Ultimo aggiornamento: 2 dicembre 2026</p>
   <h2>Chi siamo</h2>
-  <p>Yummy Trip è un gioco pubblicato da Deepfort Games. Domande: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip è un gioco pubblicato da Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Domande: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>In breve</h2>
-  <p class="b">• Nessun account, nessuna registrazione. Deepfort Games non ha server per il gioco e non riceve alcun dato personale.</p>
+  <p class="b">• Nessun account, nessuna registrazione. Deepfort Games non ha server per il gioco e non riceve alcun dato personale, salvo se ci scrivi.</p>
   <p class="b">• I tuoi progressi restano sul tuo telefono.</p>
   <p class="b">• Il gioco è gratuito grazie alla pubblicità di Google AdMob, che raccoglie alcuni dati (vedi sotto). Nello Spazio economico europeo, nel Regno Unito e in Svizzera, Google ti chiede la tua scelta al primo avvio.</p>
-  <p class="b">• Gli acquisti passano da Google Play: non vediamo mai i tuoi dati di pagamento.</p>
+  <p class="b">• Gli acquisti passano da Google Play o dall’App Store: non vediamo mai i tuoi dati di pagamento.</p>
   <h2>Dati salvati sul tuo telefono</h2>
   <p>Il gioco salva sul tuo dispositivo i tuoi progressi (monete, toque d’oro, stelle, miglioramenti, il nome del ristorante che scegli), le tue impostazioni (lingua, suoni, musica), la tua scelta sulla pubblicità e l’elenco degli acquisti già consegnati. Questi dati non ci vengono inviati.</p>
   <p>Vengono cancellati se disinstalli il gioco o ne cancelli i dati; puoi anche azzerare tutto in Impostazioni &gt; Cancella i miei progressi. Se il backup Android del tuo account Google è attivo, Android può salvare questi dati presso Google per ripristinarli su un nuovo telefono; quel backup è gestito da Google, non da noi. Il nome del ristorante resta sul tuo telefono: evita di usare il tuo vero nome.</p>
   <h2>Pubblicità (Google AdMob)</h2>
-  <p>Il gioco mostra pubblicità fornita da Google AdMob (Google Ireland Limited nello Spazio economico europeo e in Svizzera, Google LLC altrove): ogni tanto un annuncio a schermo intero tra due livelli (mai nei tuoi primi 5 minuti di gioco, mai dopo un livello perso, al massimo uno ogni 3 livelli) e video bonus, solo quando scegli di guardarli.</p>
+  <p>Il gioco mostra pubblicità fornita da Google AdMob (Google Ireland Limited nello Spazio economico europeo e in Svizzera, Google LLC altrove): ogni tanto un annuncio a schermo intero tra due livelli (mai nei tuoi primi 5 minuti di gioco, mai dopo un livello perso, al massimo uno ogni 2 livelli) e video bonus, solo quando scegli di guardarli.</p>
   <p>Per farlo, il kit pubblicitario di Google integrato nel gioco raccoglie e invia a Google, in forma cifrata: il tuo indirizzo IP (che indica una posizione approssimativa), l’ID pubblicità Android e altri identificatori del dispositivo e dell’app, le tue interazioni con l’app e con gli annunci (avvii, tocchi, video visti) e informazioni diagnostiche (prestazioni dell’app). Google usa questi dati per mostrare e misurare gli annunci, fare statistiche e prevenire le frodi, secondo le proprie regole: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> e <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>La tua scelta: nello Spazio economico europeo, nel Regno Unito e in Svizzera, il modulo ufficiale di Google compare al primo avvio. Se rifiuti, vedrai annunci non personalizzati o limitati. Puoi cambiare idea in qualsiasi momento in Impostazioni &gt; Privacy e pubblicità &gt; Gestisci le mie scelte pubblicitarie. Ovunque, puoi reimpostare o eliminare l’ID pubblicità nelle impostazioni Android (Google &gt; Annunci, oppure Privacy &gt; Annunci).</p>
   <p>L’acquisto «Senza pubblicità» toglie gli annunci tra un livello e l’altro. I video bonus restano disponibili se vuoi guardarli.</p>
@@ -339,6 +362,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>Su iPhone gli acquisti si pagano con il sistema di acquisti in-app di Apple (App Store), secondo l’informativa sulla privacy di Apple: non vediamo mai i tuoi dati di pagamento.</p>
   <p>L’identificativo pubblicitario dell’iPhone (IDFA) viene usato da Google AdMob solo se lo autorizzi nella finestra «Consenti il tracciamento» di Apple. Puoi cambiare idea in qualsiasi momento in Impostazioni &gt; Privacy e sicurezza &gt; Tracciamento. Senza autorizzazione la pubblicità resta, ma non è personalizzata.</p>
   <p>I tuoi progressi possono essere inclusi nel backup iCloud del tuo iPhone, se è attivo.</p>
+  <h2>Se ci scrivi</h2>
+  <p>Se ci contatti (modulo «Aiuto e contatti» su <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> o e-mail), riceviamo il tuo indirizzo e-mail, il tuo messaggio e, se arrivi dal gioco, il nome del gioco, la versione, il tipo di telefono (Android o iPhone) e un identificativo tecnico casuale creato dal gioco, che non permette di identificarti. Il modulo è trasmesso dal servizio Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), che ci inoltra il messaggio via e-mail. Usiamo queste informazioni solo per risponderti (base: il nostro legittimo interesse a gestire la tua richiesta) e le conserviamo al massimo 3 anni dopo l’ultimo scambio.</p>
   <h2>Cosa non facciamo</h2>
   <p class="b">• Nessun account, nessuna messaggistica, nessuna posizione precisa (GPS).</p>
   <p class="b">• Nessun accesso a contatti, foto, file, microfono o fotocamera.</p>
@@ -354,19 +379,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="nl" lang="nl" dir="ltr">
   <h1>Privacybeleid van Yummy Trip</h1>
-  <p class="upd">Laatst bijgewerkt: 1 december 2026</p>
+  <p class="upd">Laatst bijgewerkt: 2 december 2026</p>
   <h2>Wie zijn wij</h2>
-  <p>Yummy Trip is een spel van Deepfort Games. Vragen: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip is een spel van Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Vragen: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>In het kort</h2>
-  <p class="b">• Geen account, geen registratie. Deepfort Games heeft geen server voor het spel en ontvangt geen persoonsgegevens.</p>
+  <p class="b">• Geen account, geen registratie. Deepfort Games heeft geen server voor het spel en ontvangt geen persoonsgegevens, behalve als je ons schrijft.</p>
   <p class="b">• Je voortgang blijft op je telefoon.</p>
   <p class="b">• Het spel is gratis dankzij advertenties van Google AdMob, dat enkele gegevens verzamelt (zie hieronder). In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland vraagt Google bij de eerste keer spelen om je keuze.</p>
-  <p class="b">• Aankopen lopen via Google Play: wij zien je betaalgegevens nooit.</p>
+  <p class="b">• Aankopen lopen via Google Play of de App Store: wij zien je betaalgegevens nooit.</p>
   <h2>Gegevens op je telefoon</h2>
   <p>Het spel bewaart op je toestel je voortgang (munten, gouden toques, sterren, verbeteringen, de restaurantnaam die je kiest), je instellingen (taal, geluid, muziek), je advertentiekeuze en de lijst met al geleverde aankopen. Deze gegevens worden niet naar ons gestuurd.</p>
   <p>Ze worden gewist als je het spel verwijdert of de gegevens ervan wist; je kunt ook alles resetten via Instellingen &gt; Mijn voortgang wissen. Als de Android-back-up van je Google-account aanstaat, kan Android deze gegevens bij Google bewaren om ze op een nieuwe telefoon terug te zetten; die back-up wordt beheerd door Google, niet door ons. De restaurantnaam blijft op je telefoon: gebruik liever niet je echte naam.</p>
   <h2>Advertenties (Google AdMob)</h2>
-  <p>Het spel toont advertenties van Google AdMob (Google Ireland Limited in de Europese Economische Ruimte en Zwitserland, elders Google LLC): af en toe een schermvullende advertentie tussen twee levels (nooit in je eerste 5 speelminuten, nooit na een verloren level, hooguit één per 3 levels) en bonusvideo’s, alleen als je ervoor kiest ze te bekijken.</p>
+  <p>Het spel toont advertenties van Google AdMob (Google Ireland Limited in de Europese Economische Ruimte en Zwitserland, elders Google LLC): af en toe een schermvullende advertentie tussen twee levels (nooit in je eerste 5 speelminuten, nooit na een verloren level, hooguit één per 2 levels) en bonusvideo’s, alleen als je ervoor kiest ze te bekijken.</p>
   <p>Daarvoor verzamelt de advertentiekit van Google in het spel de volgende gegevens en stuurt ze versleuteld naar Google: je IP-adres (geeft een globale locatie), de Android-advertentie-ID en andere toestel- en app-ID’s, je interacties met de app en de advertenties (starten, tikken, bekeken video’s) en diagnostische gegevens (prestaties van de app). Google gebruikt deze gegevens om advertenties te tonen en te meten, statistieken te maken en fraude te voorkomen, volgens de eigen regels: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Jouw keuze: in de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland verschijnt bij de eerste keer spelen het officiële toestemmingsformulier van Google. Weiger je, dan zie je niet-gepersonaliseerde of beperkte advertenties. Je kunt je keuze altijd wijzigen via Instellingen &gt; Privacy en advertenties &gt; Mijn advertentiekeuzes beheren. Overal kun je je advertentie-ID resetten of verwijderen in de Android-instellingen (Google &gt; Advertenties, of Privacy &gt; Advertenties).</p>
   <p>De aankoop ‘Zonder reclame’ haalt de advertenties tussen levels weg. Bonusvideo’s blijven beschikbaar als je ze wilt bekijken.</p>
@@ -376,6 +401,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>Op iPhone betaal je aankopen met het in-app-aankoopsysteem van Apple (App Store), volgens het privacybeleid van Apple: wij zien je betaalgegevens nooit.</p>
   <p>De advertentie-ID van je iPhone (IDFA) wordt alleen door Google AdMob gebruikt als je dat toestaat in het venster ‘Sta tracking toe’ van Apple. Je kunt dit altijd wijzigen via Instellingen &gt; Privacy en beveiliging &gt; Tracking. Zonder toestemming blijven er advertenties, maar niet gepersonaliseerd.</p>
   <p>Je voortgang kan in de iCloud-reservekopie van je iPhone staan als die aanstaat.</p>
+  <h2>Als je ons schrijft</h2>
+  <p>Als je contact opneemt (formulier „Hulp en contact” op <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> of e-mail), ontvangen we je e-mailadres, je bericht en, als je vanuit het spel komt, de naam van het spel, de versie, je type telefoon (Android of iPhone) en een willekeurige technische ID die het spel aanmaakt en die jou niet identificeert. Het formulier wordt verstuurd via de dienst Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), die het bericht per e-mail aan ons doorstuurt. We gebruiken deze gegevens alleen om je te antwoorden (grondslag: ons gerechtvaardigd belang om je vraag te behandelen) en bewaren ze hooguit 3 jaar na ons laatste contact.</p>
   <h2>Wat we niet doen</h2>
   <p class="b">• Geen account, geen berichten, geen precieze locatie (gps).</p>
   <p class="b">• Geen toegang tot je contacten, foto’s, bestanden, microfoon of camera.</p>
@@ -391,19 +418,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="pl" lang="pl" dir="ltr">
   <h1>Polityka prywatności Yummy Trip</h1>
-  <p class="upd">Ostatnia aktualizacja: 1 grudnia 2026 r.</p>
+  <p class="upd">Ostatnia aktualizacja: 2 grudnia 2026 r.</p>
   <h2>Kim jesteśmy</h2>
-  <p>Yummy Trip to gra wydana przez Deepfort Games. Pytania: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip to gra wydana przez Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Pytania: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>Najważniejsze</h2>
-  <p class="b">• Bez konta i rejestracji. Deepfort Games nie ma serwera dla gry i nie otrzymuje żadnych danych osobowych.</p>
+  <p class="b">• Bez konta i rejestracji. Deepfort Games nie ma serwera dla gry i nie otrzymuje żadnych danych osobowych, chyba że do nas napiszesz.</p>
   <p class="b">• Twoje postępy zostają na twoim telefonie.</p>
   <p class="b">• Gra jest darmowa dzięki reklamom Google AdMob, które zbierają niektóre dane (patrz niżej). W Europejskim Obszarze Gospodarczym, Wielkiej Brytanii i Szwajcarii Google pyta o twój wybór przy pierwszym uruchomieniu.</p>
-  <p class="b">• Zakupy odbywają się przez Google Play: nigdy nie widzimy twoich danych płatniczych.</p>
+  <p class="b">• Zakupy odbywają się przez Google Play lub App Store: nigdy nie widzimy twoich danych płatniczych.</p>
   <h2>Dane zapisane na twoim telefonie</h2>
   <p>Gra zapisuje na urządzeniu twoje postępy (monety, złote toki, gwiazdki, ulepszenia, wybraną nazwę restauracji), ustawienia (język, dźwięk, muzyka), twój wybór dotyczący reklam i listę już dostarczonych zakupów. Te dane nie są do nas wysyłane.</p>
   <p>Zostają usunięte, gdy odinstalujesz grę lub wyczyścisz jej dane; możesz też wszystko wyzerować w Ustawienia &gt; Usuń moje postępy. Jeśli kopia zapasowa Androida na twoim koncie Google jest włączona, Android może zapisać te dane w Google, aby przywrócić je na nowym telefonie; tą kopią zarządza Google, nie my. Nazwa restauracji zostaje na telefonie: lepiej nie używaj prawdziwego imienia i nazwiska.</p>
   <h2>Reklamy (Google AdMob)</h2>
-  <p>Gra wyświetla reklamy Google AdMob (Google Ireland Limited w Europejskim Obszarze Gospodarczym i Szwajcarii, w innych krajach Google LLC): od czasu do czasu reklamę pełnoekranową między poziomami (nigdy w pierwszych 5 minutach gry, nigdy po przegranym poziomie, najwyżej jedną na 3 poziomy) oraz filmy z bonusem, tylko gdy sam zdecydujesz się je obejrzeć.</p>
+  <p>Gra wyświetla reklamy Google AdMob (Google Ireland Limited w Europejskim Obszarze Gospodarczym i Szwajcarii, w innych krajach Google LLC): od czasu do czasu reklamę pełnoekranową między poziomami (nigdy w pierwszych 5 minutach gry, nigdy po przegranym poziomie, najwyżej jedną na 2 poziomy) oraz filmy z bonusem, tylko gdy sam zdecydujesz się je obejrzeć.</p>
   <p>W tym celu wbudowany w grę zestaw reklamowy Google zbiera i przesyła do Google w formie zaszyfrowanej: twój adres IP (przybliżona lokalizacja), identyfikator reklamowy Androida i inne identyfikatory urządzenia i aplikacji, twoje interakcje z aplikacją i reklamami (uruchomienia, dotknięcia, obejrzane filmy) oraz dane diagnostyczne (wydajność aplikacji). Google wykorzystuje te dane do wyświetlania i mierzenia reklam, statystyk i zapobiegania oszustwom, według własnych zasad: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> oraz <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Twój wybór: w Europejskim Obszarze Gospodarczym, Wielkiej Brytanii i Szwajcarii przy pierwszym uruchomieniu pojawia się oficjalny formularz zgody Google. Jeśli odmówisz, zobaczysz reklamy niespersonalizowane lub ograniczone. W każdej chwili możesz zmienić zdanie w Ustawienia &gt; Prywatność i reklamy &gt; Zarządzaj ustawieniami reklam. Wszędzie możesz zresetować lub usunąć identyfikator reklamowy w ustawieniach Androida (Google &gt; Reklamy albo Prywatność &gt; Reklamy).</p>
   <p>Zakup „Bez reklam” usuwa reklamy między poziomami. Filmy z bonusem nadal są dostępne, jeśli chcesz je oglądać.</p>
@@ -413,6 +440,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>Na iPhonie zakupy są opłacane przez system zakupów w aplikacji Apple (App Store), zgodnie z polityką prywatności Apple: nigdy nie widzimy Twoich danych płatniczych.</p>
   <p>Identyfikator reklamowy iPhone’a (IDFA) jest używany przez Google AdMob tylko wtedy, gdy zezwolisz na to w oknie Apple „Zezwól na śledzenie”. Możesz zmienić zdanie w każdej chwili w Ustawienia &gt; Prywatność i ochrona &gt; Śledzenie. Bez zgody reklamy nadal się wyświetlają, ale nie są spersonalizowane.</p>
   <p>Twoje postępy mogą trafić do kopii zapasowej iCloud Twojego iPhone’a, jeśli jest włączona.</p>
+  <h2>Jeśli do nas napiszesz</h2>
+  <p>Jeśli się z nami skontaktujesz (formularz „Pomoc i kontakt” na <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> lub e-mail), otrzymujemy twój adres e-mail, wiadomość oraz, jeśli przychodzisz z gry, nazwę gry, jej wersję, typ telefonu (Android lub iPhone) i losowy identyfikator techniczny utworzony przez grę, który nie pozwala cię zidentyfikować. Formularz jest przesyłany przez usługę Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), która przekazuje nam wiadomość e-mailem. Używamy tych informacji tylko do odpowiedzi (podstawa: nasz prawnie uzasadniony interes w obsłudze twojej prośby) i przechowujemy je najwyżej 3 lata od ostatniego kontaktu.</p>
   <h2>Czego nie robimy</h2>
   <p class="b">• Brak konta, brak wiadomości, brak dokładnej lokalizacji (GPS).</p>
   <p class="b">• Brak dostępu do kontaktów, zdjęć, plików, mikrofonu i aparatu.</p>
@@ -428,19 +457,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="tr" lang="tr" dir="ltr">
   <h1>Yummy Trip Gizlilik Politikası</h1>
-  <p class="upd">Son güncelleme: 1 Aralık 2026</p>
+  <p class="upd">Son güncelleme: 2 Aralık 2026</p>
   <h2>Biz kimiz</h2>
-  <p>Yummy Trip, Deepfort Games tarafından yayımlanan bir oyundur. Sorular için: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip, Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France) tarafından yayımlanan bir oyundur. Sorular için: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>Özetle</h2>
-  <p class="b">• Hesap ya da kayıt yok. Deepfort Games’in oyun için sunucusu yoktur ve hiçbir kişisel veri almaz.</p>
+  <p class="b">• Hesap ya da kayıt yok. Deepfort Games’in oyun için sunucusu yoktur ve bize yazmadığın sürece hiçbir kişisel veri almaz.</p>
   <p class="b">• İlerlemen telefonunda kalır.</p>
   <p class="b">• Oyun, bazı verileri toplayan Google AdMob reklamları sayesinde ücretsizdir (aşağıya bak). Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de Google ilk açılışta tercihini sorar.</p>
-  <p class="b">• Satın almalar Google Play üzerinden yapılır: ödeme bilgilerini asla görmeyiz.</p>
+  <p class="b">• Satın almalar Google Play veya App Store üzerinden yapılır: ödeme bilgilerini asla görmeyiz.</p>
   <h2>Telefonunda saklanan veriler</h2>
   <p>Oyun cihazına ilerlemeni (paralar, altın şapkalar, yıldızlar, geliştirmeler, seçtiğin restoran adı), ayarlarını (dil, ses, müzik), reklam tercihini ve teslim edilmiş satın almaların listesini kaydeder. Bu veriler bize gönderilmez.</p>
   <p>Oyunu kaldırırsan veya verilerini silersen bu veriler silinir; Ayarlar &gt; İlerlememi sil ile her şeyi sıfırlayabilirsin de. Google hesabında Android yedeklemesi açıksa Android bu verileri yeni bir telefona geri yüklemek için Google’da yedekleyebilir; bu yedeği biz değil Google yönetir. Restoran adı telefonunda kalır: gerçek adını kullanmamaya özen göster.</p>
   <h2>Reklamlar (Google AdMob)</h2>
-  <p>Oyun, Google AdMob tarafından sağlanan reklamlar gösterir (Avrupa Ekonomik Alanı ve İsviçre’de Google Ireland Limited, diğer yerlerde Google LLC): ara sıra iki seviye arasında tam ekran reklam (oyunun ilk 5 dakikasında asla, kaybedilen bir seviyeden sonra asla, en fazla 3 seviyede bir) ve yalnızca izlemeyi seçtiğinde bonus videolar.</p>
+  <p>Oyun, Google AdMob tarafından sağlanan reklamlar gösterir (Avrupa Ekonomik Alanı ve İsviçre’de Google Ireland Limited, diğer yerlerde Google LLC): ara sıra iki seviye arasında tam ekran reklam (oyunun ilk 5 dakikasında asla, kaybedilen bir seviyeden sonra asla, en fazla 2 seviyede bir) ve yalnızca izlemeyi seçtiğinde bonus videolar.</p>
   <p>Bunun için oyuna yerleşik Google reklam kiti şunları toplayıp şifreli olarak Google’a gönderir: IP adresin (yaklaşık konum verir), Android reklam kimliği ve diğer cihaz ve uygulama kimlikleri, uygulama ve reklamlarla etkileşimlerin (açılışlar, dokunmalar, izlenen videolar) ve tanılama bilgileri (uygulama performansı). Google bu verileri kendi kurallarına göre reklam göstermek ve ölçmek, istatistik çıkarmak ve dolandırıcılığı önlemek için kullanır: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> ve <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Tercihin: Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de ilk açılışta Google’ın resmî onay formu görünür. Reddedersen kişiselleştirilmemiş veya sınırlı reklamlar görürsün. Fikrini istediğin zaman Ayarlar &gt; Gizlilik ve reklamlar &gt; Reklam tercihlerimi yönet bölümünden değiştirebilirsin. Her yerde, reklam kimliğini Android ayarlarından sıfırlayabilir veya silebilirsin (Google &gt; Reklamlar veya Gizlilik &gt; Reklamlar).</p>
   <p>&quot;Reklamsız&quot; satın alımı seviyeler arasındaki reklamları kaldırır. İstersen bonus videoları izlemeye devam edebilirsin.</p>
@@ -450,6 +479,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>iPhone’da satın almalar Apple’ın uygulama içi satın alma sistemiyle (App Store), Apple’ın gizlilik politikasına göre ödenir: ödeme bilgilerini asla görmeyiz.</p>
   <p>iPhone’un reklam kimliği (IDFA), Google AdMob tarafından yalnızca Apple’ın “İzlemeye izin ver” penceresinde izin verirsen kullanılır. Fikrini istediğin zaman Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme bölümünden değiştirebilirsin. İzin vermezsen reklamlar yine çıkar ama kişiselleştirilmez.</p>
   <p>İlerlemen, açıksa iPhone’unun iCloud yedeğine dahil edilebilir.</p>
+  <h2>Bize yazarsan</h2>
+  <p>Bizimle iletişime geçersen (<a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> adresindeki “Yardım ve iletişim” formu veya e-posta), e-posta adresini, mesajını ve oyundan geliyorsan oyunun adını, sürümünü, telefon türünü (Android veya iPhone) ve oyunun oluşturduğu, seni tanımlamayan rastgele bir teknik kimliği alırız. Form, mesajı bize e-postayla ileten Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) hizmeti aracılığıyla iletilir. Bu bilgileri yalnızca sana yanıt vermek için kullanırız (dayanak: talebini işleme konusundaki meşru menfaatimiz) ve son yazışmamızdan sonra en fazla 3 yıl saklarız.</p>
   <h2>Yapmadıklarımız</h2>
   <p class="b">• Hesap yok, mesajlaşma yok, kesin konum (GPS) yok.</p>
   <p class="b">• Kişilerine, fotoğraflarına, dosyalarına, mikrofonuna veya kamerana erişim yok.</p>
@@ -465,19 +496,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="ru" lang="ru" dir="ltr">
   <h1>Политика конфиденциальности Yummy Trip</h1>
-  <p class="upd">Последнее обновление: 1 декабря 2026 г.</p>
+  <p class="upd">Последнее обновление: 2 декабря 2026 г.</p>
   <h2>Кто мы</h2>
-  <p>Yummy Trip — игра от Deepfort Games. Вопросы: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip — игра от Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Вопросы: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>Коротко</h2>
-  <p class="b">• Без аккаунта и регистрации. У Deepfort Games нет сервера для игры, и мы не получаем никаких персональных данных.</p>
+  <p class="b">• Без аккаунта и регистрации. У Deepfort Games нет сервера для игры, и мы не получаем никаких персональных данных, если только ты сам нам не напишешь.</p>
   <p class="b">• Твой прогресс хранится на твоём телефоне.</p>
   <p class="b">• Игра бесплатна благодаря рекламе Google AdMob, которая собирает некоторые данные (см. ниже). В Европейской экономической зоне, Великобритании и Швейцарии Google спрашивает твой выбор при первом запуске.</p>
-  <p class="b">• Покупки проходят через Google Play: мы никогда не видим твои платёжные данные.</p>
+  <p class="b">• Покупки проходят через Google Play или App Store: мы никогда не видим твои платёжные данные.</p>
   <h2>Данные на твоём телефоне</h2>
   <p>Игра сохраняет на устройстве твой прогресс (монеты, золотые колпаки, звёзды, улучшения, выбранное название ресторана), настройки (язык, звук, музыка), твой выбор насчёт рекламы и список уже выданных покупок. Эти данные нам не отправляются.</p>
   <p>Они удаляются, если удалить игру или очистить её данные; можно также всё сбросить в разделе «Настройки» &gt; «Стереть мой прогресс». Если в твоём аккаунте Google включено резервное копирование Android, Android может сохранить эти данные в Google, чтобы восстановить их на новом телефоне; этой копией управляет Google, а не мы. Название ресторана остаётся на телефоне: лучше не указывать своё настоящее имя.</p>
   <h2>Реклама (Google AdMob)</h2>
-  <p>В игре показывается реклама Google AdMob (Google Ireland Limited в Европейской экономической зоне и Швейцарии, в остальных странах — Google LLC): иногда полноэкранная реклама между уровнями (никогда в первые 5 минут игры, никогда после проигранного уровня, не чаще одной на 3 уровня) и бонусные видео — только если ты сам решишь их посмотреть.</p>
+  <p>В игре показывается реклама Google AdMob (Google Ireland Limited в Европейской экономической зоне и Швейцарии, в остальных странах — Google LLC): иногда полноэкранная реклама между уровнями (никогда в первые 5 минут игры, никогда после проигранного уровня, не чаще одной на 2 уровня) и бонусные видео — только если ты сам решишь их посмотреть.</p>
   <p>Для этого встроенный в игру рекламный набор Google собирает и в зашифрованном виде передаёт Google: твой IP-адрес (примерное местоположение), рекламный идентификатор Android и другие идентификаторы устройства и приложения, твои действия в приложении и с рекламой (запуски, касания, просмотренные видео) и диагностические данные (работа приложения). Google использует эти данные для показа и измерения рекламы, статистики и борьбы с мошенничеством по своим правилам: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> и <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Твой выбор: в Европейской экономической зоне, Великобритании и Швейцарии при первом запуске появляется официальная форма согласия Google. Если откажешься, будет показываться неперсонализированная или ограниченная реклама. Передумать можно в любой момент: «Настройки» &gt; «Конфиденциальность и реклама» &gt; «Настроить рекламу». В любой стране рекламный идентификатор можно сбросить или удалить в настройках Android (Google &gt; Реклама или Конфиденциальность &gt; Реклама).</p>
   <p>Покупка «Без рекламы» убирает рекламу между уровнями. Бонусные видео остаются доступными, если захочешь их смотреть.</p>
@@ -487,6 +518,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>На iPhone покупки оплачиваются через систему встроенных покупок Apple (App Store) в соответствии с политикой конфиденциальности Apple: мы никогда не видим твои платёжные данные.</p>
   <p>Рекламный идентификатор iPhone (IDFA) используется Google AdMob только если ты разрешишь это в окне Apple «Разрешить отслеживание». Изменить решение можно в любой момент: Настройки &gt; Конфиденциальность и безопасность &gt; Отслеживание. Без разрешения реклама остаётся, но не персонализируется.</p>
   <p>Твой прогресс может попасть в резервную копию iCloud на iPhone, если она включена.</p>
+  <h2>Если ты нам пишешь</h2>
+  <p>Если ты обращаешься к нам (форма «Помощь и контакты» на <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> или e-mail), мы получаем твой адрес e-mail, сообщение и, если ты пришёл из игры, название игры, её версию, тип телефона (Android или iPhone) и случайный технический идентификатор, созданный игрой, который не позволяет тебя опознать. Форма передаётся через сервис Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), который пересылает нам сообщение по e-mail. Мы используем эти данные только для ответа (основание: наш законный интерес в обработке запроса) и храним их не более 3 лет после последней переписки.</p>
   <h2>Чего мы не делаем</h2>
   <p class="b">• Нет аккаунта, нет переписки, нет точного местоположения (GPS).</p>
   <p class="b">• Нет доступа к контактам, фото, файлам, микрофону и камере.</p>
@@ -502,19 +535,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="ar" lang="ar" dir="rtl">
   <h1>سياسة الخصوصية لـ Yummy Trip</h1>
-  <p class="upd">آخر تحديث: 1 ديسمبر 2026</p>
+  <p class="upd">آخر تحديث: 2 ديسمبر 2026</p>
   <h2>من نحن</h2>
-  <p>Yummy Trip لعبة تنشرها Deepfort Games. للأسئلة: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip لعبة تنشرها Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). للأسئلة: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>باختصار</h2>
-  <p class="b">• لا حساب ولا تسجيل. ليس لدى Deepfort Games خادم للعبة ولا تتلقى أي بيانات شخصية.</p>
+  <p class="b">• لا حساب ولا تسجيل. ليس لدى Deepfort Games خادم للعبة ولا تتلقى أي بيانات شخصية، إلا إذا راسلتنا.</p>
   <p class="b">• يبقى تقدّمك على هاتفك.</p>
   <p class="b">• اللعبة مجانية بفضل إعلانات Google AdMob التي تجمع بعض البيانات (انظر أدناه). في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، تطلب Google اختيارك عند أول تشغيل.</p>
-  <p class="b">• تتم المشتريات عبر Google Play: لا نرى بيانات الدفع الخاصة بك أبدًا.</p>
+  <p class="b">• تتم المشتريات عبر Google Play أو App Store: لا نرى بيانات الدفع الخاصة بك أبدًا.</p>
   <h2>البيانات المحفوظة على هاتفك</h2>
   <p>تحفظ اللعبة على جهازك تقدّمك (العملات، القبعات الذهبية، النجوم، التحسينات، اسم المطعم الذي تختاره)، وإعداداتك (اللغة، الصوت، الموسيقى)، واختيارك بشأن الإعلانات، وقائمة المشتريات التي تم تسليمها. لا تُرسل هذه البيانات إلينا.</p>
   <p>تُحذف إذا ألغيت تثبيت اللعبة أو مسحت بياناتها؛ ويمكنك أيضًا إعادة ضبط كل شيء من الإعدادات &gt; مسح تقدّمي. إذا كان النسخ الاحتياطي لأندرويد مفعّلًا في حسابك على Google، فقد يحفظ أندرويد هذه البيانات لدى Google لاستعادتها على هاتف جديد؛ وتدير Google هذه النسخة، لا نحن. يبقى اسم المطعم على هاتفك: تجنّب استخدام اسمك الحقيقي.</p>
   <h2>الإعلانات (Google AdMob)</h2>
-  <p>تعرض اللعبة إعلانات تقدّمها Google AdMob (Google Ireland Limited في المنطقة الاقتصادية الأوروبية وسويسرا، وGoogle LLC في أماكن أخرى): من حين لآخر إعلان بملء الشاشة بين مستويين (ليس أبدًا خلال أول 5 دقائق من اللعب، وليس أبدًا بعد خسارة مستوى، وإعلان واحد على الأكثر كل 3 مستويات)، ومقاطع فيديو مكافئة فقط عندما تختار مشاهدتها.</p>
+  <p>تعرض اللعبة إعلانات تقدّمها Google AdMob (Google Ireland Limited في المنطقة الاقتصادية الأوروبية وسويسرا، وGoogle LLC في أماكن أخرى): من حين لآخر إعلان بملء الشاشة بين مستويين (ليس أبدًا خلال أول 5 دقائق من اللعب، وليس أبدًا بعد خسارة مستوى، وإعلان واحد على الأكثر كل مستويين)، ومقاطع فيديو مكافئة فقط عندما تختار مشاهدتها.</p>
   <p>لهذا الغرض، تجمع حزمة إعلانات Google المدمجة في اللعبة وترسل إلى Google بشكل مشفّر: عنوان IP الخاص بك (يعطي موقعًا تقريبيًا)، ومعرّف الإعلانات في أندرويد ومعرّفات أخرى للجهاز والتطبيق، وتفاعلاتك مع التطبيق والإعلانات (التشغيل، اللمسات، الفيديوهات المشاهدة)، ومعلومات تشخيصية (أداء التطبيق). تستخدم Google هذه البيانات لعرض الإعلانات وقياسها وإعداد الإحصاءات ومكافحة الاحتيال وفق قواعدها الخاصة: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> و <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>اختيارك: في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، يظهر نموذج الموافقة الرسمي من Google عند أول تشغيل. إذا رفضت، سترى إعلانات غير مخصّصة أو محدودة. يمكنك تغيير رأيك في أي وقت من الإعدادات &gt; الخصوصية والإعلانات &gt; إدارة اختياراتي الإعلانية. وفي كل مكان، يمكنك إعادة ضبط معرّف الإعلانات أو حذفه من إعدادات أندرويد (Google &gt; الإعلانات، أو الخصوصية &gt; الإعلانات).</p>
   <p>شراء «بلا إعلانات» يزيل الإعلانات بين المستويات. وتبقى مقاطع الفيديو المكافئة متاحة إن أردت مشاهدتها.</p>
@@ -524,6 +557,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>على iPhone تُدفع المشتريات عبر نظام الشراء داخل التطبيق من Apple (App Store) وفق سياسة خصوصية Apple: لا نرى بيانات الدفع الخاصة بك أبدًا.</p>
   <p>لا يستخدم Google AdMob معرّف الإعلانات في iPhone (IDFA) إلا إذا سمحت بذلك في نافذة Apple «السماح بالتتبع». يمكنك تغيير رأيك في أي وقت من الإعدادات &gt; الخصوصية والأمن &gt; التتبع. بدون إذن تبقى الإعلانات لكنها لا تكون مخصّصة.</p>
   <p>قد يُضمَّن تقدّمك في نسخة iCloud الاحتياطية لجهاز iPhone إذا كانت مفعّلة.</p>
+  <h2>إذا راسلتنا</h2>
+  <p>إذا تواصلت معنا (نموذج «المساعدة والتواصل» على <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> أو البريد الإلكتروني)، نتلقى بريدك الإلكتروني ورسالتك، وإذا أتيت من اللعبة: اسم اللعبة وإصدارها ونوع هاتفك (Android أو iPhone) ومعرّفًا تقنيًا عشوائيًا تنشئه اللعبة ولا يكشف هويتك. يُرسَل النموذج عبر خدمة Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) التي تحوّل الرسالة إلينا بالبريد الإلكتروني. نستخدم هذه المعلومات فقط للرد عليك (الأساس: مصلحتنا المشروعة في معالجة طلبك) ونحتفظ بها 3 سنوات على الأكثر بعد آخر تواصل بيننا.</p>
   <h2>ما لا نفعله</h2>
   <p class="b">• لا حساب، لا مراسلة، لا موقع دقيق (GPS).</p>
   <p class="b">• لا وصول إلى جهات الاتصال أو الصور أو الملفات أو الميكروفون أو الكاميرا.</p>
@@ -539,19 +574,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="hi" lang="hi" dir="ltr">
   <h1>Yummy Trip की निजता नीति</h1>
-  <p class="upd">अंतिम अपडेट: 1 दिसंबर 2026</p>
+  <p class="upd">अंतिम अपडेट: 2 दिसंबर 2026</p>
   <h2>हम कौन हैं</h2>
-  <p>Yummy Trip, Deepfort Games द्वारा प्रकाशित एक गेम है। सवालों के लिए: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>।</p>
+  <p>Yummy Trip, Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France) द्वारा प्रकाशित एक गेम है। सवालों के लिए: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>।</p>
   <h2>मुख्य बातें</h2>
-  <p class="b">• कोई खाता या पंजीकरण नहीं। Deepfort Games के पास गेम के लिए कोई सर्वर नहीं है और हमें कोई निजी डेटा नहीं मिलता।</p>
+  <p class="b">• कोई खाता या पंजीकरण नहीं। Deepfort Games के पास गेम के लिए कोई सर्वर नहीं है और जब तक आप हमें न लिखें, हमें कोई निजी डेटा नहीं मिलता।</p>
   <p class="b">• आपकी प्रगति आपके फ़ोन पर ही रहती है।</p>
   <p class="b">• गेम Google AdMob के विज्ञापनों की वजह से मुफ़्त है, जो कुछ डेटा इकट्ठा करता है (नीचे देखें)। यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड में Google पहली बार खोलने पर आपकी पसंद पूछता है।</p>
-  <p class="b">• खरीदारी Google Play से होती है: हम आपकी भुगतान जानकारी कभी नहीं देखते।</p>
+  <p class="b">• खरीदारी Google Play या App Store से होती है: हम आपकी भुगतान जानकारी कभी नहीं देखते।</p>
   <h2>आपके फ़ोन पर सहेजा गया डेटा</h2>
   <p>गेम आपके डिवाइस पर आपकी प्रगति (सिक्के, सुनहरी टोपियाँ, सितारे, अपग्रेड, आपका चुना हुआ रेस्तरां का नाम), सेटिंग्स (भाषा, आवाज़, संगीत), विज्ञापन से जुड़ी आपकी पसंद और पहले से दी जा चुकी खरीदारियों की सूची सहेजता है। यह डेटा हमें नहीं भेजा जाता।</p>
   <p>गेम अनइंस्टॉल करने या उसका डेटा मिटाने पर यह मिट जाता है; आप सेटिंग्स &gt; मेरी प्रगति मिटाएँ से सब कुछ शुरू से भी कर सकते हैं। अगर आपके Google खाते में Android बैकअप चालू है, तो Android नए फ़ोन पर वापस लाने के लिए यह डेटा Google के पास सहेज सकता है; यह बैकअप Google संभालता है, हम नहीं। रेस्तरां का नाम आपके फ़ोन पर ही रहता है: इसमें अपना असली नाम न लिखें।</p>
   <h2>विज्ञापन (Google AdMob)</h2>
-  <p>गेम Google AdMob के विज्ञापन दिखाता है (यूरोपीय आर्थिक क्षेत्र और स्विट्ज़रलैंड में Google Ireland Limited, बाकी जगह Google LLC): कभी-कभी दो लेवल के बीच पूरी स्क्रीन वाला विज्ञापन (खेल के पहले 5 मिनट में कभी नहीं, हारे हुए लेवल के बाद कभी नहीं, हर 3 लेवल में ज़्यादा से ज़्यादा एक), और बोनस वीडियो, सिर्फ़ तब जब आप उन्हें देखना चुनें।</p>
+  <p>गेम Google AdMob के विज्ञापन दिखाता है (यूरोपीय आर्थिक क्षेत्र और स्विट्ज़रलैंड में Google Ireland Limited, बाकी जगह Google LLC): कभी-कभी दो लेवल के बीच पूरी स्क्रीन वाला विज्ञापन (खेल के पहले 5 मिनट में कभी नहीं, हारे हुए लेवल के बाद कभी नहीं, हर 2 लेवल में ज़्यादा से ज़्यादा एक), और बोनस वीडियो, सिर्फ़ तब जब आप उन्हें देखना चुनें।</p>
   <p>इसके लिए गेम में लगा Google का विज्ञापन किट यह जानकारी इकट्ठा करके एन्क्रिप्ट रूप में Google को भेजता है: आपका IP पता (जिससे अनुमानित जगह पता चलती है), Android विज्ञापन आईडी और डिवाइस व ऐप की दूसरी आईडी, ऐप और विज्ञापनों के साथ आपकी गतिविधि (ऐप खोलना, टैप, देखे गए वीडियो) और डायग्नोस्टिक जानकारी (ऐप का प्रदर्शन)। Google इस डेटा का इस्तेमाल अपने नियमों के अनुसार विज्ञापन दिखाने और मापने, आँकड़े बनाने और धोखाधड़ी रोकने के लिए करता है: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> और <a href="https://policies.google.com/technologies/partner-sites।" rel="noopener">policies.google.com/technologies/partner-sites।</a></p>
   <p>आपकी पसंद: यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड में पहली बार खोलने पर Google का आधिकारिक सहमति फ़ॉर्म दिखता है। मना करने पर आपको बिना पर्सनलाइज़ेशन वाले या सीमित विज्ञापन दिखेंगे। आप कभी भी सेटिंग्स &gt; निजता और विज्ञापन &gt; मेरी विज्ञापन सेटिंग्स प्रबंधित करें में अपनी पसंद बदल सकते हैं। हर जगह, आप Android सेटिंग्स (Google &gt; विज्ञापन, या निजता &gt; विज्ञापन) में अपनी विज्ञापन आईडी रीसेट या मिटा सकते हैं।</p>
   <p>&quot;बिना विज्ञापन&quot; खरीदने पर लेवल के बीच के विज्ञापन हट जाते हैं। बोनस वीडियो तब भी मिलते रहेंगे अगर आप देखना चाहें।</p>
@@ -561,6 +596,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>iPhone पर खरीदारी का भुगतान Apple की इन-ऐप खरीदारी प्रणाली (App Store) से, Apple की निजता नीति के अनुसार होता है: हम आपकी भुगतान जानकारी कभी नहीं देखते।</p>
   <p>iPhone का विज्ञापन पहचानकर्ता (IDFA) Google AdMob तभी इस्तेमाल करता है जब आप Apple की &quot;ट्रैकिंग की अनुमति दें&quot; विंडो में अनुमति देते हैं। आप कभी भी सेटिंग्स &gt; गोपनीयता और सुरक्षा &gt; ट्रैकिंग में अपना फ़ैसला बदल सकते हैं। अनुमति न देने पर विज्ञापन दिखते रहेंगे, पर वे व्यक्तिगत नहीं होंगे।</p>
   <p>अगर iCloud बैकअप चालू है, तो आपकी प्रगति आपके iPhone के iCloud बैकअप में शामिल हो सकती है।</p>
+  <h2>अगर आप हमें लिखते हैं</h2>
+  <p>अगर आप हमसे संपर्क करते हैं (<a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> पर “मदद और संपर्क” फ़ॉर्म या ईमेल), तो हमें आपका ईमेल पता, आपका संदेश और, अगर आप गेम से आए हैं, गेम का नाम, उसका वर्ज़न, आपके फ़ोन का प्रकार (Android या iPhone) और गेम द्वारा बनाई गई एक रैंडम तकनीकी ID मिलती है, जिससे आपकी पहचान नहीं होती। फ़ॉर्म Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) सेवा से भेजा जाता है, जो संदेश हमें ईमेल से आगे भेजती है। हम यह जानकारी सिर्फ़ जवाब देने के लिए इस्तेमाल करते हैं (आधार: आपके अनुरोध को संभालने में हमारा वैध हित) और आख़िरी बातचीत के बाद ज़्यादा से ज़्यादा 3 साल रखते हैं।</p>
   <h2>हम क्या नहीं करते</h2>
   <p class="b">• कोई खाता नहीं, कोई मैसेजिंग नहीं, कोई सटीक लोकेशन (GPS) नहीं।</p>
   <p class="b">• आपके संपर्कों, फ़ोटो, फ़ाइलों, माइक्रोफ़ोन या कैमरे तक कोई पहुँच नहीं।</p>
@@ -576,19 +613,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="id" lang="id" dir="ltr">
   <h1>Kebijakan Privasi Yummy Trip</h1>
-  <p class="upd">Terakhir diperbarui: 1 Desember 2026</p>
+  <p class="upd">Terakhir diperbarui: 2 Desember 2026</p>
   <h2>Siapa kami</h2>
-  <p>Yummy Trip adalah game yang diterbitkan oleh Deepfort Games. Pertanyaan: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
+  <p>Yummy Trip adalah game yang diterbitkan oleh Deepfort Games (64 rue Waldeck-Rousseau, 69006 Lyon, France). Pertanyaan: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>.</p>
   <h2>Intinya</h2>
-  <p class="b">• Tanpa akun, tanpa pendaftaran. Deepfort Games tidak punya server untuk game ini dan tidak menerima data pribadi apa pun.</p>
+  <p class="b">• Tanpa akun, tanpa pendaftaran. Deepfort Games tidak punya server untuk game ini dan tidak menerima data pribadi apa pun, kecuali jika kamu menulis kepada kami.</p>
   <p class="b">• Progresmu tetap di ponselmu.</p>
   <p class="b">• Game ini gratis berkat iklan dari Google AdMob, yang mengumpulkan sebagian data (lihat di bawah). Di Wilayah Ekonomi Eropa, Inggris, dan Swiss, Google menanyakan pilihanmu saat pertama kali bermain.</p>
-  <p class="b">• Pembelian dilakukan lewat Google Play: kami tidak pernah melihat data pembayaranmu.</p>
+  <p class="b">• Pembelian dilakukan lewat Google Play atau App Store: kami tidak pernah melihat data pembayaranmu.</p>
   <h2>Data yang disimpan di ponselmu</h2>
   <p>Game menyimpan di perangkatmu progresmu (koin, topi emas, bintang, peningkatan, nama restoran yang kamu pilih), pengaturanmu (bahasa, suara, musik), pilihan iklanmu, dan daftar pembelian yang sudah diberikan. Data ini tidak dikirim ke kami.</p>
   <p>Data ini terhapus jika kamu mencopot game atau menghapus datanya; kamu juga bisa mengulang semuanya di Pengaturan &gt; Hapus progresku. Jika cadangan Android di akun Google-mu aktif, Android dapat mencadangkan data ini di Google untuk dipulihkan di ponsel baru; cadangan itu dikelola Google, bukan kami. Nama restoran tetap di ponselmu: sebaiknya jangan pakai nama aslimu.</p>
   <h2>Iklan (Google AdMob)</h2>
-  <p>Game menampilkan iklan dari Google AdMob (Google Ireland Limited di Wilayah Ekonomi Eropa dan Swiss, Google LLC di tempat lain): sesekali iklan layar penuh di antara dua level (tidak pernah di 5 menit pertama bermain, tidak pernah setelah kalah di satu level, paling banyak satu tiap 3 level) dan video bonus, hanya jika kamu memilih untuk menontonnya.</p>
+  <p>Game menampilkan iklan dari Google AdMob (Google Ireland Limited di Wilayah Ekonomi Eropa dan Swiss, Google LLC di tempat lain): sesekali iklan layar penuh di antara dua level (tidak pernah di 5 menit pertama bermain, tidak pernah setelah kalah di satu level, paling banyak satu tiap 2 level) dan video bonus, hanya jika kamu memilih untuk menontonnya.</p>
   <p>Untuk itu, kit iklan Google di dalam game mengumpulkan dan mengirim ke Google secara terenkripsi: alamat IP-mu (memberi perkiraan lokasi), ID iklan Android dan ID perangkat serta aplikasi lainnya, interaksimu dengan aplikasi dan iklan (membuka, mengetuk, video yang ditonton), serta informasi diagnostik (kinerja aplikasi). Google memakai data ini untuk menampilkan dan mengukur iklan, membuat statistik, dan mencegah penipuan, sesuai aturannya sendiri: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> dan <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Pilihanmu: di Wilayah Ekonomi Eropa, Inggris, dan Swiss, formulir persetujuan resmi Google muncul saat pertama kali bermain. Jika kamu menolak, kamu akan melihat iklan yang tidak dipersonalisasi atau terbatas. Kamu bisa berubah pikiran kapan saja di Pengaturan &gt; Privasi dan iklan &gt; Kelola pilihan iklan saya. Di mana pun, kamu bisa mereset atau menghapus ID iklanmu di pengaturan Android (Google &gt; Iklan, atau Privasi &gt; Iklan).</p>
   <p>Pembelian &quot;Tanpa iklan&quot; menghapus iklan di antara level. Video bonus tetap tersedia jika kamu ingin menontonnya.</p>
@@ -598,6 +635,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>Di iPhone, pembelian dibayar dengan sistem pembelian dalam aplikasi Apple (App Store), sesuai kebijakan privasi Apple: kami tidak pernah melihat data pembayaranmu.</p>
   <p>ID iklan iPhone (IDFA) hanya digunakan oleh Google AdMob jika kamu mengizinkannya di jendela &quot;Izinkan Pelacakan&quot; dari Apple. Kamu bisa mengubahnya kapan saja di Pengaturan &gt; Privasi &amp; Keamanan &gt; Pelacakan. Tanpa izin, iklan tetap muncul tetapi tidak dipersonalisasi.</p>
   <p>Progresmu bisa ikut tersimpan di cadangan iCloud iPhone-mu jika fitur itu aktif.</p>
+  <h2>Jika kamu menulis kepada kami</h2>
+  <p>Jika kamu menghubungi kami (formulir “Bantuan dan kontak” di <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> atau email), kami menerima alamat emailmu, pesanmu, dan, jika kamu datang dari game, nama game, versinya, jenis ponselmu (Android atau iPhone) serta ID teknis acak yang dibuat game dan tidak mengidentifikasimu. Formulir dikirim melalui layanan Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), yang meneruskan pesan kepada kami lewat email. Kami memakai informasi ini hanya untuk membalasmu (dasar: kepentingan sah kami menangani permintaanmu) dan menyimpannya paling lama 3 tahun setelah komunikasi terakhir.</p>
   <h2>Yang tidak kami lakukan</h2>
   <p class="b">• Tanpa akun, tanpa pesan, tanpa lokasi akurat (GPS).</p>
   <p class="b">• Tanpa akses ke kontak, foto, file, mikrofon, atau kamera.</p>
@@ -613,19 +652,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="ja" lang="ja" dir="ltr">
   <h1>Yummy Trip プライバシーポリシー</h1>
-  <p class="upd">最終更新日：2026年12月1日</p>
+  <p class="upd">最終更新日：2026年12月2日</p>
   <h2>運営者</h2>
-  <p>Yummy Trip は Deepfort Gamesが配信するゲームです。お問い合わせ：<a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></p>
+  <p>Yummy Trip は Deepfort Games（64 rue Waldeck-Rousseau, 69006 Lyon, France）が配信するゲームです。お問い合わせ：<a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></p>
   <h2>ポイント</h2>
-  <p class="b">・アカウント登録は不要です。Deepfort Games はゲーム用のサーバーを持たず、個人データを一切受け取りません。</p>
+  <p class="b">・アカウント登録は不要です。Deepfort Games はゲーム用のサーバーを持たず、お問い合わせをいただいた場合を除き、個人データを一切受け取りません。</p>
   <p class="b">・進行状況はお使いのスマートフォンにのみ保存されます。</p>
   <p class="b">・本ゲームは Google AdMob の広告により無料で提供されており、AdMob は一部のデータを収集します（下記参照）。欧州経済領域、英国、スイスでは、初回起動時に Google が選択を確認します。</p>
-  <p class="b">・購入は Google Play を通じて行われ、当社がお支払い情報を見ることはありません。</p>
+  <p class="b">・購入は Google Play または App Store を通じて行われ、当社がお支払い情報を見ることはありません。</p>
   <h2>スマートフォンに保存されるデータ</h2>
   <p>ゲームは端末内に、進行状況（コイン、金のコック帽、星、アップグレード、選んだお店の名前）、設定（言語、効果音、音楽）、広告に関する選択、付与済みの購入の一覧を保存します。これらのデータが当社に送信されることはありません。</p>
   <p>ゲームをアンインストールするか、アプリのデータを消去すると削除されます。「設定」&gt;「進行状況を消去」ですべてをリセットすることもできます。Google アカウントで Android のバックアップが有効な場合、新しいスマートフォンで復元できるよう Android がこれらのデータを Google に保存することがあります。このバックアップは当社ではなく Google が管理します。お店の名前は端末内に残るため、本名の使用は避けてください。</p>
   <h2>広告（Google AdMob）</h2>
-  <p>本ゲームは Google AdMob（欧州経済領域とスイスでは Google Ireland Limited、その他の地域では Google LLC）が提供する広告を表示します：ステージの合間にときどき全画面広告（プレイ開始から5分間は表示せず、ステージに失敗した直後も表示せず、多くても3ステージに1回）、およびご自身で視聴を選んだ場合のみのボーナス動画です。</p>
+  <p>本ゲームは Google AdMob（欧州経済領域とスイスでは Google Ireland Limited、その他の地域では Google LLC）が提供する広告を表示します：ステージの合間にときどき全画面広告（プレイ開始から5分間は表示せず、ステージに失敗した直後も表示せず、多くても2ステージに1回）、およびご自身で視聴を選んだ場合のみのボーナス動画です。</p>
   <p>そのため、ゲームに組み込まれた Google の広告キットは、次の情報を収集し、暗号化して Google に送信します：IP アドレス（おおよその位置がわかります）、Android の広告 ID やその他の端末・アプリの識別子、アプリや広告の利用状況（起動、タップ、視聴した動画）、診断情報（アプリのパフォーマンス）。Google はこれらのデータを、自社の規約に従って広告の表示と測定、統計、不正防止に使用します：<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> 、<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a></p>
   <p>ご自身の選択：欧州経済領域、英国、スイスでは、初回起動時に Google 公式の同意フォームが表示されます。拒否した場合は、パーソナライズされていない広告または制限付きの広告が表示されます。「設定」&gt;「プライバシーと広告」&gt;「広告の設定を管理」からいつでも変更できます。どの地域でも、Android の設定（Google &gt; 広告、またはプライバシー &gt; 広告）から広告 ID をリセットまたは削除できます。</p>
   <p>「広告なし」を購入すると、ステージ間の広告が表示されなくなります。ボーナス動画は、見たいときに引き続き視聴できます。</p>
@@ -635,6 +674,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>iPhone では、購入は Apple のアプリ内課金（App Store）で、Apple のプライバシーポリシーに従って支払われます。お支払い情報を私たちが見ることはありません。</p>
   <p>iPhone の広告識別子（IDFA）は、Apple の「トラッキングを許可」画面で許可した場合にのみ Google AdMob が使用します。設定 &gt; プライバシーとセキュリティ &gt; トラッキング でいつでも変更できます。許可しない場合も広告は表示されますが、パーソナライズされません。</p>
   <p>iCloud バックアップがオンの場合、進行状況が iPhone の iCloud バックアップに含まれることがあります。</p>
+  <h2>お問い合わせいただいた場合</h2>
+  <p>お問い合わせ（<a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> の「ヘルプとお問い合わせ」フォームまたはメール）をいただいた場合、メールアドレス、メッセージ、そしてゲームから開いた場合はゲーム名、バージョン、端末の種類（Android または iPhone）、ゲームが作成するランダムな技術 ID（個人を特定しません）を受け取ります。フォームは Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) のサービスを通じて送信され、メッセージはメールで当社に転送されます。これらの情報は返信のためにのみ使用し（根拠：お問い合わせに対応する当社の正当な利益）、最後のやり取りから最長3年間保管します。</p>
   <h2>当社が行わないこと</h2>
   <p class="b">・アカウント、メッセージ機能、正確な位置情報（GPS）の利用はありません。</p>
   <p class="b">・連絡先、写真、ファイル、マイク、カメラにはアクセスしません。</p>
@@ -650,19 +691,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="ko" lang="ko" dir="ltr">
   <h1>Yummy Trip 개인정보처리방침</h1>
-  <p class="upd">최종 업데이트: 2026년 12월 1일</p>
+  <p class="upd">최종 업데이트: 2026년 12월 2일</p>
   <h2>운영자</h2>
-  <p>Yummy Trip은 Deepfort Games가 배포하는 게임입니다. 문의: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></p>
+  <p>Yummy Trip은 Deepfort Games(64 rue Waldeck-Rousseau, 69006 Lyon, France)가 배포하는 게임입니다. 문의: <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></p>
   <h2>요약</h2>
-  <p class="b">• 계정도 가입도 필요 없습니다. Deepfort Games는 게임용 서버가 없으며 어떤 개인정보도 받지 않습니다.</p>
+  <p class="b">• 계정도 가입도 필요 없습니다. Deepfort Games는 게임용 서버가 없으며 문의하지 않는 한 어떤 개인정보도 받지 않습니다.</p>
   <p class="b">• 진행 상황은 사용자의 휴대전화에만 저장됩니다.</p>
   <p class="b">• 이 게임은 Google AdMob 광고 덕분에 무료이며, AdMob은 일부 데이터를 수집합니다(아래 참조). 유럽경제지역, 영국, 스위스에서는 처음 실행할 때 Google이 선택을 묻습니다.</p>
-  <p class="b">• 구매는 Google Play를 통해 이루어지며, 당사는 결제 정보를 절대 볼 수 없습니다.</p>
+  <p class="b">• 구매는 Google Play 또는 App Store를 통해 이루어지며, 당사는 결제 정보를 절대 볼 수 없습니다.</p>
   <h2>휴대전화에 저장되는 데이터</h2>
   <p>게임은 기기에 진행 상황(코인, 황금 모자, 별, 업그레이드, 직접 정한 가게 이름), 설정(언어, 효과음, 음악), 광고 관련 선택, 이미 지급된 구매 목록을 저장합니다. 이 데이터는 당사로 전송되지 않습니다.</p>
   <p>게임을 삭제하거나 앱 데이터를 지우면 삭제되며, 설정 &gt; 진행 상황 지우기에서 모두 초기화할 수도 있습니다. Google 계정에서 Android 백업이 켜져 있으면 새 휴대전화에서 복원할 수 있도록 Android가 이 데이터를 Google에 백업할 수 있습니다. 이 백업은 당사가 아닌 Google이 관리합니다. 가게 이름은 휴대전화에만 남으니 실명은 쓰지 않는 것이 좋습니다.</p>
   <h2>광고(Google AdMob)</h2>
-  <p>이 게임은 Google AdMob(유럽경제지역과 스위스에서는 Google Ireland Limited, 그 외 지역에서는 Google LLC)이 제공하는 광고를 표시합니다. 가끔 레벨 사이에 전면 광고가 나오며(플레이 시작 후 5분 동안은 없음, 레벨 실패 직후에는 없음, 최대 3레벨에 한 번), 보너스 동영상은 사용자가 직접 선택할 때만 재생됩니다.</p>
+  <p>이 게임은 Google AdMob(유럽경제지역과 스위스에서는 Google Ireland Limited, 그 외 지역에서는 Google LLC)이 제공하는 광고를 표시합니다. 가끔 레벨 사이에 전면 광고가 나오며(플레이 시작 후 5분 동안은 없음, 레벨 실패 직후에는 없음, 최대 2레벨에 한 번), 보너스 동영상은 사용자가 직접 선택할 때만 재생됩니다.</p>
   <p>이를 위해 게임에 포함된 Google 광고 키트는 다음 정보를 수집하여 암호화된 상태로 Google에 전송합니다: IP 주소(대략적인 위치를 알 수 있음), Android 광고 ID 및 기타 기기·앱 식별자, 앱과 광고 이용 정보(실행, 탭, 시청한 동영상), 진단 정보(앱 성능). Google은 자체 정책에 따라 이 데이터를 광고 게재와 측정, 통계, 부정행위 방지에 사용합니다: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> , <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a></p>
   <p>사용자의 선택: 유럽경제지역, 영국, 스위스에서는 처음 실행할 때 Google 공식 동의 양식이 표시됩니다. 거부하면 맞춤형이 아닌 광고나 제한된 광고가 표시됩니다. 설정 &gt; 개인정보 및 광고 &gt; 광고 선택 관리에서 언제든지 변경할 수 있습니다. 어느 지역에서든 Android 설정(Google &gt; 광고 또는 개인정보 보호 &gt; 광고)에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</p>
   <p>'광고 제거'를 구매하면 레벨 사이 광고가 사라집니다. 보너스 동영상은 원할 때 계속 볼 수 있습니다.</p>
@@ -672,6 +713,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>iPhone에서는 Apple의 앱 내 구입 시스템(App Store)으로 결제하며, Apple의 개인정보 처리방침이 적용됩니다. 저희는 결제 정보를 절대 볼 수 없습니다.</p>
   <p>iPhone의 광고 식별자(IDFA)는 Apple의 &quot;추적 허용&quot; 창에서 허용한 경우에만 Google AdMob이 사용합니다. 설정 &gt; 개인정보 보호 및 보안 &gt; 추적에서 언제든지 바꿀 수 있습니다. 허용하지 않아도 광고는 나오지만 맞춤형 광고는 아닙니다.</p>
   <p>iCloud 백업이 켜져 있으면 진행 상황이 iPhone의 iCloud 백업에 포함될 수 있습니다.</p>
+  <h2>문의하는 경우</h2>
+  <p>문의하시면(<a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> 의 “도움말 및 문의” 양식 또는 이메일) 이메일 주소와 메시지, 그리고 게임에서 들어온 경우 게임 이름, 버전, 휴대폰 종류(Android 또는 iPhone), 게임이 만든 무작위 기술 ID(개인을 식별하지 않음)를 받습니다. 양식은 Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) 서비스를 통해 전달되며, 이 서비스가 메시지를 이메일로 당사에 전달합니다. 이 정보는 답변에만 사용하며(근거: 문의 처리에 관한 당사의 정당한 이익), 마지막 연락 후 최대 3년간 보관합니다.</p>
   <h2>당사가 하지 않는 일</h2>
   <p class="b">• 계정, 메시지 기능, 정확한 위치(GPS) 사용이 없습니다.</p>
   <p class="b">• 연락처, 사진, 파일, 마이크, 카메라에 접근하지 않습니다.</p>
@@ -687,19 +730,19 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 <section id="zh" lang="zh" dir="ltr">
   <h1>Yummy Trip 隐私政策</h1>
-  <p class="upd">最后更新：2026年12月1日</p>
+  <p class="upd">最后更新：2026年12月2日</p>
   <h2>我们是谁</h2>
-  <p>Yummy Trip 是由 Deepfort Games发行的游戏。如有疑问：<a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></p>
+  <p>Yummy Trip 是由 Deepfort Games（64 rue Waldeck-Rousseau, 69006 Lyon, France）发行的游戏。如有疑问：<a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a></p>
   <h2>要点</h2>
-  <p class="b">• 无需账号，无需注册。Deepfort Games 没有为游戏设立服务器，也不接收任何个人数据。</p>
+  <p class="b">• 无需账号，无需注册。Deepfort Games 没有为游戏设立服务器，除非你联系我们，否则不接收任何个人数据。</p>
   <p class="b">• 你的游戏进度只保存在你的手机上。</p>
   <p class="b">• 游戏依靠 Google AdMob 广告免费提供，AdMob 会收集部分数据（见下文）。在欧洲经济区、英国和瑞士，Google 会在首次启动时询问你的选择。</p>
-  <p class="b">• 购买通过 Google Play 完成：我们永远看不到你的付款信息。</p>
+  <p class="b">• 购买通过 Google Play 或 App Store 完成：我们永远看不到你的付款信息。</p>
   <h2>保存在你手机上的数据</h2>
   <p>游戏会在你的设备上保存：游戏进度（金币、金厨帽、星星、升级、你取的餐厅名称）、设置（语言、音效、音乐）、你的广告选择，以及已发放的购买记录。这些数据不会发送给我们。</p>
   <p>卸载游戏或清除其数据后，这些数据即被删除；你也可以在“设置 &gt; 清除我的进度”中全部重置。如果你的 Google 账号开启了 Android 备份，Android 可能会把这些数据备份到 Google，以便在新手机上恢复；该备份由 Google 管理，而不是我们。餐厅名称只保存在你的手机上：请不要使用你的真实姓名。</p>
   <h2>广告（Google AdMob）</h2>
-  <p>游戏会显示由 Google AdMob 提供的广告（在欧洲经济区和瑞士由 Google Ireland Limited 提供，其他地区由 Google LLC 提供）：偶尔在两个关卡之间显示全屏广告（游戏开始后的前 5 分钟内不会出现，关卡失败后不会出现，最多每 3 关一次），以及只有在你主动选择观看时才播放的奖励视频。</p>
+  <p>游戏会显示由 Google AdMob 提供的广告（在欧洲经济区和瑞士由 Google Ireland Limited 提供，其他地区由 Google LLC 提供）：偶尔在两个关卡之间显示全屏广告（游戏开始后的前 5 分钟内不会出现，关卡失败后不会出现，最多每 2 关一次），以及只有在你主动选择观看时才播放的奖励视频。</p>
   <p>为此，游戏内置的 Google 广告组件会收集以下信息并以加密方式发送给 Google：你的 IP 地址（可推断大致位置）、Android 广告 ID 及其他设备和应用标识符、你与应用和广告的互动（启动、点按、观看的视频），以及诊断信息（应用性能）。Google 按照其自身规则使用这些数据来展示和衡量广告、进行统计和防止欺诈：<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> 和 <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a></p>
   <p>你的选择：在欧洲经济区、英国和瑞士，首次启动时会显示 Google 的官方同意表单。如果你拒绝，将看到非个性化或受限的广告。你可以随时在“设置 &gt; 隐私与广告 &gt; 管理我的广告选项”中更改。在任何地区，你都可以在 Android 设置（Google &gt; 广告，或 隐私 &gt; 广告）中重置或删除你的广告 ID。</p>
   <p>购买“无广告”后，关卡之间的广告将被移除。如果你想看，奖励视频仍然可以观看。</p>
@@ -709,6 +752,8 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
   <p>在 iPhone 上，购买通过 Apple 的 App 内购买系统（App Store）支付，适用 Apple 的隐私政策：我们永远看不到你的付款信息。</p>
   <p>只有当你在 Apple 的“允许跟踪”窗口中允许时，Google AdMob 才会使用 iPhone 的广告标识符（IDFA）。你可以随时在 设置 &gt; 隐私与安全性 &gt; 跟踪 中更改。不允许时仍会显示广告，但不会个性化。</p>
   <p>如果开启了 iCloud 云备份，你的进度可能会包含在 iPhone 的 iCloud 备份中。</p>
+  <h2>如果你联系我们</h2>
+  <p>如果你联系我们（通过 <a href="https://deepfortgames.com/support/" rel="noopener">deepfortgames.com/support/</a> 的“帮助与联系”表单或电子邮件），我们会收到你的邮箱地址、你的留言；如果你从游戏中打开，还会收到游戏名称、版本、手机类型（Android 或 iPhone）以及由游戏生成、无法识别你身份的随机技术 ID。表单通过 Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>) 服务发送，该服务会将留言通过电子邮件转发给我们。我们仅用这些信息回复你（依据：处理你的请求的正当利益），并在最后一次沟通后最多保存 3 年。</p>
   <h2>我们不做的事</h2>
   <p class="b">• 没有账号，没有消息功能，不使用精确位置（GPS）。</p>
   <p class="b">• 不访问你的通讯录、照片、文件、麦克风或摄像头。</p>
@@ -724,9 +769,10 @@ window.addEventListener('hashchange',pick);document.addEventListener('DOMContent
 </section>
 </div></main>
 <footer><div class="wrap"><div class="ft glass dark">
-  <span class="c">© 2026 Deepfort Games</span>
+  <span class="c">© 2026 Deepfort Games · 64 rue Waldeck-Rousseau, 69006 Lyon, France</span>
   <a href="/yummy-trip/">Yummy Trip</a>
   <a href="/yummy-trip/confidentialite/">Confidentialité</a>
+  <a href="/support/">Aide et contact</a>
   <a href="/mentions-legales/">Mentions légales</a>
   <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>
 </div></div></footer>

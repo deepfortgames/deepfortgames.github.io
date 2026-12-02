@@ -104,7 +104,20 @@ main{padding:28px 0 20px}
 .doc p{margin:.55em 0;color:rgba(255,255,255,.88)}.doc p.b{margin:.3em 0 .3em .8em}
 [dir=rtl] .doc p.b{margin:.3em .8em .3em 0}
 .doc .upd{color:var(--mu);font-size:14px}
-.doc a{color:#FFD08A}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:10px;font:600 15px/1.2 var(--ff);color:#fff;cursor:pointer;padding:11px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.chip:hover{background:rgba(255,255,255,.2)}.chip.on{background:#fff;color:#0B1B2E}
+.chip img{width:28px;height:28px;border-radius:8px}
+.ans{margin-top:16px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.sf{display:grid;gap:14px;margin-top:10px}
+.sf label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.sf input,.sf textarea{font:16px/1.4 var(--ff);color:#fff;padding:12px 14px;border-radius:14px;border:0;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);width:100%}
+.sf input:focus,.sf textarea:focus{outline:2px solid #FFD08A;outline-offset:1px}
+.sf .btn{justify-self:start;border:0;cursor:pointer}.sf .btn:disabled{opacity:.6}
+.sf .small{font-size:13.5px;color:var(--mu);margin:0}.sf .status{margin:0;font-weight:600;min-height:1.2em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+[hidden]{display:none!important}
+.doc a{color:#FFD08A;overflow-wrap:anywhere}
 @media (max-width:640px){.doc{padding:28px 20px 30px}}
 .langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
 .langs a{display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-decoration:none;color:#fff;font-size:14px;font-weight:600}
@@ -129,9 +142,10 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 </div></header>
 <main class="wrap"><section class="hero glass"><h1>404</h1><p><span class="fr-only">Cette page n’existe pas.</span><span class="en-only">This page does not exist.</span></p><a class="btn w" href="/"><span class="fr-only">Retour à l’accueil</span><span class="en-only">Back to home</span></a></section></main>
 <footer><div class="wrap"><div class="ft glass dark">
-  <span class="c">© 2026 Deepfort Games</span>
+  <span class="c">© 2026 Deepfort Games · 64 rue Waldeck-Rousseau, 69006 Lyon, France</span>
   <a href="/yummy-trip/">Yummy Trip</a>
   <a href="/yummy-trip/confidentialite/"><span class="fr-only">Confidentialité</span><span class="en-only">Privacy</span></a>
+  <a href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help and contact</span></a>
   <a href="/mentions-legales/"><span class="fr-only">Mentions légales</span><span class="en-only">Legal notice</span></a>
   <a href="mailto:contact@deepfortgames.com">contact@deepfortgames.com</a>
 </div></div></footer>
