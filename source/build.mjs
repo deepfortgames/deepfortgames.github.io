@@ -206,14 +206,17 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tc main{padding:0}
 .tcpill{text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:14px 22px 13px;border-radius:16px;font:400 20px/1 'Lilita One',var(--ff);letter-spacing:.03em;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #e07800,0 14px 24px -10px rgba(10,5,40,.6)}
 .tcpill.b{color:#fff;background:linear-gradient(#5a8cff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #141a5c,0 14px 24px -10px rgba(10,5,40,.6)}
-.tcs{position:relative;overflow:hidden;padding:64px 0 70px;background:linear-gradient(160deg,var(--a),var(--b))}
-.tcs.t1{--a:#2f56e0;--b:#5a1fc9}.tcs.t2{--a:#ff9d2e;--b:#c8236c}.tcs.t3{--a:#16d39a;--b:#0b5c8f}
-.tcs::before{content:'';position:absolute;left:50%;top:50%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg);animation:spin 80s linear infinite}
+.tcs{position:relative;overflow:hidden;padding:64px 0 70px;background:var(--bgi) 50% 50%/cover}
+.tcs::after{content:'';position:absolute;inset:0;background:var(--ov)}
+.tcs.t1{--bgi:url(/assets/tc-herbe.webp);background-size:480px;--ov:linear-gradient(rgba(47,86,224,.35),rgba(20,60,20,.1))}
+.tcs.t2{--bgi:url(/assets/tc-attaque.webp);--ov:linear-gradient(90deg,rgba(40,5,20,.15),rgba(40,5,20,.55))}
+.tcs.t3{--bgi:url(/assets/tc-atelier.webp);--ov:rgba(26,16,51,.55)}
+.tcs .wrap{z-index:1}
 .tcs .wrap{position:relative}
+.tcs .lead{text-shadow:0 2px 8px rgba(10,5,40,.7)}
 .tcs h2{font-size:clamp(32px,4.6vw,52px);text-align:center;margin-bottom:10px}
 .tcs .lead{text-align:center;max-width:640px;margin:0 auto 34px;font-size:18px;font-weight:600;color:rgba(255,255,255,.92)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.gear{position:absolute;width:var(--s);height:var(--s);opacity:.18;animation:spin var(--d) linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' d='M43 4h14l2 11 8 3 9-6 10 10-6 9 3 8 11 2v14l-11 2-3 8 6 9-10 10-9-6-8 3-2 11H43l-2-11-8-3-9 6-10-10 6-9-3-8-11-2V43l11-2 3-8-6-9 10-10 9 6 8-3z'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E") 50%/contain no-repeat}
 .robots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .rb{position:relative;padding:18px 18px 20px;border-radius:24px;text-align:center;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
 .rb .pic{height:170px;display:grid;place-items:end center;border-radius:18px;background:radial-gradient(circle at 50% 70%,rgba(255,216,74,.45),rgba(255,216,74,0) 60%)}
@@ -225,15 +228,16 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .duo .nell{position:relative;text-align:center}.duo .nell img{width:min(420px,90%);filter:drop-shadow(0 16px 24px rgba(60,5,40,.5));animation:bob 4s ease-in-out infinite}
 .bubble{padding:26px 28px;border-radius:24px;background:#fff;color:#2a2152;box-shadow:0 6px 0 #e2dcff,0 22px 40px -16px rgba(40,5,40,.6)}
 .bubble h3{font-size:30px;color:#c8236c;margin-bottom:6px}.bubble p{font-size:17px;margin-bottom:14px}
-.foes{display:flex;gap:16px;margin-top:8px}.foe{flex:1;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#f6f4ff}
+.foes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}.foe{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#f6f4ff}
 .foe img{width:64px;height:64px;object-fit:contain;animation:bob 3s ease-in-out infinite}.foe b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:21px;color:#2a2152}.foe span{font-size:15px;color:#6d64a3;line-height:1.35;display:block}
-@media (max-width:860px){.duo{grid-template-columns:1fr}.foes{flex-direction:column}}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.foes{grid-template-columns:1fr}}
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.ft3{padding:24px;border-radius:22px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.ft3{padding:24px;border-radius:22px;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
+.ft3 img{float:right;height:90px;margin:-10px -6px 0 8px}
 .ft3 b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:24px;margin-bottom:6px}.ft3 span{color:rgba(255,255,255,.9)}
 @media (max-width:860px){.feats{grid-template-columns:1fr}}
 .tc footer{margin-top:0;background:#1a1033;border-top:0}
-@media (prefers-reduced-motion:reduce){.tch .lg,.tcs::before,.gear,.rb .pic img,.duo .nell img,.foe img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.tch .lg,.rb .pic img,.duo .nell img,.foe img{animation:none!important}}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -439,7 +443,6 @@ write('index.html', page({
 
 /* ---------- page Turncore (à venir) : univers du jeu, logo, robots, Nell et la Forge-Mère ---------- */
 {
-  const gears = [[4, 12, 120, 40], [88, 8, 90, 30], [92, 70, 140, 50], [6, 78, 70, 26]].map(([l, t, sz, d], i) => `<i class="gear" style="left:${l}%;top:${t}%;--s:${sz}px;--d:${d}s;${i % 2 ? 'animation-direction:reverse' : ''}"></i>`).join('');
   const robot = (img, name, fr, en, sfr, sen, i) => `<div class="rb"><div class="pic"><img src="/assets/tc-${img}.webp" alt="" loading="lazy" style="--dl:-${i * .6}s"></div><h3 class="lil ink">${name}</h3><p>${T(fr, en)}</p><i>${T(sfr, sen)}</i></div>`;
   write('turncore/index.html', page({
     title: 'Turncore · tower defense · Deepfort Games', desc: 'Turncore, le prochain jeu de Deepfort Games : un tower defense où les robots de la vallée défendent Rivebrune contre la Forge-Mère.',
@@ -452,7 +455,7 @@ write('index.html', page({
     <p>${T('Un tower defense où tu poses librement les robots de la vallée, les améliores sur trois voies et repousses les machines de la Forge-Mère.', 'A tower defense game where you freely place the valley’s robots, upgrade them along three paths and push back the Forge Mother’s machines.')}</p>
     <div class="row"><span class="tcpill">${T('Bientôt sur mobile', 'Coming soon to mobile')}</span><a class="tcpill b" href="#robots">${T('Voir les robots', 'Meet the robots')}</a></div>
   </section>
-  <section class="tcs t1" id="robots">${gears}
+  <section class="tcs t1" id="robots">
     <div class="wrap">
       <h2 class="lil ink">${T('Les robots de la vallée', 'The valley’s robots')}</h2>
       <p class="lead">${T('Avant la guerre, ils travaillaient à la ferme. Nell les a recâblés pour défendre Rivebrune.', 'Before the war, they worked on the farm. Nell rewired them to defend Rivebrune.')}</p>
@@ -464,27 +467,28 @@ write('index.html', page({
       </div>
     </div>
   </section>
-  <section class="tcs t2">${gears}
+  <section class="tcs t2">
     <div class="wrap duo">
       <div class="nell"><img src="/assets/tc-nell.webp" alt="Nell" width="442" height="466" loading="lazy"></div>
       <div class="bubble">
         <h3 class="lil">${T('Nell contre la Forge-Mère', 'Nell versus the Forge Mother')}</h3>
         <p>${T('Nell, la mécanicienne du village : sa clé à molette revient comme un boomerang, et elle construit des mini-tourelles. En face, la Forge-Mère envoie ses robots de guerre sur les routes de la vallée.', 'Nell, the village mechanic: her wrench comes back like a boomerang, and she builds mini-turrets. Against her, the Forge Mother sends her war robots down the valley roads.')}</p>
         <div class="foes">
+          <div class="foe"><img src="/assets/tc-forge.webp" alt="" loading="lazy" style="animation-delay:-2s"><div><b>${T('Forge-Mère', 'Forge Mother')}</b><span>${T('Elle fabrique l’armée de robots.', 'She builds the robot army.')}</span></div></div>
           <div class="foe"><img src="/assets/tc-trot.webp" alt="" loading="lazy"><div><b>${T('Trotteur', 'Trotter')}</b><span>${T('Il marche droit sur ton atelier.', 'It marches straight for your workshop.')}</span></div></div>
           <div class="foe"><img src="/assets/tc-zeppelin.webp" alt="" loading="lazy" style="animation-delay:-1s"><div><b>${T('Zeppelin de fer', 'Iron Zeppelin')}</b><span>${T('Il lâche des Blindés quand il tombe.', 'It drops Ironclads when it goes down.')}</span></div></div>
         </div>
       </div>
     </div>
   </section>
-  <section class="tcs t3">${gears}
+  <section class="tcs t3">
     <div class="wrap">
       <h2 class="lil ink">${T('Ta défense, tes règles', 'Your defense, your rules')}</h2>
       <p class="lead">${T('Turncore est en fabrication. Il arrive bientôt sur téléphone.', 'Turncore is being built. It’s coming soon to phones.')}</p>
       <div class="feats">
         <div class="ft3"><b>${T('Pose où tu veux', 'Place anywhere')}</b><span>${T('Pas de cases : chaque robot se pose librement sur la carte.', 'No grid: every robot can go anywhere on the map.')}</span></div>
         <div class="ft3"><b>${T('Trois voies', 'Three paths')}</b><span>${T('Chaque robot s’améliore sur trois voies, pendant la partie.', 'Every robot upgrades along three paths, during the match.')}</span></div>
-        <div class="ft3"><b>${T('Des boss géants', 'Giant bosses')}</b><span>${T('Reine du Givre, Grand Foreur, Jumeaux : la Forge ne recule devant rien.', 'Frost Queen, Great Driller, the Twins: the Forge stops at nothing.')}</span></div>
+        <div class="ft3"><img src="/assets/tc-reine.webp" alt="" loading="lazy"><b>${T('Des boss géants', 'Giant bosses')}</b><span>${T('Reine du Givre, Grand Foreur, Jumeaux : la Forge ne recule devant rien.', 'Frost Queen, Great Driller, the Twins: the Forge stops at nothing.')}</span></div>
       </div>
     </div>
   </section>
