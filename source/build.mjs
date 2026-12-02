@@ -49,9 +49,9 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, logo: '/assets/tc-logo.webp', cover: '/assets/tc-cover.webp',
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, logo: '/assets/tc-logo.webp',
     genre: T('Tower defense', 'Tower defense'),
-    line: T('Construis tes tours le long des routes de la vallée et repousse l’armée de robots de la Forge-Mère.', 'Build towers along the valley roads and push back the Forge Mother’s robot army.') },
+    line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 
@@ -188,50 +188,49 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* carte Turncore sur l'accueil */
 .gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
 .tcc .hd .lg{width:auto;height:58px;border-radius:0}.tcc .gn{color:var(--mu);font-size:13.5px;font-weight:600}
-/* page Turncore : DA du jeu (vallée peinte, panneaux brun chaud à liseré laiton, bannières rouges à engrenage, boutons or, Barlow Semi Condensed) */
-.tcg body{position:relative;background:#24170F;color:#FFF7EA}
-.tbg{position:absolute;inset:0 0 auto;height:1300px;z-index:-1;background:url(/assets/tc-cover.webp) 50% 0/cover no-repeat}
-.tbg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(36,23,15,0) 55%,#24170F)}
-.tbg2{position:absolute;inset:auto 0 0;height:1900px;z-index:-1;background:url(/assets/tc-forge-boss.webp) 50% 100%/cover no-repeat}
-.tbg2::after{content:'';position:absolute;inset:0;background:linear-gradient(#24170F,rgba(36,23,15,.45) 35%,rgba(36,23,15,.6))}
-@media (max-width:860px){.tbg{height:820px}.tbg2{height:1400px}}
+/* page Turncore : ambiance du jeu seulement (le jeu n'est pas figé) : forge, laiton, braises, bandeaux rouges, boutons or, Barlow Semi Condensed */
+.tcg body{position:relative;min-height:100vh;background:#1E120C;color:#FFF7EA}
+.tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% 115%,#FF8A2A 0%,#C9461A 22%,#6A2412 45%,rgba(42,22,14,0) 70%),radial-gradient(60% 50% at 85% 10%,rgba(217,165,75,.28),transparent 70%),radial-gradient(50% 40% at 8% 30%,rgba(201,57,43,.35),transparent 70%),linear-gradient(#2E1B12,#1E120C 60%)}
+.tbg::before{content:'';position:absolute;inset:-10%;background:radial-gradient(40% 30% at 50% 100%,rgba(255,190,90,.35),transparent 70%);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.45;transform:scale(1.06)}}
+.tbg .gr{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));animation:spin var(--d,40s) linear infinite}
+.tbg .gr.r{animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}
+.tbg .em{position:absolute;bottom:-10px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#FFF3C4,#FFB13A 45%,rgba(255,110,30,0) 70%);animation:rise var(--t,9s) linear infinite;animation-delay:var(--dl,0s);opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}80%{opacity:.9}100%{transform:translate(var(--x,30px),-105vh);opacity:0}}
 .tcg .nav{background:linear-gradient(#3D2C24,#2A1E1A);border-bottom:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08}
 .tcg .nav a.lk.on{color:#F3CF7A}.tcg .lang{background:rgba(0,0,0,.3)}.tcg .lang a{color:#E6CFAE}.tcg .lang a.on{background:linear-gradient(#F0B54E,#C9802A);color:#2A1608}
 .bsc{font-family:'Barlow SC',var(--ff);font-weight:800;letter-spacing:.01em}
 .plate{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 4px 0 #170C08,0 22px 44px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.16)}
 .tcg .crumb{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08;color:#FFF7EA}
-.tcg .gh .txt{border-radius:22px;align-self:center}
-.tcg .gh .txt{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
+.tcg .gh{align-items:center}
+.tcg .gh .txt{border-radius:22px;background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
 .tcg .gh .txt p{color:#E9D6BB}
 .tclogo{display:block;width:min(430px,100%);height:auto;margin:-6px 0 0 -8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .tctag{display:inline-block;margin-bottom:12px;padding:7px 14px 6px;border-radius:99px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 3px 0 #5A2C08,inset 0 2px 0 rgba(255,250,220,.6)}
-.tcg .gh .nell{display:block;width:auto;height:420px;margin:0 auto -22px -20px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
-@media (max-width:860px){.tcg .gh .nell{height:250px;margin:0 auto -30px;position:relative;z-index:1}.tclogo{margin:0 auto}}
-.tcg .stat{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
-.tcg .stat b{font-size:44px;color:#F3CF7A;text-shadow:0 3px 0 #2A0E00}
-.tcg .stat span{color:#E6CFAE;font-weight:600}
+.core{position:relative;justify-self:center;width:min(330px,80%);aspect-ratio:1}
+.core svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));animation:spin 30s linear infinite}
+.core i{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF6C8,#FFC43A 30%,#F07A12 65%,#8A3A08);border:6px solid #C9802A;box-shadow:0 0 0 4px #5A2C08,0 0 40px 10px rgba(255,160,40,.55),inset 0 -8px 16px rgba(120,40,0,.5);animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 4px #5A2C08,0 0 70px 22px rgba(255,170,50,.8),inset 0 -8px 16px rgba(120,40,0,.5)}}
+@media (max-width:860px){.tclogo{margin:0 auto}.core{width:200px;order:1;margin:6px 0 14px}}
+.tcg .stats{grid-template-columns:repeat(3,1fr)}
+.tcg .stat{text-align:left;display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
+.tcg .stat svg{flex:none;width:46px;height:46px}
+.tcg .stat b{font-size:24px;margin:0 0 2px;color:#F3CF7A;text-shadow:0 2px 0 #2A0E00}
+.tcg .stat span{color:#E6CFAE;font-weight:600}.tcg .stat b span{font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}
+@media (max-width:860px){.tcg .stats{grid-template-columns:1fr}}
 .tsec{margin-top:34px;border-radius:22px;overflow:hidden}
 .tsec .band{position:relative;background:linear-gradient(#C9392B,#8E1F17);border-bottom:3px solid #D9A54B;padding:16px 24px 14px;text-align:center}
 .tsec .band h2{color:#FFF7EA;font-size:clamp(26px,3.6vw,40px);line-height:1.05;text-transform:uppercase;text-shadow:0 3px 0 #2A0E00}
-.tsec .band h2::before,.tsec .band h2::after{content:'';display:inline-block;width:.7em;height:.7em;margin:0 .45em .06em;vertical-align:middle;background:radial-gradient(circle,#8E1F17 28%,transparent 30%),conic-gradient(from 0deg,#F3CF7A 0 10%,transparent 0 15%,#F3CF7A 0 25%,transparent 0 30%,#F3CF7A 0 40%,transparent 0 45%,#F3CF7A 0 55%,transparent 0 60%,#F3CF7A 0 70%,transparent 0 75%,#F3CF7A 0 85%,transparent 0 90%,#F3CF7A 0);border-radius:50%;filter:drop-shadow(0 2px 0 #2A0E00)}
-.tsec .in{padding:24px 26px 28px}.tsec .in>p{color:#E9D6BB;max-width:760px;margin:0 auto 22px;text-align:center;font-size:17px}
-.towers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tw{border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#5A4334,#2C201B 75%);border:2px solid #7A5634;box-shadow:inset 0 2px 0 rgba(255,220,170,.18),0 4px 0 #170C08}
-.tw img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.tw div{padding:12px 14px 14px;background:linear-gradient(#22170F,#170E09)}
-.tw b{display:block;font-size:22px;color:#FFF7EA;line-height:1.1}.tw span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#D9C0A0}
-@media (max-width:860px){.towers{grid-template-columns:1fr 1fr}}
-.foes3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.foes3 .tw img{aspect-ratio:4/3}
-@media (max-width:860px){.foes3{grid-template-columns:1fr}}
-.concept{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.concept img{display:block;width:100%;border-radius:14px;border:2px solid #7A5634;box-shadow:0 4px 0 #170C08}
-.concept+small{display:block;margin-top:12px;text-align:center;color:#B89C7C;font-size:14px}
-@media (max-width:720px){.concept{grid-template-columns:1fr}}
-@media (max-width:520px){.tsec .band h2::before,.tsec .band h2::after{display:none}.towers{gap:10px}.tsec .in{padding:18px 14px 22px}.tw b{font-size:19px}}
+.tsec .in{padding:24px 26px 28px}.tsec .in>p{color:#E9D6BB;max-width:700px;margin:0 auto 22px;text-align:center;font-size:17px}
+@media (max-width:520px){.tsec .in{padding:18px 14px 22px}}
 .tgo{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;text-decoration:none;font-size:21px;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 4px 0 #5A2C08,0 8px 18px rgba(255,140,40,.3),inset 0 2px 0 rgba(255,250,220,.65);transition:transform .12s}
 .tgo:hover{transform:translateY(-2px)}
 .tcg footer{background:rgba(23,12,8,.94);border-top:2px solid #5B3F2A}
+.tccover{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,#FF8A2A,#C9461A 30%,#5A2012 60%,#2A160E)}
+.tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
+.tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
+@media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -285,6 +284,15 @@ const ICO = {
   play: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4c0 .5.6.8 1 .5l15.6-9.2c.4-.2.4-.8 0-1L5 2.3c-.4-.3-1 0-1 .5z"/></svg>',
   apple: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>',
 };
+/* engrenage en laiton (motif de la DA Turncore) */
+const gearPath = (n, ro, ri, rh) => { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, w = Math.PI / n;
+  const pts = [[ri, a - w * .55], [ro, a - w * .32], [ro, a + w * .32], [ri, a + w * .55]];
+  pts.forEach(([r, t], j) => { d += (i === 0 && j === 0 ? 'M' : 'L') + (50 + r * Math.cos(t)).toFixed(2) + ' ' + (50 + r * Math.sin(t)).toFixed(2); }); }
+  return d + `Z M${50 + rh} 50 A${rh} ${rh} 0 1 0 ${50 - rh} 50 A${rh} ${rh} 0 1 0 ${50 + rh} 50Z`; };
+let gid = 0;
+const gear = (n = 12, hole = 14, style = '', cls = 'gr') => { const id = 'g' + (gid++); return `<svg class="${cls}" style="${style}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="${gearPath(n, 48, 39, hole)}" fill="url(#${id})" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="${(hole + 24) / 2 + 6}" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg>`; };
+const embers = () => Array.from({ length: 18 }, (_, i) => `<i class="em" style="left:${(i * 53 + 7) % 100}%;--s:${4 + (i * 7) % 7}px;--t:${7 + (i * 3) % 8}s;--dl:-${(i * 1.7) % 12}s;--x:${((i * 37) % 120) - 60}px"></i>`).join('');
+const TCBG = () => `<div class="tbg" aria-hidden="true">${gear(14, 16, 'width:460px;height:460px;left:-170px;top:90px;--d:60s')}${gear(10, 12, 'width:300px;height:300px;right:-110px;top:-60px;--d:34s', 'gr r')}${gear(12, 14, 'width:380px;height:380px;right:-140px;bottom:-150px;--d:48s')}${gear(9, 12, 'width:200px;height:200px;left:6%;bottom:-70px;--d:26s', 'gr r')}${embers()}</div>`;
 const stores = (play, appstore) => `<div class="row">
   ${play ? `<a class="store" href="${esc(play)}" rel="noopener">${ICO.play}<span><small>${T('Disponible sur', 'Get it on')}</small><b>Google Play</b></span></a>` : `<span class="store">${ICO.play}<span><small>${T('Bientôt sur', 'Coming soon to')}</small><b>Google Play</b></span></span>`}
   ${appstore ? `<a class="store" href="${esc(appstore)}" rel="noopener">${ICO.apple}<span><small>${T('Télécharger dans', 'Download on the')}</small><b>App Store</b></span></a>` : `<span class="store">${ICO.apple}<span><small>${T('Bientôt sur', 'Coming soon to')}</small><b>App Store</b></span></span>`}
@@ -320,7 +328,7 @@ const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extr
 ${bilingual ? LANG_JS : ''}${extraHead}
 </head>
 <body>
-${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? '<div class="tbg" aria-hidden="true"></div><div class="tbg2" aria-hidden="true"></div>' : SCENE}
+${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : SCENE}
 <header class="nav"><div class="bar">
   <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk${on === 'jeux' ? ' on' : ''}" href="/#jeux">${bilingual ? T('Jeux', 'Games') : 'Jeux · Games'}</a>
@@ -351,7 +359,7 @@ const gameCard = g => g.statut === 'sorti'
       </div>
     </a>`
   : g.page ? `<a class="gc card tcc" href="/${g.id}/">
-      <div class="cover"><img src="${g.cover}" alt="" width="1344" height="570" loading="lazy"><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
+      <div class="cover"><div class="tccover" aria-hidden="true">${gear(12, 14, 'width:55%;left:-14%;top:-30%;--d:50s')}${gear(10, 12, 'width:42%;right:-10%;bottom:-28%;--d:36s', 'gr r')}<div class="core">${gear(14, 22, '', '')}<i></i></div></div><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
       <div class="body">
         <div class="hd"><img class="lg" src="${g.logo}" alt="${esc(g.name)}" width="640" height="244"></div>
         <small class="gn">${g.genre}</small>
@@ -435,63 +443,33 @@ write('index.html', page({
   }));
 }
 
-/* ---------- page Turncore (à venir) : même modèle que la page Yummy Trip, dans la DA de Turncore ---------- */
+/* ---------- page Turncore (à venir) : même modèle que Yummy Trip, mais rien du jeu (personnages, tours, décors) tant qu'il n'est pas figé : seulement le logo et l'ambiance ---------- */
 {
-  const tw = (img, fr, en, dfr, den) => `<div class="tw"><img src="/assets/${img}.webp" alt="" loading="lazy"><div><b class="bsc">${T(fr, en)}</b><span>${T(dfr, den)}</span></div></div>`;
+  const pill = (svg, fr, en, dfr, den) => `<div class="stat">${svg}<div><b class="bsc">${T(fr, en)}</b><span>${T(dfr, den)}</span></div></div>`;
+  const ic = inner => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2A160E" stroke="#D9A54B" stroke-width="2.5"/>${inner}</svg>`;
   write('turncore/index.html', page({
-    title: 'Turncore · tower defense · Deepfort Games', desc: 'Turncore, le prochain jeu de Deepfort Games : un tower defense où Nell et ses tours défendent la vallée contre l’armée de robots de la Forge-Mère.',
+    title: 'Turncore · tower defense · Deepfort Games', desc: 'Turncore, le prochain jeu de Deepfort Games : un tower defense sur mobile, en fabrication.',
     cls: 'tcg', on: 'jeux',
     body: `<main class="wrap">
   <a class="crumb" href="/#jeux">‹ ${T('Tous les jeux', 'All games')}</a>
   <section class="gh">
     <div class="txt">
-      <span class="tctag bsc">${T('Bientôt sur mobile', 'Coming soon to mobile')}</span>
+      <span class="tctag bsc">${T('En fabrication', 'In the works')}</span>
       <img class="tclogo" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244">
-      <p>${T('Un tower defense plein de fracas. La Forge-Mère lâche son armée de robots sur la vallée : pose tes canons, tes bobines Tesla et tes mortiers le long des routes, améliore-les, et envoie Nell au cœur de la bataille.', 'A loud, action-packed tower defense game. The Forge Mother unleashes her robot army on the valley: place cannons, Tesla coils and mortars along the roads, upgrade them, and send Nell into the thick of the fight.')}</p>
+      <p>${T('Le prochain jeu du studio : un tower defense plein de fracas, d’engrenages et d’étincelles. Prépare tes défenses, la Forge s’allume bientôt.', 'The studio’s next game: a tower defense full of clatter, gears and sparks. Get your defenses ready, the Forge lights up soon.')}</p>
       ${stores()}
     </div>
-    <img class="nell" src="/assets/tc-nell.webp" alt="Nell" width="442" height="466">
+    <div class="core">${gear(14, 22, '', '')}<i></i></div>
   </section>
   <div class="stats">
-    <div class="stat"><b class="bsc">17</b><span>${T('tours à construire et à améliorer', 'towers to build and upgrade')}</span></div>
-    <div class="stat"><b class="bsc">20+</b><span>${T('robots dans l’armée de la Forge', 'robots in the Forge’s army')}</span></div>
-    <div class="stat"><b class="bsc">5</b><span>${T('décors, de la vallée à la forge', 'settings, from the valley to the forge')}</span></div>
-    <div class="stat"><b class="bsc">1</b><span>${T('héroïne : Nell, la mécanicienne', 'heroine: Nell the mechanic')}</span></div>
+    ${pill(ic('<path d="M14 34h20M17 34V20h14v14M15 20h18l-2-6H17z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/>'), 'Construis', 'Build', 'tes défenses le long des routes', 'your defenses along the roads')}
+    ${pill(ic('<path d="M24 12l9 10h-5v12h-8V22h-5z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/>'), 'Améliore', 'Upgrade', 'chaque défense pendant la partie', 'every defense during the match')}
+    ${pill(ic('<path d="M26 10L15 27h8l-3 11 13-18h-8z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/>'), 'Repousse', 'Hold the line', 'les vagues de la Forge-Mère', 'against the Forge Mother’s waves')}
   </div>
   <section class="tsec plate">
-    <div class="band"><h2 class="bsc">${T('Défends la vallée', 'Defend the valley')}</h2></div>
+    <div class="band"><h2 class="bsc">${T('Bientôt sur mobile', 'Coming soon to mobile')}</h2></div>
     <div class="in">
-      <p>${T('La carte prend tout l’écran : touche un emplacement au bord de la route et choisis ta tour. Chaque amélioration la transforme vraiment.', 'The map fills the whole screen: tap a spot by the road and pick your tower. Every upgrade truly transforms it.')}</p>
-      <div class="towers">
-        ${tw('tc-t-canon', 'Canon à boulons', 'Bolt cannon', 'Il crible la route de boulons brûlants.', 'Riddles the road with red-hot bolts.')}
-        ${tw('tc-t-tesla', 'Bobine Tesla', 'Tesla coil', 'Ses éclairs sautent d’un robot à l’autre.', 'Its lightning jumps from robot to robot.')}
-        ${tw('tc-t-mortier', 'Mortier', 'Mortar', 'Un obus, et tout le groupe vole en éclats.', 'One shell and the whole pack goes flying.')}
-        ${tw('tc-t-glace', 'Tour de glace', 'Ice tower', 'Elle gèle les robots sur place.', 'Freezes robots in their tracks.')}
-      </div>
-    </div>
-  </section>
-  <section class="tsec plate">
-    <div class="band"><h2 class="bsc">${T('La Forge-Mère attaque', 'The Forge Mother strikes')}</h2></div>
-    <div class="in">
-      <p>${T('Vague après vague, la Forge-Mère envoie ses machines. Il faudra tout ton arsenal, et un coup de main de Nell.', 'Wave after wave, the Forge Mother sends her machines. You’ll need your whole arsenal, and a hand from Nell.')}</p>
-      <div class="foes3">
-        ${tw('tc-robots', 'L’armée de robots', 'The robot army', 'Des petits trotteurs aux gros blindés, ils marchent sur ton atelier.', 'From little trotters to heavy ironclads, they march on your workshop.')}
-        ${tw('tc-boss', 'Des boss géants', 'Giant bosses', 'Au fond de la forge, les plus gros robots attendent leur tour.', 'Deep in the forge, the biggest robots wait their turn.')}
-        ${tw('tc-nell-action', 'Nell entre en jeu', 'Nell steps in', 'Déplace-la où ça chauffe et lance ses pouvoirs.', 'Move her where it gets hot and unleash her powers.')}
-      </div>
-    </div>
-  </section>
-  <section class="tsec plate">
-    <div class="band"><h2 class="bsc">${T('Le jeu en fabrication', 'Work in progress')}</h2></div>
-    <div class="in">
-      <div class="concept"><img src="/assets/tc-vallee.webp" alt="Turncore" width="1344" height="752" loading="lazy"><img src="/assets/tc-forge-boss.webp" alt="Turncore" width="1344" height="752" loading="lazy"></div>
-      <small>${T('Images de concept : elles montrent la direction du jeu, qui est encore en fabrication.', 'Concept images: they show where the game is heading. It’s still being built.')}</small>
-    </div>
-  </section>
-  <section class="tsec plate">
-    <div class="band"><h2 class="bsc">${T('Une question ?', 'A question?')}</h2></div>
-    <div class="in">
-      <p>${T('Le studio répond en français et en anglais.', 'The studio answers in English and French.')}</p>
+      <p>${T('Turncore est en cours de fabrication. Les images du jeu et la date de sortie arriveront ici. Une question d’ici là ? Le studio répond en français et en anglais.', 'Turncore is being built. Game images and the release date will show up here. A question until then? The studio answers in English and French.')}</p>
       <div class="ybtns"><a class="tgo bsc" href="/support/">${T('Aide et contact', 'Help and contact')}</a></div>
     </div>
   </section>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turncore · tower defense · Deepfort Games</title>
-<meta name="description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense où Nell et ses tours défendent la vallée contre l’armée de robots de la Forge-Mère.">
+<meta name="description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense sur mobile, en fabrication.">
 <meta name="theme-color" content="#0D141F">
 <meta property="og:title" content="Turncore · tower defense · Deepfort Games">
-<meta property="og:description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense où Nell et ses tours défendent la vallée contre l’armée de robots de la Forge-Mère.">
+<meta property="og:description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense sur mobile, en fabrication.">
 <meta property="og:image" content="https://deepfortgames.com/assets/logo-deepfort.webp">
 <link rel="icon" href="/assets/logo-deepfort.webp">
 <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -140,50 +140,49 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* carte Turncore sur l'accueil */
 .gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
 .tcc .hd .lg{width:auto;height:58px;border-radius:0}.tcc .gn{color:var(--mu);font-size:13.5px;font-weight:600}
-/* page Turncore : DA du jeu (vallée peinte, panneaux brun chaud à liseré laiton, bannières rouges à engrenage, boutons or, Barlow Semi Condensed) */
-.tcg body{position:relative;background:#24170F;color:#FFF7EA}
-.tbg{position:absolute;inset:0 0 auto;height:1300px;z-index:-1;background:url(/assets/tc-cover.webp) 50% 0/cover no-repeat}
-.tbg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(36,23,15,0) 55%,#24170F)}
-.tbg2{position:absolute;inset:auto 0 0;height:1900px;z-index:-1;background:url(/assets/tc-forge-boss.webp) 50% 100%/cover no-repeat}
-.tbg2::after{content:'';position:absolute;inset:0;background:linear-gradient(#24170F,rgba(36,23,15,.45) 35%,rgba(36,23,15,.6))}
-@media (max-width:860px){.tbg{height:820px}.tbg2{height:1400px}}
+/* page Turncore : ambiance du jeu seulement (le jeu n'est pas figé) : forge, laiton, braises, bandeaux rouges, boutons or, Barlow Semi Condensed */
+.tcg body{position:relative;min-height:100vh;background:#1E120C;color:#FFF7EA}
+.tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% 115%,#FF8A2A 0%,#C9461A 22%,#6A2412 45%,rgba(42,22,14,0) 70%),radial-gradient(60% 50% at 85% 10%,rgba(217,165,75,.28),transparent 70%),radial-gradient(50% 40% at 8% 30%,rgba(201,57,43,.35),transparent 70%),linear-gradient(#2E1B12,#1E120C 60%)}
+.tbg::before{content:'';position:absolute;inset:-10%;background:radial-gradient(40% 30% at 50% 100%,rgba(255,190,90,.35),transparent 70%);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.45;transform:scale(1.06)}}
+.tbg .gr{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));animation:spin var(--d,40s) linear infinite}
+.tbg .gr.r{animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}
+.tbg .em{position:absolute;bottom:-10px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#FFF3C4,#FFB13A 45%,rgba(255,110,30,0) 70%);animation:rise var(--t,9s) linear infinite;animation-delay:var(--dl,0s);opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}80%{opacity:.9}100%{transform:translate(var(--x,30px),-105vh);opacity:0}}
 .tcg .nav{background:linear-gradient(#3D2C24,#2A1E1A);border-bottom:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08}
 .tcg .nav a.lk.on{color:#F3CF7A}.tcg .lang{background:rgba(0,0,0,.3)}.tcg .lang a{color:#E6CFAE}.tcg .lang a.on{background:linear-gradient(#F0B54E,#C9802A);color:#2A1608}
 .bsc{font-family:'Barlow SC',var(--ff);font-weight:800;letter-spacing:.01em}
 .plate{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 4px 0 #170C08,0 22px 44px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.16)}
 .tcg .crumb{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08;color:#FFF7EA}
-.tcg .gh .txt{border-radius:22px;align-self:center}
-.tcg .gh .txt{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
+.tcg .gh{align-items:center}
+.tcg .gh .txt{border-radius:22px;background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
 .tcg .gh .txt p{color:#E9D6BB}
 .tclogo{display:block;width:min(430px,100%);height:auto;margin:-6px 0 0 -8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .tctag{display:inline-block;margin-bottom:12px;padding:7px 14px 6px;border-radius:99px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 3px 0 #5A2C08,inset 0 2px 0 rgba(255,250,220,.6)}
-.tcg .gh .nell{display:block;width:auto;height:420px;margin:0 auto -22px -20px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
-@media (max-width:860px){.tcg .gh .nell{height:250px;margin:0 auto -30px;position:relative;z-index:1}.tclogo{margin:0 auto}}
-.tcg .stat{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
-.tcg .stat b{font-size:44px;color:#F3CF7A;text-shadow:0 3px 0 #2A0E00}
-.tcg .stat span{color:#E6CFAE;font-weight:600}
+.core{position:relative;justify-self:center;width:min(330px,80%);aspect-ratio:1}
+.core svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));animation:spin 30s linear infinite}
+.core i{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF6C8,#FFC43A 30%,#F07A12 65%,#8A3A08);border:6px solid #C9802A;box-shadow:0 0 0 4px #5A2C08,0 0 40px 10px rgba(255,160,40,.55),inset 0 -8px 16px rgba(120,40,0,.5);animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 4px #5A2C08,0 0 70px 22px rgba(255,170,50,.8),inset 0 -8px 16px rgba(120,40,0,.5)}}
+@media (max-width:860px){.tclogo{margin:0 auto}.core{width:200px;order:1;margin:6px 0 14px}}
+.tcg .stats{grid-template-columns:repeat(3,1fr)}
+.tcg .stat{text-align:left;display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
+.tcg .stat svg{flex:none;width:46px;height:46px}
+.tcg .stat b{font-size:24px;margin:0 0 2px;color:#F3CF7A;text-shadow:0 2px 0 #2A0E00}
+.tcg .stat span{color:#E6CFAE;font-weight:600}.tcg .stat b span{font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}
+@media (max-width:860px){.tcg .stats{grid-template-columns:1fr}}
 .tsec{margin-top:34px;border-radius:22px;overflow:hidden}
 .tsec .band{position:relative;background:linear-gradient(#C9392B,#8E1F17);border-bottom:3px solid #D9A54B;padding:16px 24px 14px;text-align:center}
 .tsec .band h2{color:#FFF7EA;font-size:clamp(26px,3.6vw,40px);line-height:1.05;text-transform:uppercase;text-shadow:0 3px 0 #2A0E00}
-.tsec .band h2::before,.tsec .band h2::after{content:'';display:inline-block;width:.7em;height:.7em;margin:0 .45em .06em;vertical-align:middle;background:radial-gradient(circle,#8E1F17 28%,transparent 30%),conic-gradient(from 0deg,#F3CF7A 0 10%,transparent 0 15%,#F3CF7A 0 25%,transparent 0 30%,#F3CF7A 0 40%,transparent 0 45%,#F3CF7A 0 55%,transparent 0 60%,#F3CF7A 0 70%,transparent 0 75%,#F3CF7A 0 85%,transparent 0 90%,#F3CF7A 0);border-radius:50%;filter:drop-shadow(0 2px 0 #2A0E00)}
-.tsec .in{padding:24px 26px 28px}.tsec .in>p{color:#E9D6BB;max-width:760px;margin:0 auto 22px;text-align:center;font-size:17px}
-.towers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tw{border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#5A4334,#2C201B 75%);border:2px solid #7A5634;box-shadow:inset 0 2px 0 rgba(255,220,170,.18),0 4px 0 #170C08}
-.tw img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.tw div{padding:12px 14px 14px;background:linear-gradient(#22170F,#170E09)}
-.tw b{display:block;font-size:22px;color:#FFF7EA;line-height:1.1}.tw span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#D9C0A0}
-@media (max-width:860px){.towers{grid-template-columns:1fr 1fr}}
-.foes3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.foes3 .tw img{aspect-ratio:4/3}
-@media (max-width:860px){.foes3{grid-template-columns:1fr}}
-.concept{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.concept img{display:block;width:100%;border-radius:14px;border:2px solid #7A5634;box-shadow:0 4px 0 #170C08}
-.concept+small{display:block;margin-top:12px;text-align:center;color:#B89C7C;font-size:14px}
-@media (max-width:720px){.concept{grid-template-columns:1fr}}
-@media (max-width:520px){.tsec .band h2::before,.tsec .band h2::after{display:none}.towers{gap:10px}.tsec .in{padding:18px 14px 22px}.tw b{font-size:19px}}
+.tsec .in{padding:24px 26px 28px}.tsec .in>p{color:#E9D6BB;max-width:700px;margin:0 auto 22px;text-align:center;font-size:17px}
+@media (max-width:520px){.tsec .in{padding:18px 14px 22px}}
 .tgo{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;text-decoration:none;font-size:21px;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 4px 0 #5A2C08,0 8px 18px rgba(255,140,40,.3),inset 0 2px 0 rgba(255,250,220,.65);transition:transform .12s}
 .tgo:hover{transform:translateY(-2px)}
 .tcg footer{background:rgba(23,12,8,.94);border-top:2px solid #5B3F2A}
+.tccover{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,#FF8A2A,#C9461A 30%,#5A2012 60%,#2A160E)}
+.tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
+.tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
+@media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -236,7 +235,7 @@ html:not(.lang-en) .en-only,.lang-en .fr-only{display:none!important}</style>
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.lang a').forEach(function(a){a.classList.toggle('on',(a.dataset.l==='en')===en)});if(q)document.querySelectorAll('a[href^="/"]').forEach(function(a){if(!/\?/.test(a.getAttribute('href')))a.setAttribute('href',a.getAttribute('href').replace(/(#|$)/,'?lang='+q+'$1'))})})})();</script>
 </head>
 <body>
-<div class="tbg" aria-hidden="true"></div><div class="tbg2" aria-hidden="true"></div>
+<div class="tbg" aria-hidden="true"><svg class="gr" style="width:460px;height:460px;left:-170px;top:90px;--d:60s" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="M88.70 45.20L97.88 46.56L97.88 53.44L88.70 54.80L86.95 62.47L94.63 67.67L91.64 73.88L82.79 71.12L77.88 77.27L82.54 85.28L77.16 89.58L70.38 83.25L63.29 86.66L64.01 95.91L57.30 97.44L53.93 88.80L46.07 88.80L42.70 97.44L35.99 95.91L36.71 86.66L29.62 83.25L22.84 89.58L17.46 85.28L22.12 77.27L17.21 71.12L8.36 73.88L5.37 67.67L13.05 62.47L11.30 54.80L2.12 53.44L2.12 46.56L11.30 45.20L13.05 37.53L5.37 32.33L8.36 26.12L17.21 28.88L22.12 22.73L17.46 14.72L22.84 10.42L29.62 16.75L36.71 13.34L35.99 4.09L42.70 2.56L46.07 11.20L53.93 11.20L57.30 2.56L64.01 4.09L63.29 13.34L70.38 16.75L77.16 10.42L82.54 14.72L77.88 22.73L82.79 28.88L91.64 26.12L94.63 32.33L86.95 37.53Z M66 50 A16 16 0 1 0 34 50 A16 16 0 1 0 66 50Z" fill="url(#g4)" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="26" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg><svg class="gr r" style="width:300px;height:300px;right:-110px;top:-60px;--d:34s" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="M88.42 43.29L97.76 45.18L97.76 54.82L88.42 56.71L85.02 67.16L91.47 74.17L85.81 81.97L77.14 78.01L68.25 84.47L69.34 93.93L60.18 96.91L55.50 88.61L44.50 88.61L39.82 96.91L30.66 93.93L31.75 84.47L22.86 78.01L14.19 81.97L8.53 74.17L14.98 67.16L11.58 56.71L2.24 54.82L2.24 45.18L11.58 43.29L14.98 32.84L8.53 25.83L14.19 18.03L22.86 21.99L31.75 15.53L30.66 6.07L39.82 3.09L44.50 11.39L55.50 11.39L60.18 3.09L69.34 6.07L68.25 15.53L77.14 21.99L85.81 18.03L91.47 25.83L85.02 32.84Z M62 50 A12 12 0 1 0 38 50 A12 12 0 1 0 62 50Z" fill="url(#g5)" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="24" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg><svg class="gr" style="width:380px;height:380px;right:-140px;bottom:-150px;--d:48s" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="M88.60 44.40L97.83 45.98L97.83 54.02L88.60 55.60L86.22 64.45L93.43 70.44L89.42 77.39L80.63 74.14L74.14 80.63L77.39 89.42L70.44 93.43L64.45 86.22L55.60 88.60L54.02 97.83L45.98 97.83L44.40 88.60L35.55 86.22L29.56 93.43L22.61 89.42L25.86 80.63L19.37 74.14L10.58 77.39L6.57 70.44L13.78 64.45L11.40 55.60L2.17 54.02L2.17 45.98L11.40 44.40L13.78 35.55L6.57 29.56L10.58 22.61L19.37 25.86L25.86 19.37L22.61 10.58L29.56 6.57L35.55 13.78L44.40 11.40L45.98 2.17L54.02 2.17L55.60 11.40L64.45 13.78L70.44 6.57L77.39 10.58L74.14 19.37L80.63 25.86L89.42 22.61L93.43 29.56L86.22 35.55Z M64 50 A14 14 0 1 0 36 50 A14 14 0 1 0 64 50Z" fill="url(#g6)" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="25" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg><svg class="gr r" style="width:200px;height:200px;left:6%;bottom:-70px;--d:26s" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="M88.28 42.56L97.70 44.65L97.70 55.35L88.28 57.44L84.11 68.91L89.98 76.56L83.10 84.76L74.54 80.31L63.98 86.41L63.55 96.05L53.01 97.91L49.32 88.99L37.30 86.88L30.78 93.99L21.52 88.63L24.41 79.43L16.57 70.09L7.01 71.34L3.35 61.29L11.48 56.10L11.48 43.90L3.35 38.71L7.01 28.66L16.57 29.91L24.41 20.57L21.52 11.37L30.78 6.01L37.30 13.12L49.32 11.01L53.01 2.09L63.55 3.95L63.98 13.59L74.54 19.69L83.10 15.24L89.98 23.44L84.11 31.09Z M62 50 A12 12 0 1 0 38 50 A12 12 0 1 0 62 50Z" fill="url(#g7)" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="24" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg><i class="em" style="left:7%;--s:4px;--t:7s;--dl:-0s;--x:-60px"></i><i class="em" style="left:60%;--s:4px;--t:10s;--dl:-1.7s;--x:-23px"></i><i class="em" style="left:13%;--s:4px;--t:13s;--dl:-3.4s;--x:14px"></i><i class="em" style="left:66%;--s:4px;--t:8s;--dl:-5.1s;--x:51px"></i><i class="em" style="left:19%;--s:4px;--t:11s;--dl:-6.8s;--x:-32px"></i><i class="em" style="left:72%;--s:4px;--t:14s;--dl:-8.5s;--x:5px"></i><i class="em" style="left:25%;--s:4px;--t:9s;--dl:-10.2s;--x:42px"></i><i class="em" style="left:78%;--s:4px;--t:12s;--dl:-11.9s;--x:-41px"></i><i class="em" style="left:31%;--s:4px;--t:7s;--dl:-1.5999999999999996s;--x:-4px"></i><i class="em" style="left:84%;--s:4px;--t:10s;--dl:-3.299999999999999s;--x:33px"></i><i class="em" style="left:37%;--s:4px;--t:13s;--dl:-5s;--x:-50px"></i><i class="em" style="left:90%;--s:4px;--t:8s;--dl:-6.699999999999999s;--x:-13px"></i><i class="em" style="left:43%;--s:4px;--t:11s;--dl:-8.399999999999999s;--x:24px"></i><i class="em" style="left:96%;--s:4px;--t:14s;--dl:-10.099999999999998s;--x:-59px"></i><i class="em" style="left:49%;--s:4px;--t:9s;--dl:-11.8s;--x:-22px"></i><i class="em" style="left:2%;--s:4px;--t:12s;--dl:-1.5s;--x:15px"></i><i class="em" style="left:55%;--s:4px;--t:7s;--dl:-3.1999999999999993s;--x:52px"></i><i class="em" style="left:8%;--s:4px;--t:10s;--dl:-4.899999999999999s;--x:-31px"></i></div>
 <header class="nav"><div class="bar">
   <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk on" href="/#jeux"><span class="fr-only">Jeux</span><span class="en-only">Games</span></a>
@@ -247,56 +246,25 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
   <a class="crumb" href="/#jeux">‹ <span class="fr-only">Tous les jeux</span><span class="en-only">All games</span></a>
   <section class="gh">
     <div class="txt">
-      <span class="tctag bsc"><span class="fr-only">Bientôt sur mobile</span><span class="en-only">Coming soon to mobile</span></span>
+      <span class="tctag bsc"><span class="fr-only">En fabrication</span><span class="en-only">In the works</span></span>
       <img class="tclogo" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244">
-      <p><span class="fr-only">Un tower defense plein de fracas. La Forge-Mère lâche son armée de robots sur la vallée : pose tes canons, tes bobines Tesla et tes mortiers le long des routes, améliore-les, et envoie Nell au cœur de la bataille.</span><span class="en-only">A loud, action-packed tower defense game. The Forge Mother unleashes her robot army on the valley: place cannons, Tesla coils and mortars along the roads, upgrade them, and send Nell into the thick of the fight.</span></p>
+      <p><span class="fr-only">Le prochain jeu du studio : un tower defense plein de fracas, d’engrenages et d’étincelles. Prépare tes défenses, la Forge s’allume bientôt.</span><span class="en-only">The studio’s next game: a tower defense full of clatter, gears and sparks. Get your defenses ready, the Forge lights up soon.</span></p>
       <div class="row">
   <span class="store"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4c0 .5.6.8 1 .5l15.6-9.2c.4-.2.4-.8 0-1L5 2.3c-.4-.3-1 0-1 .5z"/></svg><span><small><span class="fr-only">Bientôt sur</span><span class="en-only">Coming soon to</span></small><b>Google Play</b></span></span>
   <span class="store"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small><span class="fr-only">Bientôt sur</span><span class="en-only">Coming soon to</span></small><b>App Store</b></span></span>
 </div>
     </div>
-    <img class="nell" src="/assets/tc-nell.webp" alt="Nell" width="442" height="466">
+    <div class="core"><svg class="" style="" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="M88.70 45.20L97.88 46.56L97.88 53.44L88.70 54.80L86.95 62.47L94.63 67.67L91.64 73.88L82.79 71.12L77.88 77.27L82.54 85.28L77.16 89.58L70.38 83.25L63.29 86.66L64.01 95.91L57.30 97.44L53.93 88.80L46.07 88.80L42.70 97.44L35.99 95.91L36.71 86.66L29.62 83.25L22.84 89.58L17.46 85.28L22.12 77.27L17.21 71.12L8.36 73.88L5.37 67.67L13.05 62.47L11.30 54.80L2.12 53.44L2.12 46.56L11.30 45.20L13.05 37.53L5.37 32.33L8.36 26.12L17.21 28.88L22.12 22.73L17.46 14.72L22.84 10.42L29.62 16.75L36.71 13.34L35.99 4.09L42.70 2.56L46.07 11.20L53.93 11.20L57.30 2.56L64.01 4.09L63.29 13.34L70.38 16.75L77.16 10.42L82.54 14.72L77.88 22.73L82.79 28.88L91.64 26.12L94.63 32.33L86.95 37.53Z M72 50 A22 22 0 1 0 28 50 A22 22 0 1 0 72 50Z" fill="url(#g3)" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="29" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg><i></i></div>
   </section>
   <div class="stats">
-    <div class="stat"><b class="bsc">17</b><span><span class="fr-only">tours à construire et à améliorer</span><span class="en-only">towers to build and upgrade</span></span></div>
-    <div class="stat"><b class="bsc">20+</b><span><span class="fr-only">robots dans l’armée de la Forge</span><span class="en-only">robots in the Forge’s army</span></span></div>
-    <div class="stat"><b class="bsc">5</b><span><span class="fr-only">décors, de la vallée à la forge</span><span class="en-only">settings, from the valley to the forge</span></span></div>
-    <div class="stat"><b class="bsc">1</b><span><span class="fr-only">héroïne : Nell, la mécanicienne</span><span class="en-only">heroine: Nell the mechanic</span></span></div>
+    <div class="stat"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2A160E" stroke="#D9A54B" stroke-width="2.5"/><path d="M14 34h20M17 34V20h14v14M15 20h18l-2-6H17z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b class="bsc"><span class="fr-only">Construis</span><span class="en-only">Build</span></b><span><span class="fr-only">tes défenses le long des routes</span><span class="en-only">your defenses along the roads</span></span></div></div>
+    <div class="stat"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2A160E" stroke="#D9A54B" stroke-width="2.5"/><path d="M24 12l9 10h-5v12h-8V22h-5z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b class="bsc"><span class="fr-only">Améliore</span><span class="en-only">Upgrade</span></b><span><span class="fr-only">chaque défense pendant la partie</span><span class="en-only">every defense during the match</span></span></div></div>
+    <div class="stat"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2A160E" stroke="#D9A54B" stroke-width="2.5"/><path d="M26 10L15 27h8l-3 11 13-18h-8z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b class="bsc"><span class="fr-only">Repousse</span><span class="en-only">Hold the line</span></b><span><span class="fr-only">les vagues de la Forge-Mère</span><span class="en-only">against the Forge Mother’s waves</span></span></div></div>
   </div>
   <section class="tsec plate">
-    <div class="band"><h2 class="bsc"><span class="fr-only">Défends la vallée</span><span class="en-only">Defend the valley</span></h2></div>
+    <div class="band"><h2 class="bsc"><span class="fr-only">Bientôt sur mobile</span><span class="en-only">Coming soon to mobile</span></h2></div>
     <div class="in">
-      <p><span class="fr-only">La carte prend tout l’écran : touche un emplacement au bord de la route et choisis ta tour. Chaque amélioration la transforme vraiment.</span><span class="en-only">The map fills the whole screen: tap a spot by the road and pick your tower. Every upgrade truly transforms it.</span></p>
-      <div class="towers">
-        <div class="tw"><img src="/assets/tc-t-canon.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Canon à boulons</span><span class="en-only">Bolt cannon</span></b><span><span class="fr-only">Il crible la route de boulons brûlants.</span><span class="en-only">Riddles the road with red-hot bolts.</span></span></div></div>
-        <div class="tw"><img src="/assets/tc-t-tesla.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Bobine Tesla</span><span class="en-only">Tesla coil</span></b><span><span class="fr-only">Ses éclairs sautent d’un robot à l’autre.</span><span class="en-only">Its lightning jumps from robot to robot.</span></span></div></div>
-        <div class="tw"><img src="/assets/tc-t-mortier.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Mortier</span><span class="en-only">Mortar</span></b><span><span class="fr-only">Un obus, et tout le groupe vole en éclats.</span><span class="en-only">One shell and the whole pack goes flying.</span></span></div></div>
-        <div class="tw"><img src="/assets/tc-t-glace.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Tour de glace</span><span class="en-only">Ice tower</span></b><span><span class="fr-only">Elle gèle les robots sur place.</span><span class="en-only">Freezes robots in their tracks.</span></span></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="tsec plate">
-    <div class="band"><h2 class="bsc"><span class="fr-only">La Forge-Mère attaque</span><span class="en-only">The Forge Mother strikes</span></h2></div>
-    <div class="in">
-      <p><span class="fr-only">Vague après vague, la Forge-Mère envoie ses machines. Il faudra tout ton arsenal, et un coup de main de Nell.</span><span class="en-only">Wave after wave, the Forge Mother sends her machines. You’ll need your whole arsenal, and a hand from Nell.</span></p>
-      <div class="foes3">
-        <div class="tw"><img src="/assets/tc-robots.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">L’armée de robots</span><span class="en-only">The robot army</span></b><span><span class="fr-only">Des petits trotteurs aux gros blindés, ils marchent sur ton atelier.</span><span class="en-only">From little trotters to heavy ironclads, they march on your workshop.</span></span></div></div>
-        <div class="tw"><img src="/assets/tc-boss.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Des boss géants</span><span class="en-only">Giant bosses</span></b><span><span class="fr-only">Au fond de la forge, les plus gros robots attendent leur tour.</span><span class="en-only">Deep in the forge, the biggest robots wait their turn.</span></span></div></div>
-        <div class="tw"><img src="/assets/tc-nell-action.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Nell entre en jeu</span><span class="en-only">Nell steps in</span></b><span><span class="fr-only">Déplace-la où ça chauffe et lance ses pouvoirs.</span><span class="en-only">Move her where it gets hot and unleash her powers.</span></span></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="tsec plate">
-    <div class="band"><h2 class="bsc"><span class="fr-only">Le jeu en fabrication</span><span class="en-only">Work in progress</span></h2></div>
-    <div class="in">
-      <div class="concept"><img src="/assets/tc-vallee.webp" alt="Turncore" width="1344" height="752" loading="lazy"><img src="/assets/tc-forge-boss.webp" alt="Turncore" width="1344" height="752" loading="lazy"></div>
-      <small><span class="fr-only">Images de concept : elles montrent la direction du jeu, qui est encore en fabrication.</span><span class="en-only">Concept images: they show where the game is heading. It’s still being built.</span></small>
-    </div>
-  </section>
-  <section class="tsec plate">
-    <div class="band"><h2 class="bsc"><span class="fr-only">Une question ?</span><span class="en-only">A question?</span></h2></div>
-    <div class="in">
-      <p><span class="fr-only">Le studio répond en français et en anglais.</span><span class="en-only">The studio answers in English and French.</span></p>
+      <p><span class="fr-only">Turncore est en cours de fabrication. Les images du jeu et la date de sortie arriveront ici. Une question d’ici là ? Le studio répond en français et en anglais.</span><span class="en-only">Turncore is being built. Game images and the release date will show up here. A question until then? The studio answers in English and French.</span></p>
       <div class="ybtns"><a class="tgo bsc" href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help and contact</span></a></div>
     </div>
   </section>
