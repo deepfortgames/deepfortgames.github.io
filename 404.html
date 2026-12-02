@@ -108,9 +108,8 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* pages du studio (accueil, studio, aide, confidentialité, mentions) : fond illustré (fort Deepfort au crépuscule) sous le ciel animé */
 .home,.flat{--bg:#1A1030;--s1:#1E1436;--s2:#2A1E48;--line:rgba(220,200,255,.14);--mu:#BDB2D3}
 .home body,.flat body{position:relative;background:#1A1030}
-.home body::before,.flat body::before{content:'';position:absolute;left:0;right:0;bottom:0;top:calc(var(--sh,520px) - 40px);z-index:-2;--ih:calc(max(100vw,1200px) * .56);background:linear-gradient(to top,rgba(26,16,48,.35),rgba(26,16,48,0) 12%,rgba(26,16,48,0) calc(var(--ih) * .62),#1A1030 calc(var(--ih) * .98)),url(/assets/studio-fond.webp) 50% 100%/max(100%,1200px) auto no-repeat}
-.flat body::before{top:260px}
-@media (max-width:700px){.home body::before,.flat body::before{--ih:calc(100vw * 1.787);background:linear-gradient(to top,rgba(26,16,48,.3),rgba(26,16,48,0) 10%,rgba(26,16,48,0) calc(var(--ih) * .7),#1A1030 calc(var(--ih) * .98)),url(/assets/studio-fond-m.webp) 50% 100%/100% auto no-repeat}}
+.home body::before,.flat body::before{content:'';position:fixed;inset:0;z-index:-2;background:linear-gradient(to bottom,rgba(26,16,48,.55),rgba(26,16,48,.15) 45%,rgba(26,16,48,.1)),url(/assets/studio-fond.webp) 50% 100%/cover no-repeat #1A1030}
+@media (max-width:700px) and (orientation:portrait){.home body::before,.flat body::before{background-image:linear-gradient(to bottom,rgba(26,16,48,.55),rgba(26,16,48,.15) 45%,rgba(26,16,48,.1)),url(/assets/studio-fond-m.webp)}}
 .home .nav,.flat .nav{background:#140C26}
 .home .card,.flat .card{box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 /* page d'un jeu : reprend la direction artistique du jeu (Yummy Trip : carte du monde, bandeaux rouges, cartes crème, boutons jaunes, police Fredoka) */
