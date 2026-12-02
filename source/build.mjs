@@ -5,7 +5,7 @@
  * Pages : accueil du studio, une page par jeu (GAMES), politique de confidentialité par jeu (16 langues),
  * « Aide et contact » commun (/support/, 16 langues : FAQ du jeu + formulaire Web3Forms), mentions légales, 404.
  * Style (V4, 2/12/2026, demande d'Aurélien) : surfaces pleines, plus de « liquid glass » ; le studio a son propre décor
- * (montagne et porte du fort, assets/deepfort-scene.svg), chaque jeu garde son univers sur sa page.
+ * (ciel chaud animé qui contraste avec le logo gris-bleu ; animations coupées si « mouvement réduit »), chaque jeu garde son univers sur sa page.
  * Les valeurs entre crochets de config.json (société, téléphone…) ne s'affichent pas tant qu'elles ne sont pas remplies.
  *
  * Adresses à ne pas changer (utilisées par les jeux et les stores) :
@@ -70,13 +70,37 @@ h1{font-size:clamp(34px,5.6vw,62px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-
 p{margin:0}.mu{color:var(--mu)}
 .eyebrow{display:block;font:700 13px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
 /* décor du studio : montagne et porte du fort, en haut de page, fondu vers le fond */
-.scene{position:absolute;inset:0 0 auto;height:var(--sh,520px);z-index:-1;background:var(--bg) url(/assets/deepfort-scene.svg) 50% 100%/cover no-repeat;overflow:hidden}
-.scene::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,31,0) 80%,var(--bg))}
-.home .scene{--sh:min(860px,100svh)}
-.flat .scene{--sh:340px;opacity:.6;background-position:50% 30%;background-size:max(100%,1600px) auto}
+.scene{position:absolute;inset:0 0 auto;height:var(--sh,520px);z-index:-1;overflow:hidden;
+  background:linear-gradient(160deg,var(--k1),var(--k2) 35%,var(--k3) 65%,var(--k4));background-size:220% 220%;animation:sky 22s ease-in-out infinite alternate}
+:root{--k1:#FFB93D;--k2:#FF7A3D;--k3:#FF4F7B;--k4:#8B3DFF}
+@keyframes sky{from{background-position:0% 0%}to{background-position:100% 100%}}
+.home .scene{--sh:min(900px,100svh)}
+.flat .scene{--sh:300px}
+.scene .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:orb 26s ease-in-out infinite alternate}
+.scene .o1{width:46vw;height:46vw;left:-12vw;top:-14vw;background:#FFE27A}
+.scene .o2{width:40vw;height:40vw;right:-10vw;top:10%;background:#FF3D8B;animation-duration:31s;animation-delay:-8s}
+.scene .o3{width:36vw;height:36vw;left:30%;bottom:-16vw;background:#6C3BFF;animation-duration:35s;animation-delay:-14s}
+@keyframes orb{to{transform:translate(8vw,6vw) scale(1.15)}}
+.scene .cl{position:absolute;left:0;height:var(--h);width:calc(var(--h)*3.2);border-radius:999px;background:#fff;opacity:var(--o);
+  animation:cloud var(--d) linear infinite;animation-delay:var(--dl)}
+.scene .cl::before,.scene .cl::after{content:'';position:absolute;border-radius:50%;background:inherit}
+.scene .cl::before{width:calc(var(--h)*1.3);height:calc(var(--h)*1.3);left:18%;bottom:30%}
+.scene .cl::after{width:calc(var(--h)*1.8);height:calc(var(--h)*1.8);left:42%;bottom:20%}
+@keyframes cloud{from{transform:translateX(-40vw)}to{transform:translateX(120vw)}}
+.scene .sp{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:#FFF6D6;box-shadow:0 0 10px 2px rgba(255,236,170,.9);
+  animation:rise var(--d) linear infinite;animation-delay:var(--dl);opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}80%{opacity:.7}100%{transform:translate(var(--x),calc(var(--sh,520px) * -1));opacity:0}}
+.scene .gem{position:absolute;width:var(--s);height:var(--s);border:3px solid rgba(255,255,255,.75);border-radius:22%;background:rgba(255,255,255,.14);
+  animation:gem var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes gem{from{transform:translateY(0) rotate(45deg)}to{transform:translateY(-26px) rotate(135deg)}}
+.scene .wave{position:absolute;left:0;bottom:-1px;width:200%;height:90px;animation:wave 18s linear infinite}
+.scene .wave.w2{height:70px;opacity:.5;animation-duration:12s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-50%)}}
+.flat .scene .wave{height:60px}.flat .scene .wave.w2{height:46px}
+@media (prefers-reduced-motion:reduce){.scene,.scene *{animation:none!important}.scene .sp{display:none}.hero .logo{animation:none!important}}
 /* barre du haut */
-.nav{position:sticky;top:0;z-index:30;background:rgba(11,17,27,.92);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(1px)){.nav{background:rgba(11,17,27,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+.nav{position:sticky;top:0;z-index:30;background:#0D141F;border-bottom:1px solid var(--line)}
+
 .nav .bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:10px 20px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:800;font-size:16.5px;letter-spacing:-.02em;margin-right:auto}
 .brand img{height:36px;width:auto}
@@ -101,9 +125,11 @@ main{padding:0 0 40px}
 .sec{padding:56px 0 0}.home .sec#jeux{padding-top:8px}.sec>h2{margin-bottom:8px}.sec>.mu{margin-bottom:26px;max-width:640px}
 /* accueil */
 .hero{min-height:calc(min(860px,100svh) - 62px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:7vh 0 150px}
-.hero .logo{width:min(230px,52vw);margin:0 auto 26px;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
-.hero h1{max-width:800px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
-.hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#C9D4E3}
+.hero .logo{width:min(250px,56vw);margin:0 auto 22px;display:block;filter:drop-shadow(0 18px 26px rgba(60,10,40,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero h1{max-width:820px;color:#1A1236}
+.hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#2E1A3E;font-weight:550}
+.hero .btn.p{background:#0D141F;color:#fff;box-shadow:0 12px 30px -10px rgba(40,10,40,.6)}.hero .btn.s{background:#fff;color:#0D141F;box-shadow:none}
 .hero .row{justify-content:center}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
 .gc{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:var(--tx);transition:transform .18s,border-color .18s}
@@ -207,6 +233,16 @@ const stores = (play, appstore) => `<div class="row">
 const LANG_JS = `<script>(function(){var q=(location.search.match(/[?&]lang=(fr|en)/)||[])[1],en=q?q==='en':!/^fr/i.test(navigator.language||'');var d=document.documentElement;if(en){d.classList.add('lang-en');d.lang='en'}
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.lang a').forEach(function(a){a.classList.toggle('on',(a.dataset.l==='en')===en)});if(q)document.querySelectorAll('a[href^="/"]').forEach(function(a){if(!/\\?/.test(a.getAttribute('href')))a.setAttribute('href',a.getAttribute('href').replace(/(#|$)/,'?lang='+q+'$1'))})})})();</script>`;
 
+/* décor animé du studio : ciel en dégradé qui bouge, halos, nuages, étincelles qui montent, gemmes, vagues ; coupé si « mouvement réduit » */
+const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+const WAVE = (fill) => `<svg class="wave" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="${fill}" d="M0 50 Q150 10 300 50 T600 50 T900 50 T1200 50 T1500 50 T1800 50 T2100 50 T2400 50 V90 H0Z"/></svg>`;
+const SCENE = `<div class="scene" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  ${[[9, '9%', .45, 70, -10], [6, '22%', .3, 95, -60], [12, '3%', .25, 120, -30], [7, '58%', .3, 85, -40]].map(([h, t, o, d, dl]) => `<i class="cl" style="--h:${h * 6}px;top:${t};--o:${o};--d:${d}s;--dl:${dl}s"></i>`).join('')}
+  ${Array.from({ length: 22 }, (_, i) => `<i class="sp" style="left:${(rnd(i, 1) * 100).toFixed(1)}%;--s:${(3 + rnd(i, 2) * 5).toFixed(1)}px;--d:${(7 + rnd(i, 3) * 9).toFixed(1)}s;--dl:-${(rnd(i, 4) * 16).toFixed(1)}s;--x:${((rnd(i, 5) - .5) * 120).toFixed(0)}px"></i>`).join('')}
+  ${[[8, 22, 34], [86, 30, 26], [16, 62, 20], [78, 66, 30], [50, 12, 16]].map(([l, t, sz], i) => `<i class="gem" style="left:${l}%;top:${t}%;--s:${sz}px;--d:${5 + i * 1.3}s;--dl:-${i}s"></i>`).join('')}
+  ${WAVE('rgba(13,20,31,.6)').replace('class="wave"', 'class="wave w2"')}${WAVE('#0D141F')}
+</div>`;
 const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extraHead = '' }) => `<!doctype html>
 <html lang="fr" class="${cls}">
 <head>
@@ -224,7 +260,7 @@ const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extr
 ${bilingual ? LANG_JS : ''}${extraHead}
 </head>
 <body>
-${cls === 'game' ? '' : '<div class="scene" aria-hidden="true"></div>'}
+${cls === 'game' ? '' : SCENE}
 <header class="nav"><div class="bar">
   <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk${on === 'jeux' ? ' on' : ''}" href="/#jeux">${bilingual ? T('Jeux', 'Games') : 'Jeux · Games'}</a>
