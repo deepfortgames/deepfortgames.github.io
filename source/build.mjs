@@ -112,7 +112,8 @@ p{margin:0}.mu{color:var(--mu)}
 .lang{display:flex;gap:2px;margin-left:6px;padding:3px;border-radius:10px;background:rgba(255,255,255,.06);font:700 12px/1 var(--ff)}
 .lang a{color:var(--mu);text-decoration:none;padding:7px 9px;border-radius:8px}
 .lang a.on{background:var(--tx);color:var(--bg)}
-@media (max-width:640px){.brand span{display:none}.nav a.lk{padding:9px 9px;font-size:14px}}
+@media (max-width:640px){.brand span{display:none}.nav a.lk{padding:9px 8px;font-size:14px}}
+.nav a.lk{white-space:nowrap}@media (max-width:480px){.nav .xl{display:none}}
 /* boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15.5px/1 var(--ff);text-decoration:none;padding:15px 22px;border-radius:12px;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -338,9 +339,10 @@ ${bilingual ? LANG_JS : ''}${extraHead}
 <body>
 ${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : SCENE}
 <header class="nav"><div class="bar">
-  <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="brand" href="/studio/" title="${bilingual ? 'Le studio' : 'Le studio · The studio'}"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="lk${on === 'accueil' ? ' on' : ''}" href="/">${bilingual ? T('Accueil', 'Home') : 'Accueil · Home'}</a>
   <a class="lk${on === 'jeux' ? ' on' : ''}" href="/#jeux">${bilingual ? T('Jeux', 'Games') : 'Jeux · Games'}</a>
-  <a class="lk${on === 'aide' ? ' on' : ''}" href="/support/">${bilingual ? T('Aide et contact', 'Help') : 'Aide · Help'}</a>
+  <a class="lk${on === 'aide' ? ' on' : ''}" href="/support/">${bilingual ? T('Aide<span class="xl"> et contact</span>', 'Help') : 'Aide · Help'}</a>
   ${bilingual ? '<div class="lang"><a href="?lang=fr" data-l="fr">FR</a><a href="?lang=en" data-l="en">EN</a></div>' : ''}
 </div></header>
 ${body}
@@ -377,7 +379,7 @@ const gameCard = g => g.statut === 'sorti'
   : `<div class="gc card soon"><div class="door"></div><h3>${esc(g.name)}</h3><p class="mu">${T('Prochain jeu du studio, bientôt disponible.', 'The studio’s next game, coming soon.')}</p></div>`;
 write('index.html', page({
   title: 'Deepfort Games · studio de jeux mobiles', desc: 'Deepfort Games, studio indépendant de jeux mobiles. Yummy Trip : un tour du monde de la cuisine en 85 restaurants.',
-  cls: 'home',
+  cls: 'home', on: 'accueil',
   body: `<main class="wrap">
   <section class="hero">
     <img class="logo" src="/assets/logo-deepfort.webp" alt="Deepfort Games" width="640" height="504">
@@ -404,6 +406,34 @@ write('index.html', page({
   </section>
   <section class="sec">
     <div class="card help"><div><h3>${T('Une question, un souci dans un jeu ?', 'A question or a problem in a game?')}</h3><p class="mu">${T('Les réponses aux questions fréquentes et un formulaire pour nous écrire. Nous répondons en français et en anglais.', 'Answers to common questions and a form to write to us. We answer in English and French.')}</p></div>
+      <a class="btn p" href="/support/">${T('Aide et contact', 'Help and contact')}</a></div>
+  </section>
+</main>`,
+}));
+
+/* ---------- page du studio (lien « Deepfort Games » du menu) ---------- */
+write('studio/index.html', page({
+  title: 'Le studio · Deepfort Games', desc: 'Deepfort Games, studio indépendant de jeux mobiles basé à Lyon : qui nous sommes, nos jeux, comment nous joindre.',
+  cls: 'home', on: 'studio',
+  body: `<main class="wrap">
+  <section class="hero">
+    <img class="logo" src="/assets/logo-deepfort.webp" alt="Deepfort Games" width="640" height="504">
+    <h1>${T('Le studio', 'The studio')}</h1>
+    <p>${T('Deepfort Games est un petit studio indépendant de jeux mobiles, basé à Lyon. Nous faisons des jeux simples à prendre en main, colorés et soignés jusque dans les détails, pensés pour des parties courtes.', 'Deepfort Games is a small independent mobile game studio based in Lyon, France. We make games that are easy to pick up, colorful and polished down to the details, built for short sessions.')}</p>
+  </section>
+  <section class="sec studio">
+    <div class="card"><span class="eyebrow">${T('Nos jeux', 'Our games')}</span><h3>${T('Ce qu’on fabrique', 'What we make')}</h3>
+      <ul class="vals">
+        ${GAMES.map(g => `<li><span><b><a href="/${g.id}/" style="color:inherit">${esc(g.name)}</a></b>${g.genre}${g.statut === 'bientot' ? ' · ' + T('en fabrication', 'in the works') : ''}</span></li>`).join('\n        ')}
+      </ul></div>
+    <div class="card"><span class="eyebrow">${T('Notre façon de faire', 'How we work')}</span><ul class="vals">
+      <li><span><b>${T('Pas de pub au début', 'No ads at the start')}</b>${T('Les premiers niveaux se jouent sans publicité.', 'The first levels are ad-free.')}</span></li>
+      <li><span><b>${T('Achats facultatifs', 'Optional purchases')}</b>${T('Les achats restent toujours facultatifs.', 'Purchases always stay optional.')}</span></li>
+      <li><span><b>${T('Jouable d’une main', 'One-handed play')}</b>${T('Des parties courtes, à lancer n’importe où.', 'Short sessions you can start anywhere.')}</span></li>
+    </ul></div>
+  </section>
+  <section class="sec">
+    <div class="card help"><div><h3>${T('Nous écrire', 'Write to us')}</h3><p class="mu">${T('Une question sur un jeu, une idée, une demande pro ? Nous répondons en français et en anglais.', 'A question about a game, an idea, a business request? We answer in English and French.')}</p></div>
       <a class="btn p" href="/support/">${T('Aide et contact', 'Help and contact')}</a></div>
   </section>
 </main>`,
