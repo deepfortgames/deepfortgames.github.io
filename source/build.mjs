@@ -49,7 +49,9 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot' },
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, logo: '/assets/tc-logo.webp', cover: '/assets/tc-keyart.webp',
+    genre: T('Tower defense', 'Tower defense'),
+    line: T('Pose les robots de la vallée, améliore-les sur trois voies et repousse les machines de la Forge-Mère.', 'Place the valley’s robots, upgrade them along three paths and push back the Forge Mother’s machines.') },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 
@@ -58,6 +60,7 @@ const UR = { latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+
   'latin-ext': 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
   cyrillic: 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116' };
 const CSS = `${Object.keys(UR).map(s => `@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-${s}.woff2) format('woff2');unicode-range:${UR[s]}}`).join('')}
+@font-face{font-family:'Lilita One';font-display:swap;src:url(/assets/lilita-one.woff2) format('woff2')}
 @font-face{font-family:'YT Logo';font-weight:700;font-display:swap;src:url(/assets/fredoka-700.woff2) format('woff2')}
 :root{--bg:#0D141F;--s1:#151F2E;--s2:#1C283A;--line:rgba(190,210,240,.12);--tx:#EEF3FA;--mu:#A7B5C9;--amber:#FFB547;--amber2:#F08A1C;--steel:#9DB8DC;
   --ff:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;color-scheme:dark}
@@ -149,29 +152,88 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .help{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:28px 32px}
 .help>div{flex:1 1 320px}.help h3{margin-bottom:6px}
 @media (max-width:860px){.studio{grid-template-columns:1fr}.studio .card,.help{padding:24px 22px}.sec{padding-top:48px}}
-/* page d'un jeu */
-.crumb{display:inline-flex;gap:8px;align-items:center;margin:22px 0 0;color:var(--mu);text-decoration:none;font-weight:600;font-size:14.5px}.crumb:hover{color:var(--tx)}
-.gh{position:relative;margin-top:16px;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;align-items:end;min-height:460px;background:#1E4E74 url(/assets/yt-map.webp) 50% 50%/cover}
-.gh::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,32,.78),rgba(8,18,32,.35) 60%,rgba(8,18,32,.1))}
-.gh>*{position:relative}
-.gh .txt{padding:46px 10px 46px 44px;align-self:center}
-.gh .txt p{margin:20px 0 28px;font-size:clamp(17px,2vw,19px);color:#E3ECF6;max-width:540px}
-.gh .chef{display:block;width:auto;height:420px;margin:0 auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.4))}
-@media (max-width:860px){.gh{grid-template-columns:1fr;min-height:0;text-align:center}.gh::before{background:rgba(8,18,32,.55)}.gh .txt{padding:34px 22px 10px}.gh .txt p{margin-left:auto;margin-right:auto}.gh .row{justify-content:center}.gh .chef{height:260px}}
+/* page d'un jeu : reprend la direction artistique du jeu (Yummy Trip : carte du monde, bandeaux rouges, cartes crème, boutons jaunes, police Fredoka) */
+.game body{background:#53A6CA;color:#3A2414}
+.ybg{position:absolute;inset:0 0 auto;height:1150px;z-index:-1;background:url(/assets/yt-map.webp) 50% 0/cover no-repeat}
+.ybg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(83,166,202,0) 65%,#53A6CA)}
+@media (max-width:860px){.ybg{height:900px}}
+.game .nav{background:linear-gradient(#EE6A3C,#D9472A);border-bottom:0;box-shadow:0 4px 0 #A8321D}
+.game .nav a.lk.on{color:#FFE27A}.game .lang{background:rgba(0,0,0,.18)}.game .lang a{color:#FFE3D6}.game .lang a.on{background:#fff;color:#C33A22}
+.yt-f{font-family:'YT Logo',var(--ff);font-weight:700;letter-spacing:0}
+.crumb{display:inline-flex;gap:8px;align-items:center;margin:22px 0 0;padding:10px 16px;border-radius:14px;background:rgba(25,22,20,.82);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px}
+.gh{position:relative;margin-top:18px;display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:0}
+.gh .txt{background:#FFFBF2;border-radius:28px;padding:40px 44px 40px;box-shadow:0 6px 0 #E8D6B0,0 24px 50px -20px rgba(0,0,0,.45);align-self:center}
+.gh .txt p{margin:18px 0 26px;font-size:clamp(17px,2vw,19px);color:#6B4A2E;max-width:540px}
+.gh .chef{display:block;width:auto;height:440px;margin:0 auto -6px -30px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
+@media (max-width:860px){.gh{grid-template-columns:1fr;text-align:center}.gh .txt{padding:30px 22px 28px;order:2}.gh .txt p{margin-left:auto;margin-right:auto}.gh .row{justify-content:center}.gh .chef{height:250px;margin:0 auto -30px;position:relative;z-index:1}}
 .ytlogo{display:inline-flex;flex-direction:column;align-items:center;font-family:'YT Logo',var(--ff);font-weight:700;line-height:.9;letter-spacing:0;font-size:clamp(56px,8vw,92px)}
 .ytlogo .y{color:#FFC43A;background:linear-gradient(#FFF6BE 6%,#FFD04A 45%,#F5901E 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .05em 0 #5A2608) drop-shadow(.03em 0 0 #5A2608) drop-shadow(-.03em 0 0 #5A2608) drop-shadow(0 -.03em 0 #5A2608) drop-shadow(0 .14em .14em rgba(0,0,0,.4))}
 .ytlogo .t{margin-top:-.04em;padding:.06em .42em .1em;font-size:.6em;letter-spacing:.05em;color:#fff;background:linear-gradient(#FF7B57,#D8412F);border-radius:.32em;rotate:-4deg;box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .08em 0 #8E2217,0 .16em .22em rgba(0,0,0,.35)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.stat{padding:22px 22px 20px}
-.stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:8px;color:var(--amber)}
-.stat span{color:var(--mu);font-size:15px;line-height:1.45;display:block}
+.stat{padding:20px 20px 18px;background:#FFFBF2;border-radius:22px;box-shadow:0 5px 0 #E8D6B0,0 16px 30px -16px rgba(0,0,0,.4);text-align:center}
+.stat b{display:block;font-size:40px;line-height:1;margin-bottom:8px;color:#D9472A}
+.stat span{color:#6B4A2E;font-size:15px;line-height:1.4;display:block;font-weight:500}
 @media (max-width:860px){.stats{grid-template-columns:1fr 1fr}}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.shots img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
-@media (max-width:860px){.shots{grid-template-columns:1fr 1fr}}@media (max-width:520px){.shots{grid-template-columns:1fr}}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.links a{display:block;padding:20px 22px;text-decoration:none;color:var(--tx)}.links a:hover{border-color:rgba(255,181,71,.45)}
-.links a b{display:block;font-size:17px;margin-bottom:4px}.links a span{color:var(--mu);font-size:15px}
+.ysec{margin-top:34px;background:#FFFBF2;border-radius:28px;overflow:hidden;box-shadow:0 6px 0 #E8D6B0,0 24px 50px -20px rgba(0,0,0,.45)}
+.ysec .band{background:linear-gradient(#EE6A3C,#D9472A);padding:18px 24px;text-align:center}
+.ysec .band h2{color:#fff;font-size:clamp(26px,3.6vw,40px);line-height:1.1;text-shadow:0 3px 0 #7A2412}
+.ysec .in{padding:24px 26px 28px}.ysec .in>p{color:#6B4A2E;max-width:760px;margin:0 auto 22px;text-align:center;font-size:17px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shots img{display:block;width:100%;border-radius:16px;box-shadow:0 4px 0 #E8D6B0}
+@media (max-width:860px){.shots{grid-template-columns:1fr 1fr}}@media (max-width:520px){.shots{grid-template-columns:1fr}.ysec .in{padding:18px 14px 22px}}
+.ybtns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.ybtn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:18px;text-decoration:none;font-size:19px;color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #D99A12;transition:transform .12s}
+.ybtn:hover{transform:translateY(-2px)}.ybtn.alt{background:linear-gradient(#fff,#F3E6C8);box-shadow:inset 0 2px 0 #fff,0 5px 0 #CDB88C}
+.game footer{background:rgba(25,22,20,.92);border-top:0}
+/* carte Turncore sur l'accueil */
+.gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:400 15px/1 'Lilita One',var(--ff);letter-spacing:.04em;text-transform:uppercase;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);padding:8px 12px 7px;border-radius:10px;box-shadow:0 3px 0 #e07800}
+.tcc .hd .lg{width:auto;height:58px;border-radius:0}.tcc .gn{color:var(--mu);font-size:13.5px;font-weight:600}
+/* page Turncore : direction artistique du jeu (bleu-violet du titre, jaune soleil, Lilita One, contour encre, robots au cœur ambré) */
+.tc body{background:#2a1795;color:#fff}
+.tc .nav{background:linear-gradient(#3f7cff,#2f56e0);border-bottom:0;box-shadow:0 4px 0 #1a1033}
+.tc .nav a.lk.on{color:#ffe27a}.tc .lang{background:rgba(10,5,40,.3)}.tc .lang a{color:#dbe6ff}.tc .lang a.on{background:#fff;color:#2a1795}
+.lil{font-family:'Lilita One',var(--ff);font-weight:400;letter-spacing:.01em}
+.ink{color:#fff;text-shadow:0 3px 0 #1a1033,2px 0 0 #1a1033,-2px 0 0 #1a1033,0 -2px 0 #1a1033,2px 2px 0 #1a1033,-2px 2px 0 #1a1033,0 6px 14px rgba(10,5,40,.45)}
+.tch{position:relative;overflow:hidden;min-height:min(720px,92svh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 20px 70px;background:#38b6ff url(/assets/tc-keyart.webp) 50% 35%/cover}
+.tch::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(47,123,255,0) 30%,rgba(47,86,224,.55) 70%,#2f56e0)}
+.tch>*{position:relative}
+.tch .crumb{position:absolute;top:18px;left:max(20px,calc(50% - 540px));margin:0;background:rgba(26,16,51,.75)}
+.tch .lg{width:min(520px,84vw);height:auto;filter:drop-shadow(0 10px 0 rgba(26,16,51,.35)) drop-shadow(0 18px 30px rgba(10,5,40,.45));animation:tcf 5s ease-in-out infinite}
+@keyframes tcf{50%{transform:translateY(-10px) rotate(-1deg)}}
+.tch h1{font-size:clamp(30px,5vw,54px);margin:14px 0 10px}
+.tch p{max-width:620px;font-size:clamp(17px,2vw,19.5px);font-weight:600;text-shadow:0 2px 8px rgba(10,5,40,.6)}
+.tch .row{justify-content:center;margin-top:24px}
+.tc main{padding:0}
+.tcpill{text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:14px 22px 13px;border-radius:16px;font:400 20px/1 'Lilita One',var(--ff);letter-spacing:.03em;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #e07800,0 14px 24px -10px rgba(10,5,40,.6)}
+.tcpill.b{color:#fff;background:linear-gradient(#5a8cff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #141a5c,0 14px 24px -10px rgba(10,5,40,.6)}
+.tcs{position:relative;overflow:hidden;padding:64px 0 70px;background:linear-gradient(160deg,var(--a),var(--b))}
+.tcs.t1{--a:#2f56e0;--b:#5a1fc9}.tcs.t2{--a:#ff9d2e;--b:#c8236c}.tcs.t3{--a:#16d39a;--b:#0b5c8f}
+.tcs::before{content:'';position:absolute;left:50%;top:50%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg);animation:spin 80s linear infinite}
+.tcs .wrap{position:relative}
+.tcs h2{font-size:clamp(32px,4.6vw,52px);text-align:center;margin-bottom:10px}
+.tcs .lead{text-align:center;max-width:640px;margin:0 auto 34px;font-size:18px;font-weight:600;color:rgba(255,255,255,.92)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gear{position:absolute;width:var(--s);height:var(--s);opacity:.18;animation:spin var(--d) linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' d='M43 4h14l2 11 8 3 9-6 10 10-6 9 3 8 11 2v14l-11 2-3 8 6 9-10 10-9-6-8 3-2 11H43l-2-11-8-3-9 6-10-10 6-9-3-8-11-2V43l11-2 3-8-6-9 10-10 9 6 8-3z'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E") 50%/contain no-repeat}
+.robots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rb{position:relative;padding:18px 18px 20px;border-radius:24px;text-align:center;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
+.rb .pic{height:170px;display:grid;place-items:end center;border-radius:18px;background:radial-gradient(circle at 50% 70%,rgba(255,216,74,.45),rgba(255,216,74,0) 60%)}
+.rb .pic img{max-height:160px;width:auto;animation:bob 2.6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.rb h3{font-size:26px;margin:12px 0 6px}.rb p{font-size:15px;color:#e3e8ff;margin-bottom:10px}.rb i{display:block;font-size:14px;color:#ffe27a;font-style:italic}
+@media (max-width:960px){.robots{grid-template-columns:1fr 1fr}}@media (max-width:520px){.robots{grid-template-columns:1fr}}
+.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center}
+.duo .nell{position:relative;text-align:center}.duo .nell img{width:min(420px,90%);filter:drop-shadow(0 16px 24px rgba(60,5,40,.5));animation:bob 4s ease-in-out infinite}
+.bubble{padding:26px 28px;border-radius:24px;background:#fff;color:#2a2152;box-shadow:0 6px 0 #e2dcff,0 22px 40px -16px rgba(40,5,40,.6)}
+.bubble h3{font-size:30px;color:#c8236c;margin-bottom:6px}.bubble p{font-size:17px;margin-bottom:14px}
+.foes{display:flex;gap:16px;margin-top:8px}.foe{flex:1;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#f6f4ff}
+.foe img{width:64px;height:64px;object-fit:contain;animation:bob 3s ease-in-out infinite}.foe b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:21px;color:#2a2152}.foe span{font-size:15px;color:#6d64a3;line-height:1.35;display:block}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.foes{flex-direction:column}}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ft3{padding:24px;border-radius:22px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.ft3 b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:24px;margin-bottom:6px}.ft3 span{color:rgba(255,255,255,.9)}
+@media (max-width:860px){.feats{grid-template-columns:1fr}}
+.tc footer{margin-top:0;background:#1a1033;border-top:0}
+@media (prefers-reduced-motion:reduce){.tch .lg,.tcs::before,.gear,.rb .pic img,.duo .nell img,.foe img{animation:none!important}}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -260,7 +322,7 @@ const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extr
 ${bilingual ? LANG_JS : ''}${extraHead}
 </head>
 <body>
-${cls === 'game' ? '' : SCENE}
+${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tc' ? '' : SCENE}
 <header class="nav"><div class="bar">
   <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk${on === 'jeux' ? ' on' : ''}" href="/#jeux">${bilingual ? T('Jeux', 'Games') : 'Jeux · Games'}</a>
@@ -286,6 +348,15 @@ const gameCard = g => g.statut === 'sorti'
       <div class="cover">${g.shots.fr[0] ? `<img class="fr-only" src="/assets/${g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/${g.shots.en[0] || g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy">` : ''}</div>
       <div class="body">
         <div class="hd">${g.icon ? `<img src="${g.icon}" alt="" width="52" height="52">` : ''}<div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
+        <p class="mu">${g.line}</p>
+        <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
+      </div>
+    </a>`
+  : g.page ? `<a class="gc card tcc" href="/${g.id}/">
+      <div class="cover"><img src="${g.cover}" alt="" width="1600" height="900" loading="lazy"><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
+      <div class="body">
+        <div class="hd"><img class="lg" src="${g.logo}" alt="${esc(g.name)}" width="640" height="244"></div>
+        <small class="gn">${g.genre}</small>
         <p class="mu">${g.line}</p>
         <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
       </div>
@@ -333,7 +404,7 @@ write('index.html', page({
     title: 'Yummy Trip · jeu de cuisine · Deepfort Games', desc: 'Yummy Trip : cuisine et sers dans 85 restaurants de 17 pays, du hot-dog à la grande table.',
     cls: 'game', on: 'jeux',
     body: `<main class="wrap">
-  <a class="crumb" href="/#jeux">← ${T('Tous les jeux', 'All games')}</a>
+  <a class="crumb" href="/#jeux">‹ ${T('Tous les jeux', 'All games')}</a>
   <section class="gh">
     <div class="txt">
       <span class="ytlogo" translate="no" aria-label="Yummy Trip"><span class="y">Yummy</span><span class="t">Trip</span></span>
@@ -343,22 +414,78 @@ write('index.html', page({
     ${has('yt-chef.webp') ? '<img class="chef" src="/assets/yt-chef.webp" alt="" width="438" height="620">' : ''}
   </section>
   <div class="stats">
-    <div class="stat card"><b>17</b><span>${T('pays, de New York au Japon', 'countries, from New York to Japan')}</span></div>
-    <div class="stat card"><b>85</b><span>${T('restaurants, du stand de rue à la grande table', 'restaurants, from street stall to fine dining')}</span></div>
-    <div class="stat card"><b>2 550</b><span>${T('niveaux : défis chrono, rushs, niveaux détente', 'levels: time challenges, rushes, chill levels')}</span></div>
-    <div class="stat card"><b>16</b><span>${T('langues, et ça se joue sans connexion', 'languages, and it plays offline')}</span></div>
+    <div class="stat"><b class="yt-f">17</b><span>${T('pays, de New York au Japon', 'countries, from New York to Japan')}</span></div>
+    <div class="stat"><b class="yt-f">85</b><span>${T('restaurants, du stand de rue à la grande table', 'restaurants, from street stall to fine dining')}</span></div>
+    <div class="stat"><b class="yt-f">2 550</b><span>${T('niveaux : défis chrono, rushs, niveaux détente', 'levels: time challenges, rushes, chill levels')}</span></div>
+    <div class="stat"><b class="yt-f">16</b><span>${T('langues, et ça se joue sans connexion', 'languages, and it plays offline')}</span></div>
   </div>
-  <section class="sec">
-    <h2>${T('Cuisine, améliore, voyage.', 'Cook, upgrade, travel.')}</h2>
-    <p class="mu">${T('Améliore ta cuisine, tes ingrédients et ta déco, débloque de nouveaux pays et décroche les 3 étoiles. Gratuit, avec des publicités et des achats intégrés facultatifs.', 'Upgrade your kitchen, ingredients and decor, unlock new countries and earn all 3 stars. Free to play, with ads and optional in-app purchases.')}</p>
-    ${shotHtml('fr')}${shotHtml('en')}
+  <section class="ysec">
+    <div class="band"><h2 class="yt-f">${T('Cuisine, améliore, voyage !', 'Cook, upgrade, travel!')}</h2></div>
+    <div class="in">
+      <p>${T('Améliore ta cuisine, tes ingrédients et ta déco, débloque de nouveaux pays et décroche les 3 étoiles. Gratuit, avec des publicités et des achats intégrés facultatifs.', 'Upgrade your kitchen, ingredients and decor, unlock new countries and earn all 3 stars. Free to play, with ads and optional in-app purchases.')}</p>
+      ${shotHtml('fr')}${shotHtml('en')}
+    </div>
   </section>
-  <section class="sec">
-    <h2>${T('Aide et infos', 'Help and info')}</h2>
-    <p class="mu">${T('Achats, progression, publicité : les réponses sont dans l’aide du jeu.', 'Purchases, progress, ads: the answers are in the game’s help page.')}</p>
-    <div class="links">
-      <a class="card" href="/support/?jeu=yummy-trip"><b>${T('Aide et FAQ de Yummy Trip', 'Yummy Trip help and FAQ')}</b><span>${T('Questions fréquentes et formulaire de contact', 'Common questions and contact form')}</span></a>
-      <a class="card" href="/yummy-trip/confidentialite/"><b>${T('Politique de confidentialité', 'Privacy policy')}</b><span>${T('Publicité, achats, données : en 16 langues', 'Ads, purchases, data: in 16 languages')}</span></a>
+  <section class="ysec">
+    <div class="band"><h2 class="yt-f">${T('Besoin d’aide ?', 'Need help?')}</h2></div>
+    <div class="in">
+      <p>${T('Achats, progression, publicité : les réponses sont dans l’aide du jeu, avec un formulaire pour nous écrire.', 'Purchases, progress, ads: the answers are in the game’s help page, with a form to write to us.')}</p>
+      <div class="ybtns"><a class="ybtn yt-f" href="/support/?jeu=yummy-trip">${T('Aide et FAQ', 'Help and FAQ')}</a><a class="ybtn alt yt-f" href="/yummy-trip/confidentialite/">${T('Confidentialité', 'Privacy')}</a></div>
+    </div>
+  </section>
+</main>`,
+  }));
+}
+
+/* ---------- page Turncore (à venir) : univers du jeu, logo, robots, Nell et la Forge-Mère ---------- */
+{
+  const gears = [[4, 12, 120, 40], [88, 8, 90, 30], [92, 70, 140, 50], [6, 78, 70, 26]].map(([l, t, sz, d], i) => `<i class="gear" style="left:${l}%;top:${t}%;--s:${sz}px;--d:${d}s;${i % 2 ? 'animation-direction:reverse' : ''}"></i>`).join('');
+  const robot = (img, name, fr, en, sfr, sen, i) => `<div class="rb"><div class="pic"><img src="/assets/tc-${img}.webp" alt="" loading="lazy" style="--dl:-${i * .6}s"></div><h3 class="lil ink">${name}</h3><p>${T(fr, en)}</p><i>${T(sfr, sen)}</i></div>`;
+  write('turncore/index.html', page({
+    title: 'Turncore · tower defense · Deepfort Games', desc: 'Turncore, le prochain jeu de Deepfort Games : un tower defense où les robots de la vallée défendent Rivebrune contre la Forge-Mère.',
+    cls: 'tc', on: 'jeux',
+    body: `<main>
+  <section class="tch">
+    <a class="crumb" href="/#jeux">‹ ${T('Tous les jeux', 'All games')}</a>
+    <img class="lg" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244">
+    <h1 class="lil ink">${T('Défends la vallée de Rivebrune !', 'Defend the Rivebrune valley!')}</h1>
+    <p>${T('Un tower defense où tu poses librement les robots de la vallée, les améliores sur trois voies et repousses les machines de la Forge-Mère.', 'A tower defense game where you freely place the valley’s robots, upgrade them along three paths and push back the Forge Mother’s machines.')}</p>
+    <div class="row"><span class="tcpill">${T('Bientôt sur mobile', 'Coming soon to mobile')}</span><a class="tcpill b" href="#robots">${T('Voir les robots', 'Meet the robots')}</a></div>
+  </section>
+  <section class="tcs t1" id="robots">${gears}
+    <div class="wrap">
+      <h2 class="lil ink">${T('Les robots de la vallée', 'The valley’s robots')}</h2>
+      <p class="lead">${T('Avant la guerre, ils travaillaient à la ferme. Nell les a recâblés pour défendre Rivebrune.', 'Before the war, they worked on the farm. Nell rewired them to defend Rivebrune.')}</p>
+      <div class="robots">
+        ${robot('herisson', 'Hérisson', 'Crache des clous tout autour de lui.', 'Sprays nails all around it.', 'Il gardait le poulailler de madame Rose. Les renards ne s’en approchaient plus.', 'He guarded Mrs. Rose’s henhouse. No fox ever came near it again.', 0)}
+        ${robot('tesla', 'Tesla', 'Un robot-bobine qui lance des éclairs en chaîne.', 'A coil robot that throws chain lightning.', 'Il alimentait les lampes du village. Barnabé l’a un peu trop bien réglé.', 'He powered the village lamps. Barnabé tuned him a little too well.', 1)}
+        ${robot('epouvantail', 'Épouvantail', 'Un tireur d’élite : il tire partout sur la carte.', 'A sharpshooter: it can hit anywhere on the map.', 'Il effrayait les corbeaux. Les robots, eux, ne rient plus du tout.', 'He used to scare off crows. The robots aren’t laughing either.', 2)}
+        ${robot('titan', 'Titan', 'Le super-robot de la vallée : il tire plus vite que tout.', 'The valley’s super robot: it outshoots everything.', 'Personne ne sait qui l’a construit. Il est arrivé un soir, un cœur ambré dans la poitrine.', 'No one knows who built him. He showed up one night, an amber core in his chest.', 3)}
+      </div>
+    </div>
+  </section>
+  <section class="tcs t2">${gears}
+    <div class="wrap duo">
+      <div class="nell"><img src="/assets/tc-nell.webp" alt="Nell" width="442" height="466" loading="lazy"></div>
+      <div class="bubble">
+        <h3 class="lil">${T('Nell contre la Forge-Mère', 'Nell versus the Forge Mother')}</h3>
+        <p>${T('Nell, la mécanicienne du village : sa clé à molette revient comme un boomerang, et elle construit des mini-tourelles. En face, la Forge-Mère envoie ses robots de guerre sur les routes de la vallée.', 'Nell, the village mechanic: her wrench comes back like a boomerang, and she builds mini-turrets. Against her, the Forge Mother sends her war robots down the valley roads.')}</p>
+        <div class="foes">
+          <div class="foe"><img src="/assets/tc-trot.webp" alt="" loading="lazy"><div><b>${T('Trotteur', 'Trotter')}</b><span>${T('Il marche droit sur ton atelier.', 'It marches straight for your workshop.')}</span></div></div>
+          <div class="foe"><img src="/assets/tc-zeppelin.webp" alt="" loading="lazy" style="animation-delay:-1s"><div><b>${T('Zeppelin de fer', 'Iron Zeppelin')}</b><span>${T('Il lâche des Blindés quand il tombe.', 'It drops Ironclads when it goes down.')}</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tcs t3">${gears}
+    <div class="wrap">
+      <h2 class="lil ink">${T('Ta défense, tes règles', 'Your defense, your rules')}</h2>
+      <p class="lead">${T('Turncore est en fabrication. Il arrive bientôt sur téléphone.', 'Turncore is being built. It’s coming soon to phones.')}</p>
+      <div class="feats">
+        <div class="ft3"><b>${T('Pose où tu veux', 'Place anywhere')}</b><span>${T('Pas de cases : chaque robot se pose librement sur la carte.', 'No grid: every robot can go anywhere on the map.')}</span></div>
+        <div class="ft3"><b>${T('Trois voies', 'Three paths')}</b><span>${T('Chaque robot s’améliore sur trois voies, pendant la partie.', 'Every robot upgrades along three paths, during the match.')}</span></div>
+        <div class="ft3"><b>${T('Des boss géants', 'Giant bosses')}</b><span>${T('Reine du Givre, Grand Foreur, Jumeaux : la Forge ne recule devant rien.', 'Frost Queen, Great Driller, the Twins: the Forge stops at nothing.')}</span></div>
+      </div>
     </div>
   </section>
 </main>`,
