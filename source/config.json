@@ -1,0 +1,14 @@
+{
+  "_note": "Réglages du site Deepfort Games (GitHub Pages). Remplacer les valeurs entre crochets, puis relancer : node scripts/build-site.mjs",
+  "baseUrl": "https://deepfortgames.com",
+  "studio": "Deepfort Games",
+  "societe": "[À COMPLÉTER : forme juridique, capital, n° RCS et adresse du siège (domiciliation)]",
+  "societe_court": "64 rue Waldeck-Rousseau, 69006 Lyon, France",
+  "email": "contact@deepfortgames.com",
+  "web3forms_key": "8377d754-d1c3-4a0e-bc91-1ddcd7826c89",
+  "_web3forms": "Clé d'accès Web3Forms du formulaire de /support/ (gratuite, demandée sur web3forms.com avec l'adresse contact@). Vide : le bouton Envoyer ouvre l'appli mail du joueur, vers l'adresse ci-dessus.",
+  "telephone": "[TÉLÉPHONE DE LA SOCIÉTÉ À COMPLÉTER]",
+  "directeur_publication": "[À COMPLÉTER : nom du représentant légal de la société]",
+  "admob_publisher_id": "",
+  "play_url": ""
+}

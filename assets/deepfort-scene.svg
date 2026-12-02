@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070C16"/>
+      <stop offset=".55" stop-color="#121D30"/>
+      <stop offset="1" stop-color="#1B2A40"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="800" cy="760" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB547" stop-opacity=".55"/>
+      <stop offset=".25" stop-color="#F08A1C" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#7A3E12" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#F08A1C"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B3A52"/>
+      <stop offset="1" stop-color="#1A2537"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#233149"/>
+      <stop offset="1" stop-color="#131C2B"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2538"/>
+      <stop offset="1" stop-color="#0D141F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="#C9D8EE">
+    <circle cx="120" cy="90" r="1.4" opacity=".7"/><circle cx="260" cy="170" r="1" opacity=".5"/><circle cx="380" cy="60" r="1.2" opacity=".6"/>
+    <circle cx="520" cy="140" r="1" opacity=".4"/><circle cx="640" cy="40" r="1.5" opacity=".7"/><circle cx="760" cy="120" r="1" opacity=".45"/>
+    <circle cx="930" cy="70" r="1.3" opacity=".6"/><circle cx="1040" cy="160" r="1" opacity=".4"/><circle cx="1180" cy="50" r="1.4" opacity=".65"/>
+    <circle cx="1300" cy="130" r="1" opacity=".45"/><circle cx="1430" cy="80" r="1.5" opacity=".7"/><circle cx="1540" cy="190" r="1" opacity=".4"/>
+    <circle cx="200" cy="260" r="1" opacity=".35"/><circle cx="460" cy="240" r="1.1" opacity=".35"/><circle cx="1110" cy="250" r="1.1" opacity=".35"/>
+    <circle cx="1380" cy="270" r="1" opacity=".3"/><circle cx="60" cy="200" r="1" opacity=".4"/><circle cx="860" cy="210" r="1" opacity=".3"/>
+  </g>
+  <!-- chaîne lointaine -->
+  <path fill="url(#m3)" d="M0 560 L120 470 L210 520 L330 400 L430 480 L520 430 L610 500 L700 440 L800 360 L900 440 L990 410 L1080 490 L1190 410 L1290 470 L1400 380 L1500 460 L1600 420 V900 H0Z"/>
+  <!-- lueur de la porte -->
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <!-- montagne du fort -->
+  <path fill="url(#m2)" d="M380 900 L560 640 L640 600 L700 520 L760 450 L800 330 L840 450 L900 520 L960 600 L1040 640 L1220 900Z"/>
+  <path fill="#2E3E58" opacity=".55" d="M800 330 L760 450 L700 520 L760 520 L800 430 Z"/>
+  <path fill="#0F1724" opacity=".5" d="M800 330 L840 450 L900 520 L960 600 L1040 640 L1220 900 L980 900 L900 640 L860 520 Z"/>
+  <!-- porte -->
+  <path fill="#2A3549" d="M742 812 V720 a58 58 0 0 1 116 0 V812Z"/>
+  <path fill="url(#door)" d="M758 812 V724 a42 42 0 0 1 84 0 V812Z"/>
+  <path fill="#FFE9B8" opacity=".55" d="M790 812 V716 a10 10 0 0 1 20 0 V812Z"/>
+  <!-- premier plan -->
+  <path fill="url(#m1)" d="M0 900 V700 L90 640 L200 700 L300 620 L420 720 L520 690 L600 760 L700 812 H900 L1000 760 L1090 700 L1190 730 L1290 630 L1400 700 L1500 650 L1600 690 V900Z"/>
+  <rect x="0" y="812" width="1600" height="88" fill="#0D141F"/>
+</svg>
