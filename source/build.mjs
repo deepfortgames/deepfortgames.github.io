@@ -188,15 +188,19 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* carte Turncore sur l'accueil */
 .gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
 /* page Turncore : ambiance du jeu seulement (le jeu n'est pas figé) : forge, laiton, braises, bandeaux rouges, boutons or, Barlow Semi Condensed */
-.tcg body{position:relative;min-height:100vh;background:#1E120C;color:#FFF7EA}
-.tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% 115%,#FF8A2A 0%,#C9461A 22%,#6A2412 45%,rgba(42,22,14,0) 70%),radial-gradient(60% 50% at 85% 10%,rgba(217,165,75,.28),transparent 70%),radial-gradient(50% 40% at 8% 30%,rgba(201,57,43,.35),transparent 70%),linear-gradient(#2E1B12,#1E120C 60%)}
-.tbg::before{content:'';position:absolute;inset:-10%;background:radial-gradient(40% 30% at 50% 100%,rgba(255,190,90,.35),transparent 70%);animation:glow 5s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.45;transform:scale(1.06)}}
-.tbg .gr{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));animation:spin var(--d,40s) linear infinite}
+.tcg body{position:relative;min-height:100vh;background:#3E8A2E;color:#FFF7EA}
+.tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(50% 40% at 80% 8%,rgba(255,255,255,.55),transparent 70%),linear-gradient(#2F7FE0 0%,#5DB4F5 35%,#A6DDFF 70%,#D8F2FF 100%)}
+.tbg .cl{position:absolute;width:var(--w,260px);height:calc(var(--w,260px) * .32);border-radius:999px;background:#fff;opacity:.9;filter:blur(2px);box-shadow:calc(var(--w,260px) * .22) calc(var(--w,260px) * -.1) 0 calc(var(--w,260px) * .02) #fff,calc(var(--w,260px) * -.2) calc(var(--w,260px) * -.05) 0 calc(var(--w,260px) * -.02) #fff;animation:drift var(--t,80s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes drift{from{translate:-30vw 0}to{translate:130vw 0}}
+.tbg .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(520px,60%)}
+.tbg .bolt{position:absolute;width:var(--w,180px);filter:drop-shadow(0 0 6px #7FE4FF) drop-shadow(0 0 16px #3AA8FF);opacity:0;animation:zap var(--t,4.5s) steps(1) infinite;animation-delay:var(--dl,0s)}
+@keyframes zap{0%,8%,14%{opacity:1}4%,11%,18%,100%{opacity:0}}
+
+.tbg .gr{position:absolute;filter:drop-shadow(0 10px 18px rgba(20,40,80,.35));animation:spin var(--d,40s) linear infinite}
 .tbg .gr.r{animation-direction:reverse}
 @keyframes spin{to{rotate:360deg}}
-.tbg .em{position:absolute;bottom:-10px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#FFF3C4,#FFB13A 45%,rgba(255,110,30,0) 70%);animation:rise var(--t,9s) linear infinite;animation-delay:var(--dl,0s);opacity:0}
-@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}80%{opacity:.9}100%{transform:translate(var(--x,30px),-105vh);opacity:0}}
+.tbg .em{position:absolute;bottom:-10px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#FFFFFF,#9BEBFF 40%,rgba(60,170,255,0) 70%);animation:tcrise var(--t,9s) linear infinite;animation-delay:var(--dl,0s);opacity:0}
+@keyframes tcrise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}80%{opacity:.9}100%{transform:translate(var(--x,30px),-105vh);opacity:0}}
 .tcg .nav{background:linear-gradient(#3D2C24,#2A1E1A);border-bottom:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08}
 .tcg .nav a.lk.on{color:#F3CF7A}.tcg .lang{background:rgba(0,0,0,.3)}.tcg .lang a{color:#E6CFAE}.tcg .lang a.on{background:linear-gradient(#F0B54E,#C9802A);color:#2A1608}
 .bsc{font-family:'Barlow SC',var(--ff);font-weight:800;letter-spacing:.01em}
@@ -227,7 +231,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tgo{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;text-decoration:none;font-size:21px;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 4px 0 #5A2C08,0 8px 18px rgba(255,140,40,.3),inset 0 2px 0 rgba(255,250,220,.65);transition:transform .12s}
 .tgo:hover{transform:translateY(-2px)}
 .tcg footer{background:rgba(23,12,8,.94);border-top:2px solid #5B3F2A}
-.tccover{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,#FF8A2A,#C9461A 30%,#5A2012 60%,#2A160E)}
+.tccover{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#2F7FE0,#7CC8F8 55%,#BFE8FF)}.tccover .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%}
 .tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
 .tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
 @media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
@@ -291,8 +295,11 @@ const gearPath = (n, ro, ri, rh) => { let d = ''; for (let i = 0; i < n; i++) { 
   return d + `Z M${50 + rh} 50 A${rh} ${rh} 0 1 0 ${50 - rh} 50 A${rh} ${rh} 0 1 0 ${50 + rh} 50Z`; };
 let gid = 0;
 const gear = (n = 12, hole = 14, style = '', cls = 'gr') => { const id = 'g' + (gid++); return `<svg class="${cls}" style="${style}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E0A040"/><stop offset="1" stop-color="#8A5418"/></linearGradient></defs><path d="${gearPath(n, 48, 39, hole)}" fill="url(#${id})" fill-rule="evenodd" stroke="#5A2C08" stroke-width="2"/><circle cx="50" cy="50" r="${(hole + 24) / 2 + 6}" fill="none" stroke="#8A5418" stroke-width="3" opacity=".7"/></svg>`; };
+const HILLS = `<svg class="hills" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 L120 170 L230 230 L360 120 L470 210 L600 150 L720 230 L860 110 L980 200 L1110 140 L1240 220 L1340 160 L1440 210 V520 H0Z" fill="#8FB7D8" opacity=".8"/><path d="M0 330 C180 250 330 300 480 270 S800 220 960 280 S1280 240 1440 290 V520 H0Z" fill="#7CC94A"/><path d="M0 400 C200 340 380 390 560 360 S900 320 1080 370 S1320 340 1440 360 V520 H0Z" fill="#5BAE3A"/><path d="M0 460 C240 420 460 470 700 440 S1150 410 1440 450 V520 H0Z" fill="#3E8A2E"/></svg>`;
+const bolt = (style) => `<svg class="bolt" style="${style}" viewBox="0 0 100 160" aria-hidden="true"><path d="M60 0 L30 60 L55 62 L20 160 L80 50 L52 48 L75 0Z" fill="#E8FBFF" stroke="#5CC8FF" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const clouds = () => [[ '8%', 300, 90, -10], ['30%', 220, 70, -40], ['18%', 180, 110, -70], ['42%', 260, 95, -25]].map(([top, w, t, dl]) => `<i class="cl" style="top:${top};--w:${w}px;--t:${t}s;--dl:${dl}s"></i>`).join('');
 const embers = () => Array.from({ length: 18 }, (_, i) => `<i class="em" style="left:${(i * 53 + 7) % 100}%;--s:${4 + (i * 7) % 7}px;--t:${7 + (i * 3) % 8}s;--dl:-${(i * 1.7) % 12}s;--x:${((i * 37) % 120) - 60}px"></i>`).join('');
-const TCBG = () => `<div class="tbg" aria-hidden="true">${gear(14, 16, 'width:460px;height:460px;left:-170px;top:90px;--d:60s')}${gear(10, 12, 'width:300px;height:300px;right:-110px;top:-60px;--d:34s', 'gr r')}${gear(12, 14, 'width:380px;height:380px;right:-140px;bottom:-150px;--d:48s')}${gear(9, 12, 'width:200px;height:200px;left:6%;bottom:-70px;--d:26s', 'gr r')}${embers()}</div>`;
+const TCBG = () => `<div class="tbg" aria-hidden="true">${clouds()}${gear(14, 16, 'width:420px;height:420px;left:-180px;top:120px;--d:60s')}${gear(10, 12, 'width:280px;height:280px;right:-110px;top:-70px;--d:34s', 'gr r')}${bolt('--w:90px;left:6%;top:38%;--t:5s;--dl:-1s')}${bolt('--w:70px;right:8%;top:30%;--t:6.5s;--dl:-3s;rotate:20deg')}${bolt('--w:60px;right:22%;top:8%;--t:7s;--dl:-5s;rotate:-15deg')}${HILLS}${embers()}</div>`;
 const stores = (play, appstore) => `<div class="row">
   ${play ? `<a class="store" href="${esc(play)}" rel="noopener">${ICO.play}<span><small>${T('Disponible sur', 'Get it on')}</small><b>Google Play</b></span></a>` : `<span class="store">${ICO.play}<span><small>${T('Bientôt sur', 'Coming soon to')}</small><b>Google Play</b></span></span>`}
   ${appstore ? `<a class="store" href="${esc(appstore)}" rel="noopener">${ICO.apple}<span><small>${T('Télécharger dans', 'Download on the')}</small><b>App Store</b></span></a>` : `<span class="store">${ICO.apple}<span><small>${T('Bientôt sur', 'Coming soon to')}</small><b>App Store</b></span></span>`}
@@ -359,7 +366,7 @@ const gameCard = g => g.statut === 'sorti'
       </div>
     </a>`
   : g.page ? `<a class="gc card tcc" href="/${g.id}/">
-      <div class="cover"><div class="tccover" aria-hidden="true">${gear(12, 14, 'width:55%;left:-14%;top:-30%;--d:50s')}${gear(10, 12, 'width:42%;right:-10%;bottom:-28%;--d:36s', 'gr r')}<div class="core">${gear(14, 22, '', '')}<i></i></div></div><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
+      <div class="cover"><div class="tccover" aria-hidden="true">${gear(12, 14, 'width:50%;left:-14%;top:-32%;--d:50s')}${gear(10, 12, 'width:36%;right:-10%;top:-20%;--d:36s', 'gr r')}${HILLS}<div class="core">${gear(14, 22, '', '')}<i></i></div></div><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
       <div class="body">
         <div class="hd"><img src="${g.icon}" alt="" width="52" height="52"><div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
         <p class="mu">${g.line}</p>
