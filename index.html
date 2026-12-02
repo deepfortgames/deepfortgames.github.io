@@ -12,7 +12,7 @@
 <link rel="icon" href="/assets/logo-deepfort.webp">
 <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Lilita One';font-display:swap;src:url(/assets/lilita-one.woff2) format('woff2')}
+@font-face{font-family:'Barlow SC';font-weight:600;font-display:swap;src:url(/assets/barlow-sc-600.woff2) format('woff2')}@font-face{font-family:'Barlow SC';font-weight:700;font-display:swap;src:url(/assets/barlow-sc-700.woff2) format('woff2')}@font-face{font-family:'Barlow SC';font-weight:800;font-display:swap;src:url(/assets/barlow-sc-800.woff2) format('woff2')}
 @font-face{font-family:'YT Logo';font-weight:700;font-display:swap;src:url(/assets/fredoka-700.woff2) format('woff2')}
 :root{--bg:#0D141F;--s1:#151F2E;--s2:#1C283A;--line:rgba(190,210,240,.12);--tx:#EEF3FA;--mu:#A7B5C9;--amber:#FFB547;--amber2:#F08A1C;--steel:#9DB8DC;
   --ff:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;color-scheme:dark}
@@ -116,12 +116,12 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .gh{position:relative;margin-top:18px;display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:0}
 .gh .txt{background:#FFFBF2;border-radius:28px;padding:40px 44px 40px;box-shadow:0 6px 0 #E8D6B0,0 24px 50px -20px rgba(0,0,0,.45);align-self:center}
 .gh .txt p{margin:18px 0 26px;font-size:clamp(17px,2vw,19px);color:#6B4A2E;max-width:540px}
-.gh .chef{display:block;width:auto;height:440px;margin:0 auto -6px -30px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
-@media (max-width:860px){.gh{grid-template-columns:1fr;text-align:center}.gh .txt{padding:30px 22px 28px;order:2}.gh .txt p{margin-left:auto;margin-right:auto}.gh .row{justify-content:center}.gh .chef{height:250px;margin:0 auto -30px;position:relative;z-index:1}}
+.gh .chef{display:block;width:auto;height:440px;margin:0 auto -22px -30px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
+@media (max-width:860px){.gh{grid-template-columns:1fr;text-align:center}.gh .txt{padding:30px 22px 28px;order:2}.gh .txt p{margin-left:auto;margin-right:auto}.gh .row{justify-content:center}.gh .txt{position:relative;z-index:2}.gh .chef{height:250px;margin:0 auto -30px;position:relative;z-index:1}}
 .ytlogo{display:inline-flex;flex-direction:column;align-items:center;font-family:'YT Logo',var(--ff);font-weight:700;line-height:.9;letter-spacing:0;font-size:clamp(56px,8vw,92px)}
 .ytlogo .y{color:#FFC43A;background:linear-gradient(#FFF6BE 6%,#FFD04A 45%,#F5901E 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .05em 0 #5A2608) drop-shadow(.03em 0 0 #5A2608) drop-shadow(-.03em 0 0 #5A2608) drop-shadow(0 -.03em 0 #5A2608) drop-shadow(0 .14em .14em rgba(0,0,0,.4))}
 .ytlogo .t{margin-top:-.04em;padding:.06em .42em .1em;font-size:.6em;letter-spacing:.05em;color:#fff;background:linear-gradient(#FF7B57,#D8412F);border-radius:.32em;rotate:-4deg;box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .08em 0 #8E2217,0 .16em .22em rgba(0,0,0,.35)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
 .stat{padding:20px 20px 18px;background:#FFFBF2;border-radius:22px;box-shadow:0 5px 0 #E8D6B0,0 16px 30px -16px rgba(0,0,0,.4);text-align:center}
 .stat b{display:block;font-size:40px;line-height:1;margin-bottom:8px;color:#D9472A}
 .stat span{color:#6B4A2E;font-size:15px;line-height:1.4;display:block;font-weight:500}
@@ -138,58 +138,52 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .ybtn:hover{transform:translateY(-2px)}.ybtn.alt{background:linear-gradient(#fff,#F3E6C8);box-shadow:inset 0 2px 0 #fff,0 5px 0 #CDB88C}
 .game footer{background:rgba(25,22,20,.92);border-top:0}
 /* carte Turncore sur l'accueil */
-.gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:400 15px/1 'Lilita One',var(--ff);letter-spacing:.04em;text-transform:uppercase;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);padding:8px 12px 7px;border-radius:10px;box-shadow:0 3px 0 #e07800}
+.gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
 .tcc .hd .lg{width:auto;height:58px;border-radius:0}.tcc .gn{color:var(--mu);font-size:13.5px;font-weight:600}
-/* page Turncore : direction artistique du jeu (bleu-violet du titre, jaune soleil, Lilita One, contour encre, robots au cœur ambré) */
-.tc body{background:#2a1795;color:#fff}
-.tc .nav{background:linear-gradient(#3f7cff,#2f56e0);border-bottom:0;box-shadow:0 4px 0 #1a1033}
-.tc .nav a.lk.on{color:#ffe27a}.tc .lang{background:rgba(10,5,40,.3)}.tc .lang a{color:#dbe6ff}.tc .lang a.on{background:#fff;color:#2a1795}
-.lil{font-family:'Lilita One',var(--ff);font-weight:400;letter-spacing:.01em}
-.ink{color:#fff;text-shadow:0 3px 0 #1a1033,2px 0 0 #1a1033,-2px 0 0 #1a1033,0 -2px 0 #1a1033,2px 2px 0 #1a1033,-2px 2px 0 #1a1033,0 6px 14px rgba(10,5,40,.45)}
-.tch{position:relative;overflow:hidden;min-height:min(720px,92svh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 20px 70px;background:#38b6ff url(/assets/tc-keyart.webp) 50% 35%/cover}
-.tch::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(47,123,255,0) 30%,rgba(47,86,224,.55) 70%,#2f56e0)}
-.tch>*{position:relative}
-.tch .crumb{position:absolute;top:18px;left:max(20px,calc(50% - 540px));margin:0;background:rgba(26,16,51,.75)}
-.tch .lg{width:min(520px,84vw);height:auto;filter:drop-shadow(0 10px 0 rgba(26,16,51,.35)) drop-shadow(0 18px 30px rgba(10,5,40,.45));animation:tcf 5s ease-in-out infinite}
-@keyframes tcf{50%{transform:translateY(-10px) rotate(-1deg)}}
-.tch h1{font-size:clamp(30px,5vw,54px);margin:14px 0 10px}
-.tch p{max-width:620px;font-size:clamp(17px,2vw,19.5px);font-weight:600;text-shadow:0 2px 8px rgba(10,5,40,.6)}
-.tch .row{justify-content:center;margin-top:24px}
-.tc main{padding:0}
-.tcpill{text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:14px 22px 13px;border-radius:16px;font:400 20px/1 'Lilita One',var(--ff);letter-spacing:.03em;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #e07800,0 14px 24px -10px rgba(10,5,40,.6)}
-.tcpill.b{color:#fff;background:linear-gradient(#5a8cff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #141a5c,0 14px 24px -10px rgba(10,5,40,.6)}
-.tcs{position:relative;overflow:hidden;padding:64px 0 70px;background:var(--bgi) 50% 50%/cover}
-.tcs::after{content:'';position:absolute;inset:0;background:var(--ov)}
-.tcs.t1{--bgi:url(/assets/tc-herbe.webp);background-size:480px;--ov:linear-gradient(rgba(47,86,224,.35),rgba(20,60,20,.1))}
-.tcs.t2{--bgi:url(/assets/tc-attaque.webp);--ov:linear-gradient(90deg,rgba(40,5,20,.15),rgba(40,5,20,.55))}
-.tcs.t3{--bgi:url(/assets/tc-atelier.webp);--ov:rgba(26,16,51,.55)}
-.tcs .wrap{z-index:1}
-.tcs .wrap{position:relative}
-.tcs .lead{text-shadow:0 2px 8px rgba(10,5,40,.7)}
-.tcs h2{font-size:clamp(32px,4.6vw,52px);text-align:center;margin-bottom:10px}
-.tcs .lead{text-align:center;max-width:640px;margin:0 auto 34px;font-size:18px;font-weight:600;color:rgba(255,255,255,.92)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.robots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.rb{position:relative;padding:18px 18px 20px;border-radius:24px;text-align:center;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
-.rb .pic{height:170px;display:grid;place-items:end center;border-radius:18px;background:radial-gradient(circle at 50% 70%,rgba(255,216,74,.45),rgba(255,216,74,0) 60%)}
-.rb .pic img{max-height:160px;width:auto;animation:bob 2.6s ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.rb h3{font-size:26px;margin:12px 0 6px}.rb p{font-size:15px;color:#e3e8ff;margin-bottom:10px}.rb i{display:block;font-size:14px;color:#ffe27a;font-style:italic}
-@media (max-width:960px){.robots{grid-template-columns:1fr 1fr}}@media (max-width:520px){.robots{grid-template-columns:1fr}}
-.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center}
-.duo .nell{position:relative;text-align:center}.duo .nell img{width:min(420px,90%);filter:drop-shadow(0 16px 24px rgba(60,5,40,.5));animation:bob 4s ease-in-out infinite}
-.bubble{padding:26px 28px;border-radius:24px;background:#fff;color:#2a2152;box-shadow:0 6px 0 #e2dcff,0 22px 40px -16px rgba(40,5,40,.6)}
-.bubble h3{font-size:30px;color:#c8236c;margin-bottom:6px}.bubble p{font-size:17px;margin-bottom:14px}
-.foes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}.foe{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#f6f4ff}
-.foe img{width:64px;height:64px;object-fit:contain;animation:bob 3s ease-in-out infinite}.foe b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:21px;color:#2a2152}.foe span{font-size:15px;color:#6d64a3;line-height:1.35;display:block}
-@media (max-width:860px){.duo{grid-template-columns:1fr}.foes{grid-template-columns:1fr}}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.ft3{padding:24px;border-radius:22px;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
-.ft3 img{float:right;height:90px;margin:-10px -6px 0 8px}
-.ft3 b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:24px;margin-bottom:6px}.ft3 span{color:rgba(255,255,255,.9)}
-@media (max-width:860px){.feats{grid-template-columns:1fr}}
-.tc footer{margin-top:0;background:#1a1033;border-top:0}
-@media (prefers-reduced-motion:reduce){.tch .lg,.rb .pic img,.duo .nell img,.foe img{animation:none!important}}
+/* page Turncore : DA du jeu (vallée peinte, panneaux brun chaud à liseré laiton, bannières rouges à engrenage, boutons or, Barlow Semi Condensed) */
+.tcg body{position:relative;background:#24170F;color:#FFF7EA}
+.tbg{position:absolute;inset:0 0 auto;height:1300px;z-index:-1;background:url(/assets/tc-cover.webp) 50% 0/cover no-repeat}
+.tbg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(36,23,15,0) 55%,#24170F)}
+.tbg2{position:absolute;inset:auto 0 0;height:1900px;z-index:-1;background:url(/assets/tc-forge-boss.webp) 50% 100%/cover no-repeat}
+.tbg2::after{content:'';position:absolute;inset:0;background:linear-gradient(#24170F,rgba(36,23,15,.45) 35%,rgba(36,23,15,.6))}
+@media (max-width:860px){.tbg{height:820px}.tbg2{height:1400px}}
+.tcg .nav{background:linear-gradient(#3D2C24,#2A1E1A);border-bottom:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08}
+.tcg .nav a.lk.on{color:#F3CF7A}.tcg .lang{background:rgba(0,0,0,.3)}.tcg .lang a{color:#E6CFAE}.tcg .lang a.on{background:linear-gradient(#F0B54E,#C9802A);color:#2A1608}
+.bsc{font-family:'Barlow SC',var(--ff);font-weight:800;letter-spacing:.01em}
+.plate{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 4px 0 #170C08,0 22px 44px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.16)}
+.tcg .crumb{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08;color:#FFF7EA}
+.tcg .gh .txt{border-radius:22px;align-self:center}
+.tcg .gh .txt{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
+.tcg .gh .txt p{color:#E9D6BB}
+.tclogo{display:block;width:min(430px,100%);height:auto;margin:-6px 0 0 -8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.tctag{display:inline-block;margin-bottom:12px;padding:7px 14px 6px;border-radius:99px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 3px 0 #5A2C08,inset 0 2px 0 rgba(255,250,220,.6)}
+.tcg .gh .nell{display:block;width:auto;height:420px;margin:0 auto -22px -20px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+@media (max-width:860px){.tcg .gh .nell{height:250px;margin:0 auto -30px;position:relative;z-index:1}.tclogo{margin:0 auto}}
+.tcg .stat{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
+.tcg .stat b{font-size:44px;color:#F3CF7A;text-shadow:0 3px 0 #2A0E00}
+.tcg .stat span{color:#E6CFAE;font-weight:600}
+.tsec{margin-top:34px;border-radius:22px;overflow:hidden}
+.tsec .band{position:relative;background:linear-gradient(#C9392B,#8E1F17);border-bottom:3px solid #D9A54B;padding:16px 24px 14px;text-align:center}
+.tsec .band h2{color:#FFF7EA;font-size:clamp(26px,3.6vw,40px);line-height:1.05;text-transform:uppercase;text-shadow:0 3px 0 #2A0E00}
+.tsec .band h2::before,.tsec .band h2::after{content:'';display:inline-block;width:.7em;height:.7em;margin:0 .45em .06em;vertical-align:middle;background:radial-gradient(circle,#8E1F17 28%,transparent 30%),conic-gradient(from 0deg,#F3CF7A 0 10%,transparent 0 15%,#F3CF7A 0 25%,transparent 0 30%,#F3CF7A 0 40%,transparent 0 45%,#F3CF7A 0 55%,transparent 0 60%,#F3CF7A 0 70%,transparent 0 75%,#F3CF7A 0 85%,transparent 0 90%,#F3CF7A 0);border-radius:50%;filter:drop-shadow(0 2px 0 #2A0E00)}
+.tsec .in{padding:24px 26px 28px}.tsec .in>p{color:#E9D6BB;max-width:760px;margin:0 auto 22px;text-align:center;font-size:17px}
+.towers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tw{border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#5A4334,#2C201B 75%);border:2px solid #7A5634;box-shadow:inset 0 2px 0 rgba(255,220,170,.18),0 4px 0 #170C08}
+.tw img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tw div{padding:12px 14px 14px;background:linear-gradient(#22170F,#170E09)}
+.tw b{display:block;font-size:22px;color:#FFF7EA;line-height:1.1}.tw span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#D9C0A0}
+@media (max-width:860px){.towers{grid-template-columns:1fr 1fr}}
+.foes3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.foes3 .tw img{aspect-ratio:4/3}
+@media (max-width:860px){.foes3{grid-template-columns:1fr}}
+.concept{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.concept img{display:block;width:100%;border-radius:14px;border:2px solid #7A5634;box-shadow:0 4px 0 #170C08}
+.concept+small{display:block;margin-top:12px;text-align:center;color:#B89C7C;font-size:14px}
+@media (max-width:720px){.concept{grid-template-columns:1fr}}
+@media (max-width:520px){.tsec .band h2::before,.tsec .band h2::after{display:none}.towers{gap:10px}.tsec .in{padding:18px 14px 22px}.tw b{font-size:19px}}
+.tgo{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;text-decoration:none;font-size:21px;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 4px 0 #5A2C08,0 8px 18px rgba(255,140,40,.3),inset 0 2px 0 rgba(255,250,220,.65);transition:transform .12s}
+.tgo:hover{transform:translateY(-2px)}
+.tcg footer{background:rgba(23,12,8,.94);border-top:2px solid #5B3F2A}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -276,11 +270,11 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
       </div>
     </a>
       <a class="gc card tcc" href="/turncore/">
-      <div class="cover"><img src="/assets/tc-keyart.webp" alt="" width="1600" height="900" loading="lazy"><span class="soonb"><span class="fr-only">Bientôt</span><span class="en-only">Coming soon</span></span></div>
+      <div class="cover"><img src="/assets/tc-cover.webp" alt="" width="1344" height="570" loading="lazy"><span class="soonb"><span class="fr-only">Bientôt</span><span class="en-only">Coming soon</span></span></div>
       <div class="body">
         <div class="hd"><img class="lg" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244"></div>
         <small class="gn"><span class="fr-only">Tower defense</span><span class="en-only">Tower defense</span></small>
-        <p class="mu"><span class="fr-only">Pose les robots de la vallée, améliore-les sur trois voies et repousse les machines de la Forge-Mère.</span><span class="en-only">Place the valley’s robots, upgrade them along three paths and push back the Forge Mother’s machines.</span></p>
+        <p class="mu"><span class="fr-only">Construis tes tours le long des routes de la vallée et repousse l’armée de robots de la Forge-Mère.</span><span class="en-only">Build towers along the valley roads and push back the Forge Mother’s robot army.</span></p>
         <span class="go"><span class="fr-only">Découvrir le jeu →</span><span class="en-only">Discover the game →</span></span>
       </div>
     </a>

@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="fr" class="tc">
+<html lang="fr" class="tcg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turncore · tower defense · Deepfort Games</title>
-<meta name="description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense où les robots de la vallée défendent Rivebrune contre la Forge-Mère.">
+<meta name="description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense où Nell et ses tours défendent la vallée contre l’armée de robots de la Forge-Mère.">
 <meta name="theme-color" content="#0D141F">
 <meta property="og:title" content="Turncore · tower defense · Deepfort Games">
-<meta property="og:description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense où les robots de la vallée défendent Rivebrune contre la Forge-Mère.">
+<meta property="og:description" content="Turncore, le prochain jeu de Deepfort Games : un tower defense où Nell et ses tours défendent la vallée contre l’armée de robots de la Forge-Mère.">
 <meta property="og:image" content="https://deepfortgames.com/assets/logo-deepfort.webp">
 <link rel="icon" href="/assets/logo-deepfort.webp">
 <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Lilita One';font-display:swap;src:url(/assets/lilita-one.woff2) format('woff2')}
+@font-face{font-family:'Barlow SC';font-weight:600;font-display:swap;src:url(/assets/barlow-sc-600.woff2) format('woff2')}@font-face{font-family:'Barlow SC';font-weight:700;font-display:swap;src:url(/assets/barlow-sc-700.woff2) format('woff2')}@font-face{font-family:'Barlow SC';font-weight:800;font-display:swap;src:url(/assets/barlow-sc-800.woff2) format('woff2')}
 @font-face{font-family:'YT Logo';font-weight:700;font-display:swap;src:url(/assets/fredoka-700.woff2) format('woff2')}
 :root{--bg:#0D141F;--s1:#151F2E;--s2:#1C283A;--line:rgba(190,210,240,.12);--tx:#EEF3FA;--mu:#A7B5C9;--amber:#FFB547;--amber2:#F08A1C;--steel:#9DB8DC;
   --ff:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;color-scheme:dark}
@@ -116,12 +116,12 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .gh{position:relative;margin-top:18px;display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:0}
 .gh .txt{background:#FFFBF2;border-radius:28px;padding:40px 44px 40px;box-shadow:0 6px 0 #E8D6B0,0 24px 50px -20px rgba(0,0,0,.45);align-self:center}
 .gh .txt p{margin:18px 0 26px;font-size:clamp(17px,2vw,19px);color:#6B4A2E;max-width:540px}
-.gh .chef{display:block;width:auto;height:440px;margin:0 auto -6px -30px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
-@media (max-width:860px){.gh{grid-template-columns:1fr;text-align:center}.gh .txt{padding:30px 22px 28px;order:2}.gh .txt p{margin-left:auto;margin-right:auto}.gh .row{justify-content:center}.gh .chef{height:250px;margin:0 auto -30px;position:relative;z-index:1}}
+.gh .chef{display:block;width:auto;height:440px;margin:0 auto -22px -30px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
+@media (max-width:860px){.gh{grid-template-columns:1fr;text-align:center}.gh .txt{padding:30px 22px 28px;order:2}.gh .txt p{margin-left:auto;margin-right:auto}.gh .row{justify-content:center}.gh .txt{position:relative;z-index:2}.gh .chef{height:250px;margin:0 auto -30px;position:relative;z-index:1}}
 .ytlogo{display:inline-flex;flex-direction:column;align-items:center;font-family:'YT Logo',var(--ff);font-weight:700;line-height:.9;letter-spacing:0;font-size:clamp(56px,8vw,92px)}
 .ytlogo .y{color:#FFC43A;background:linear-gradient(#FFF6BE 6%,#FFD04A 45%,#F5901E 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .05em 0 #5A2608) drop-shadow(.03em 0 0 #5A2608) drop-shadow(-.03em 0 0 #5A2608) drop-shadow(0 -.03em 0 #5A2608) drop-shadow(0 .14em .14em rgba(0,0,0,.4))}
 .ytlogo .t{margin-top:-.04em;padding:.06em .42em .1em;font-size:.6em;letter-spacing:.05em;color:#fff;background:linear-gradient(#FF7B57,#D8412F);border-radius:.32em;rotate:-4deg;box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .08em 0 #8E2217,0 .16em .22em rgba(0,0,0,.35)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
 .stat{padding:20px 20px 18px;background:#FFFBF2;border-radius:22px;box-shadow:0 5px 0 #E8D6B0,0 16px 30px -16px rgba(0,0,0,.4);text-align:center}
 .stat b{display:block;font-size:40px;line-height:1;margin-bottom:8px;color:#D9472A}
 .stat span{color:#6B4A2E;font-size:15px;line-height:1.4;display:block;font-weight:500}
@@ -138,58 +138,52 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .ybtn:hover{transform:translateY(-2px)}.ybtn.alt{background:linear-gradient(#fff,#F3E6C8);box-shadow:inset 0 2px 0 #fff,0 5px 0 #CDB88C}
 .game footer{background:rgba(25,22,20,.92);border-top:0}
 /* carte Turncore sur l'accueil */
-.gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:400 15px/1 'Lilita One',var(--ff);letter-spacing:.04em;text-transform:uppercase;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);padding:8px 12px 7px;border-radius:10px;box-shadow:0 3px 0 #e07800}
+.gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
 .tcc .hd .lg{width:auto;height:58px;border-radius:0}.tcc .gn{color:var(--mu);font-size:13.5px;font-weight:600}
-/* page Turncore : direction artistique du jeu (bleu-violet du titre, jaune soleil, Lilita One, contour encre, robots au cœur ambré) */
-.tc body{background:#2a1795;color:#fff}
-.tc .nav{background:linear-gradient(#3f7cff,#2f56e0);border-bottom:0;box-shadow:0 4px 0 #1a1033}
-.tc .nav a.lk.on{color:#ffe27a}.tc .lang{background:rgba(10,5,40,.3)}.tc .lang a{color:#dbe6ff}.tc .lang a.on{background:#fff;color:#2a1795}
-.lil{font-family:'Lilita One',var(--ff);font-weight:400;letter-spacing:.01em}
-.ink{color:#fff;text-shadow:0 3px 0 #1a1033,2px 0 0 #1a1033,-2px 0 0 #1a1033,0 -2px 0 #1a1033,2px 2px 0 #1a1033,-2px 2px 0 #1a1033,0 6px 14px rgba(10,5,40,.45)}
-.tch{position:relative;overflow:hidden;min-height:min(720px,92svh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 20px 70px;background:#38b6ff url(/assets/tc-keyart.webp) 50% 35%/cover}
-.tch::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(47,123,255,0) 30%,rgba(47,86,224,.55) 70%,#2f56e0)}
-.tch>*{position:relative}
-.tch .crumb{position:absolute;top:18px;left:max(20px,calc(50% - 540px));margin:0;background:rgba(26,16,51,.75)}
-.tch .lg{width:min(520px,84vw);height:auto;filter:drop-shadow(0 10px 0 rgba(26,16,51,.35)) drop-shadow(0 18px 30px rgba(10,5,40,.45));animation:tcf 5s ease-in-out infinite}
-@keyframes tcf{50%{transform:translateY(-10px) rotate(-1deg)}}
-.tch h1{font-size:clamp(30px,5vw,54px);margin:14px 0 10px}
-.tch p{max-width:620px;font-size:clamp(17px,2vw,19.5px);font-weight:600;text-shadow:0 2px 8px rgba(10,5,40,.6)}
-.tch .row{justify-content:center;margin-top:24px}
-.tc main{padding:0}
-.tcpill{text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:14px 22px 13px;border-radius:16px;font:400 20px/1 'Lilita One',var(--ff);letter-spacing:.03em;color:#1a1033;background:linear-gradient(#ffe27a,#ffc61a);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #e07800,0 14px 24px -10px rgba(10,5,40,.6)}
-.tcpill.b{color:#fff;background:linear-gradient(#5a8cff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #141a5c,0 14px 24px -10px rgba(10,5,40,.6)}
-.tcs{position:relative;overflow:hidden;padding:64px 0 70px;background:var(--bgi) 50% 50%/cover}
-.tcs::after{content:'';position:absolute;inset:0;background:var(--ov)}
-.tcs.t1{--bgi:url(/assets/tc-herbe.webp);background-size:480px;--ov:linear-gradient(rgba(47,86,224,.35),rgba(20,60,20,.1))}
-.tcs.t2{--bgi:url(/assets/tc-attaque.webp);--ov:linear-gradient(90deg,rgba(40,5,20,.15),rgba(40,5,20,.55))}
-.tcs.t3{--bgi:url(/assets/tc-atelier.webp);--ov:rgba(26,16,51,.55)}
-.tcs .wrap{z-index:1}
-.tcs .wrap{position:relative}
-.tcs .lead{text-shadow:0 2px 8px rgba(10,5,40,.7)}
-.tcs h2{font-size:clamp(32px,4.6vw,52px);text-align:center;margin-bottom:10px}
-.tcs .lead{text-align:center;max-width:640px;margin:0 auto 34px;font-size:18px;font-weight:600;color:rgba(255,255,255,.92)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.robots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.rb{position:relative;padding:18px 18px 20px;border-radius:24px;text-align:center;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
-.rb .pic{height:170px;display:grid;place-items:end center;border-radius:18px;background:radial-gradient(circle at 50% 70%,rgba(255,216,74,.45),rgba(255,216,74,0) 60%)}
-.rb .pic img{max-height:160px;width:auto;animation:bob 2.6s ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.rb h3{font-size:26px;margin:12px 0 6px}.rb p{font-size:15px;color:#e3e8ff;margin-bottom:10px}.rb i{display:block;font-size:14px;color:#ffe27a;font-style:italic}
-@media (max-width:960px){.robots{grid-template-columns:1fr 1fr}}@media (max-width:520px){.robots{grid-template-columns:1fr}}
-.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center}
-.duo .nell{position:relative;text-align:center}.duo .nell img{width:min(420px,90%);filter:drop-shadow(0 16px 24px rgba(60,5,40,.5));animation:bob 4s ease-in-out infinite}
-.bubble{padding:26px 28px;border-radius:24px;background:#fff;color:#2a2152;box-shadow:0 6px 0 #e2dcff,0 22px 40px -16px rgba(40,5,40,.6)}
-.bubble h3{font-size:30px;color:#c8236c;margin-bottom:6px}.bubble p{font-size:17px;margin-bottom:14px}
-.foes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}.foe{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#f6f4ff}
-.foe img{width:64px;height:64px;object-fit:contain;animation:bob 3s ease-in-out infinite}.foe b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:21px;color:#2a2152}.foe span{font-size:15px;color:#6d64a3;line-height:1.35;display:block}
-@media (max-width:860px){.duo{grid-template-columns:1fr}.foes{grid-template-columns:1fr}}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.ft3{padding:24px;border-radius:22px;background:linear-gradient(#4a6bff,#2c37a6);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #141a5c,0 20px 30px -14px rgba(10,5,40,.6)}
-.ft3 img{float:right;height:90px;margin:-10px -6px 0 8px}
-.ft3 b{display:block;font-family:'Lilita One',var(--ff);font-weight:400;font-size:24px;margin-bottom:6px}.ft3 span{color:rgba(255,255,255,.9)}
-@media (max-width:860px){.feats{grid-template-columns:1fr}}
-.tc footer{margin-top:0;background:#1a1033;border-top:0}
-@media (prefers-reduced-motion:reduce){.tch .lg,.rb .pic img,.duo .nell img,.foe img{animation:none!important}}
+/* page Turncore : DA du jeu (vallée peinte, panneaux brun chaud à liseré laiton, bannières rouges à engrenage, boutons or, Barlow Semi Condensed) */
+.tcg body{position:relative;background:#24170F;color:#FFF7EA}
+.tbg{position:absolute;inset:0 0 auto;height:1300px;z-index:-1;background:url(/assets/tc-cover.webp) 50% 0/cover no-repeat}
+.tbg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(36,23,15,0) 55%,#24170F)}
+.tbg2{position:absolute;inset:auto 0 0;height:1900px;z-index:-1;background:url(/assets/tc-forge-boss.webp) 50% 100%/cover no-repeat}
+.tbg2::after{content:'';position:absolute;inset:0;background:linear-gradient(#24170F,rgba(36,23,15,.45) 35%,rgba(36,23,15,.6))}
+@media (max-width:860px){.tbg{height:820px}.tbg2{height:1400px}}
+.tcg .nav{background:linear-gradient(#3D2C24,#2A1E1A);border-bottom:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08}
+.tcg .nav a.lk.on{color:#F3CF7A}.tcg .lang{background:rgba(0,0,0,.3)}.tcg .lang a{color:#E6CFAE}.tcg .lang a.on{background:linear-gradient(#F0B54E,#C9802A);color:#2A1608}
+.bsc{font-family:'Barlow SC',var(--ff);font-weight:800;letter-spacing:.01em}
+.plate{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 4px 0 #170C08,0 22px 44px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.16)}
+.tcg .crumb{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;box-shadow:0 3px 0 #170C08;color:#FFF7EA}
+.tcg .gh .txt{border-radius:22px;align-self:center}
+.tcg .gh .txt{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #6D4D32;box-shadow:0 5px 0 #170C08,0 24px 50px -18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.18)}
+.tcg .gh .txt p{color:#E9D6BB}
+.tclogo{display:block;width:min(430px,100%);height:auto;margin:-6px 0 0 -8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.tctag{display:inline-block;margin-bottom:12px;padding:7px 14px 6px;border-radius:99px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 3px 0 #5A2C08,inset 0 2px 0 rgba(255,250,220,.6)}
+.tcg .gh .nell{display:block;width:auto;height:420px;margin:0 auto -22px -20px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+@media (max-width:860px){.tcg .gh .nell{height:250px;margin:0 auto -30px;position:relative;z-index:1}.tclogo{margin:0 auto}}
+.tcg .stat{background:linear-gradient(180deg,#3D2C24,#2A1E1A);border:2px solid #5B3F2A;border-radius:18px;box-shadow:0 4px 0 #170C08,0 16px 30px -16px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,170,.16)}
+.tcg .stat b{font-size:44px;color:#F3CF7A;text-shadow:0 3px 0 #2A0E00}
+.tcg .stat span{color:#E6CFAE;font-weight:600}
+.tsec{margin-top:34px;border-radius:22px;overflow:hidden}
+.tsec .band{position:relative;background:linear-gradient(#C9392B,#8E1F17);border-bottom:3px solid #D9A54B;padding:16px 24px 14px;text-align:center}
+.tsec .band h2{color:#FFF7EA;font-size:clamp(26px,3.6vw,40px);line-height:1.05;text-transform:uppercase;text-shadow:0 3px 0 #2A0E00}
+.tsec .band h2::before,.tsec .band h2::after{content:'';display:inline-block;width:.7em;height:.7em;margin:0 .45em .06em;vertical-align:middle;background:radial-gradient(circle,#8E1F17 28%,transparent 30%),conic-gradient(from 0deg,#F3CF7A 0 10%,transparent 0 15%,#F3CF7A 0 25%,transparent 0 30%,#F3CF7A 0 40%,transparent 0 45%,#F3CF7A 0 55%,transparent 0 60%,#F3CF7A 0 70%,transparent 0 75%,#F3CF7A 0 85%,transparent 0 90%,#F3CF7A 0);border-radius:50%;filter:drop-shadow(0 2px 0 #2A0E00)}
+.tsec .in{padding:24px 26px 28px}.tsec .in>p{color:#E9D6BB;max-width:760px;margin:0 auto 22px;text-align:center;font-size:17px}
+.towers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tw{border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#5A4334,#2C201B 75%);border:2px solid #7A5634;box-shadow:inset 0 2px 0 rgba(255,220,170,.18),0 4px 0 #170C08}
+.tw img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tw div{padding:12px 14px 14px;background:linear-gradient(#22170F,#170E09)}
+.tw b{display:block;font-size:22px;color:#FFF7EA;line-height:1.1}.tw span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#D9C0A0}
+@media (max-width:860px){.towers{grid-template-columns:1fr 1fr}}
+.foes3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.foes3 .tw img{aspect-ratio:4/3}
+@media (max-width:860px){.foes3{grid-template-columns:1fr}}
+.concept{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.concept img{display:block;width:100%;border-radius:14px;border:2px solid #7A5634;box-shadow:0 4px 0 #170C08}
+.concept+small{display:block;margin-top:12px;text-align:center;color:#B89C7C;font-size:14px}
+@media (max-width:720px){.concept{grid-template-columns:1fr}}
+@media (max-width:520px){.tsec .band h2::before,.tsec .band h2::after{display:none}.towers{gap:10px}.tsec .in{padding:18px 14px 22px}.tw b{font-size:19px}}
+.tgo{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;text-decoration:none;font-size:21px;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 4px 0 #5A2C08,0 8px 18px rgba(255,140,40,.3),inset 0 2px 0 rgba(255,250,220,.65);transition:transform .12s}
+.tgo:hover{transform:translateY(-2px)}
+.tcg footer{background:rgba(23,12,8,.94);border-top:2px solid #5B3F2A}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -242,56 +236,68 @@ html:not(.lang-en) .en-only,.lang-en .fr-only{display:none!important}</style>
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.lang a').forEach(function(a){a.classList.toggle('on',(a.dataset.l==='en')===en)});if(q)document.querySelectorAll('a[href^="/"]').forEach(function(a){if(!/\?/.test(a.getAttribute('href')))a.setAttribute('href',a.getAttribute('href').replace(/(#|$)/,'?lang='+q+'$1'))})})})();</script>
 </head>
 <body>
-
+<div class="tbg" aria-hidden="true"></div><div class="tbg2" aria-hidden="true"></div>
 <header class="nav"><div class="bar">
   <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk on" href="/#jeux"><span class="fr-only">Jeux</span><span class="en-only">Games</span></a>
   <a class="lk" href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help</span></a>
   <div class="lang"><a href="?lang=fr" data-l="fr">FR</a><a href="?lang=en" data-l="en">EN</a></div>
 </div></header>
-<main>
-  <section class="tch">
-    <a class="crumb" href="/#jeux">‹ <span class="fr-only">Tous les jeux</span><span class="en-only">All games</span></a>
-    <img class="lg" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244">
-    <h1 class="lil ink"><span class="fr-only">Défends la vallée de Rivebrune !</span><span class="en-only">Defend the Rivebrune valley!</span></h1>
-    <p><span class="fr-only">Un tower defense où tu poses librement les robots de la vallée, les améliores sur trois voies et repousses les machines de la Forge-Mère.</span><span class="en-only">A tower defense game where you freely place the valley’s robots, upgrade them along three paths and push back the Forge Mother’s machines.</span></p>
-    <div class="row"><span class="tcpill"><span class="fr-only">Bientôt sur mobile</span><span class="en-only">Coming soon to mobile</span></span><a class="tcpill b" href="#robots"><span class="fr-only">Voir les robots</span><span class="en-only">Meet the robots</span></a></div>
+<main class="wrap">
+  <a class="crumb" href="/#jeux">‹ <span class="fr-only">Tous les jeux</span><span class="en-only">All games</span></a>
+  <section class="gh">
+    <div class="txt">
+      <span class="tctag bsc"><span class="fr-only">Bientôt sur mobile</span><span class="en-only">Coming soon to mobile</span></span>
+      <img class="tclogo" src="/assets/tc-logo.webp" alt="Turncore" width="640" height="244">
+      <p><span class="fr-only">Un tower defense plein de fracas. La Forge-Mère lâche son armée de robots sur la vallée : pose tes canons, tes bobines Tesla et tes mortiers le long des routes, améliore-les, et envoie Nell au cœur de la bataille.</span><span class="en-only">A loud, action-packed tower defense game. The Forge Mother unleashes her robot army on the valley: place cannons, Tesla coils and mortars along the roads, upgrade them, and send Nell into the thick of the fight.</span></p>
+      <div class="row">
+  <span class="store"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4c0 .5.6.8 1 .5l15.6-9.2c.4-.2.4-.8 0-1L5 2.3c-.4-.3-1 0-1 .5z"/></svg><span><small><span class="fr-only">Bientôt sur</span><span class="en-only">Coming soon to</span></small><b>Google Play</b></span></span>
+  <span class="store"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small><span class="fr-only">Bientôt sur</span><span class="en-only">Coming soon to</span></small><b>App Store</b></span></span>
+</div>
+    </div>
+    <img class="nell" src="/assets/tc-nell.webp" alt="Nell" width="442" height="466">
   </section>
-  <section class="tcs t1" id="robots">
-    <div class="wrap">
-      <h2 class="lil ink"><span class="fr-only">Les robots de la vallée</span><span class="en-only">The valley’s robots</span></h2>
-      <p class="lead"><span class="fr-only">Avant la guerre, ils travaillaient à la ferme. Nell les a recâblés pour défendre Rivebrune.</span><span class="en-only">Before the war, they worked on the farm. Nell rewired them to defend Rivebrune.</span></p>
-      <div class="robots">
-        <div class="rb"><div class="pic"><img src="/assets/tc-herisson.webp" alt="" loading="lazy" style="--dl:-0s"></div><h3 class="lil ink">Hérisson</h3><p><span class="fr-only">Crache des clous tout autour de lui.</span><span class="en-only">Sprays nails all around it.</span></p><i><span class="fr-only">Il gardait le poulailler de madame Rose. Les renards ne s’en approchaient plus.</span><span class="en-only">He guarded Mrs. Rose’s henhouse. No fox ever came near it again.</span></i></div>
-        <div class="rb"><div class="pic"><img src="/assets/tc-tesla.webp" alt="" loading="lazy" style="--dl:-0.6s"></div><h3 class="lil ink">Tesla</h3><p><span class="fr-only">Un robot-bobine qui lance des éclairs en chaîne.</span><span class="en-only">A coil robot that throws chain lightning.</span></p><i><span class="fr-only">Il alimentait les lampes du village. Barnabé l’a un peu trop bien réglé.</span><span class="en-only">He powered the village lamps. Barnabé tuned him a little too well.</span></i></div>
-        <div class="rb"><div class="pic"><img src="/assets/tc-epouvantail.webp" alt="" loading="lazy" style="--dl:-1.2s"></div><h3 class="lil ink">Épouvantail</h3><p><span class="fr-only">Un tireur d’élite : il tire partout sur la carte.</span><span class="en-only">A sharpshooter: it can hit anywhere on the map.</span></p><i><span class="fr-only">Il effrayait les corbeaux. Les robots, eux, ne rient plus du tout.</span><span class="en-only">He used to scare off crows. The robots aren’t laughing either.</span></i></div>
-        <div class="rb"><div class="pic"><img src="/assets/tc-titan.webp" alt="" loading="lazy" style="--dl:-1.7999999999999998s"></div><h3 class="lil ink">Titan</h3><p><span class="fr-only">Le super-robot de la vallée : il tire plus vite que tout.</span><span class="en-only">The valley’s super robot: it outshoots everything.</span></p><i><span class="fr-only">Personne ne sait qui l’a construit. Il est arrivé un soir, un cœur ambré dans la poitrine.</span><span class="en-only">No one knows who built him. He showed up one night, an amber core in his chest.</span></i></div>
+  <div class="stats">
+    <div class="stat"><b class="bsc">17</b><span><span class="fr-only">tours à construire et à améliorer</span><span class="en-only">towers to build and upgrade</span></span></div>
+    <div class="stat"><b class="bsc">20+</b><span><span class="fr-only">robots dans l’armée de la Forge</span><span class="en-only">robots in the Forge’s army</span></span></div>
+    <div class="stat"><b class="bsc">5</b><span><span class="fr-only">décors, de la vallée à la forge</span><span class="en-only">settings, from the valley to the forge</span></span></div>
+    <div class="stat"><b class="bsc">1</b><span><span class="fr-only">héroïne : Nell, la mécanicienne</span><span class="en-only">heroine: Nell the mechanic</span></span></div>
+  </div>
+  <section class="tsec plate">
+    <div class="band"><h2 class="bsc"><span class="fr-only">Défends la vallée</span><span class="en-only">Defend the valley</span></h2></div>
+    <div class="in">
+      <p><span class="fr-only">La carte prend tout l’écran : touche un emplacement au bord de la route et choisis ta tour. Chaque amélioration la transforme vraiment.</span><span class="en-only">The map fills the whole screen: tap a spot by the road and pick your tower. Every upgrade truly transforms it.</span></p>
+      <div class="towers">
+        <div class="tw"><img src="/assets/tc-t-canon.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Canon à boulons</span><span class="en-only">Bolt cannon</span></b><span><span class="fr-only">Il crible la route de boulons brûlants.</span><span class="en-only">Riddles the road with red-hot bolts.</span></span></div></div>
+        <div class="tw"><img src="/assets/tc-t-tesla.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Bobine Tesla</span><span class="en-only">Tesla coil</span></b><span><span class="fr-only">Ses éclairs sautent d’un robot à l’autre.</span><span class="en-only">Its lightning jumps from robot to robot.</span></span></div></div>
+        <div class="tw"><img src="/assets/tc-t-mortier.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Mortier</span><span class="en-only">Mortar</span></b><span><span class="fr-only">Un obus, et tout le groupe vole en éclats.</span><span class="en-only">One shell and the whole pack goes flying.</span></span></div></div>
+        <div class="tw"><img src="/assets/tc-t-glace.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Tour de glace</span><span class="en-only">Ice tower</span></b><span><span class="fr-only">Elle gèle les robots sur place.</span><span class="en-only">Freezes robots in their tracks.</span></span></div></div>
       </div>
     </div>
   </section>
-  <section class="tcs t2">
-    <div class="wrap duo">
-      <div class="nell"><img src="/assets/tc-nell.webp" alt="Nell" width="442" height="466" loading="lazy"></div>
-      <div class="bubble">
-        <h3 class="lil"><span class="fr-only">Nell contre la Forge-Mère</span><span class="en-only">Nell versus the Forge Mother</span></h3>
-        <p><span class="fr-only">Nell, la mécanicienne du village : sa clé à molette revient comme un boomerang, et elle construit des mini-tourelles. En face, la Forge-Mère envoie ses robots de guerre sur les routes de la vallée.</span><span class="en-only">Nell, the village mechanic: her wrench comes back like a boomerang, and she builds mini-turrets. Against her, the Forge Mother sends her war robots down the valley roads.</span></p>
-        <div class="foes">
-          <div class="foe"><img src="/assets/tc-forge.webp" alt="" loading="lazy" style="animation-delay:-2s"><div><b><span class="fr-only">Forge-Mère</span><span class="en-only">Forge Mother</span></b><span><span class="fr-only">Elle fabrique l’armée de robots.</span><span class="en-only">She builds the robot army.</span></span></div></div>
-          <div class="foe"><img src="/assets/tc-trot.webp" alt="" loading="lazy"><div><b><span class="fr-only">Trotteur</span><span class="en-only">Trotter</span></b><span><span class="fr-only">Il marche droit sur ton atelier.</span><span class="en-only">It marches straight for your workshop.</span></span></div></div>
-          <div class="foe"><img src="/assets/tc-zeppelin.webp" alt="" loading="lazy" style="animation-delay:-1s"><div><b><span class="fr-only">Zeppelin de fer</span><span class="en-only">Iron Zeppelin</span></b><span><span class="fr-only">Il lâche des Blindés quand il tombe.</span><span class="en-only">It drops Ironclads when it goes down.</span></span></div></div>
-        </div>
+  <section class="tsec plate">
+    <div class="band"><h2 class="bsc"><span class="fr-only">La Forge-Mère attaque</span><span class="en-only">The Forge Mother strikes</span></h2></div>
+    <div class="in">
+      <p><span class="fr-only">Vague après vague, la Forge-Mère envoie ses machines. Il faudra tout ton arsenal, et un coup de main de Nell.</span><span class="en-only">Wave after wave, the Forge Mother sends her machines. You’ll need your whole arsenal, and a hand from Nell.</span></p>
+      <div class="foes3">
+        <div class="tw"><img src="/assets/tc-robots.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">L’armée de robots</span><span class="en-only">The robot army</span></b><span><span class="fr-only">Des petits trotteurs aux gros blindés, ils marchent sur ton atelier.</span><span class="en-only">From little trotters to heavy ironclads, they march on your workshop.</span></span></div></div>
+        <div class="tw"><img src="/assets/tc-boss.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Des boss géants</span><span class="en-only">Giant bosses</span></b><span><span class="fr-only">Au fond de la forge, les plus gros robots attendent leur tour.</span><span class="en-only">Deep in the forge, the biggest robots wait their turn.</span></span></div></div>
+        <div class="tw"><img src="/assets/tc-nell-action.webp" alt="" loading="lazy"><div><b class="bsc"><span class="fr-only">Nell entre en jeu</span><span class="en-only">Nell steps in</span></b><span><span class="fr-only">Déplace-la où ça chauffe et lance ses pouvoirs.</span><span class="en-only">Move her where it gets hot and unleash her powers.</span></span></div></div>
       </div>
     </div>
   </section>
-  <section class="tcs t3">
-    <div class="wrap">
-      <h2 class="lil ink"><span class="fr-only">Ta défense, tes règles</span><span class="en-only">Your defense, your rules</span></h2>
-      <p class="lead"><span class="fr-only">Turncore est en fabrication. Il arrive bientôt sur téléphone.</span><span class="en-only">Turncore is being built. It’s coming soon to phones.</span></p>
-      <div class="feats">
-        <div class="ft3"><b><span class="fr-only">Pose où tu veux</span><span class="en-only">Place anywhere</span></b><span><span class="fr-only">Pas de cases : chaque robot se pose librement sur la carte.</span><span class="en-only">No grid: every robot can go anywhere on the map.</span></span></div>
-        <div class="ft3"><b><span class="fr-only">Trois voies</span><span class="en-only">Three paths</span></b><span><span class="fr-only">Chaque robot s’améliore sur trois voies, pendant la partie.</span><span class="en-only">Every robot upgrades along three paths, during the match.</span></span></div>
-        <div class="ft3"><img src="/assets/tc-reine.webp" alt="" loading="lazy"><b><span class="fr-only">Des boss géants</span><span class="en-only">Giant bosses</span></b><span><span class="fr-only">Reine du Givre, Grand Foreur, Jumeaux : la Forge ne recule devant rien.</span><span class="en-only">Frost Queen, Great Driller, the Twins: the Forge stops at nothing.</span></span></div>
-      </div>
+  <section class="tsec plate">
+    <div class="band"><h2 class="bsc"><span class="fr-only">Le jeu en fabrication</span><span class="en-only">Work in progress</span></h2></div>
+    <div class="in">
+      <div class="concept"><img src="/assets/tc-vallee.webp" alt="Turncore" width="1344" height="752" loading="lazy"><img src="/assets/tc-forge-boss.webp" alt="Turncore" width="1344" height="752" loading="lazy"></div>
+      <small><span class="fr-only">Images de concept : elles montrent la direction du jeu, qui est encore en fabrication.</span><span class="en-only">Concept images: they show where the game is heading. It’s still being built.</span></small>
+    </div>
+  </section>
+  <section class="tsec plate">
+    <div class="band"><h2 class="bsc"><span class="fr-only">Une question ?</span><span class="en-only">A question?</span></h2></div>
+    <div class="in">
+      <p><span class="fr-only">Le studio répond en français et en anglais.</span><span class="en-only">The studio answers in English and French.</span></p>
+      <div class="ybtns"><a class="tgo bsc" href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help and contact</span></a></div>
     </div>
   </section>
 </main>
