@@ -64,7 +64,8 @@ p{margin:0}.mu{color:var(--mu)}
 .lang{display:flex;gap:2px;margin-left:6px;padding:3px;border-radius:10px;background:rgba(255,255,255,.06);font:700 12px/1 var(--ff)}
 .lang a{color:var(--mu);text-decoration:none;padding:7px 9px;border-radius:8px}
 .lang a.on{background:var(--tx);color:var(--bg)}
-@media (max-width:640px){.brand span{display:none}.nav a.lk{padding:9px 9px;font-size:14px}}
+@media (max-width:640px){.brand span{display:none}.nav a.lk{padding:9px 8px;font-size:14px}}
+.nav a.lk{white-space:nowrap}@media (max-width:480px){.nav .xl{display:none}}
 /* boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15.5px/1 var(--ff);text-decoration:none;padding:15px 22px;border-radius:12px;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -242,9 +243,10 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 <body>
 <div class="ybg" aria-hidden="true"></div>
 <header class="nav"><div class="bar">
-  <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="brand" href="/studio/" title="Le studio"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="lk" href="/"><span class="fr-only">Accueil</span><span class="en-only">Home</span></a>
   <a class="lk on" href="/#jeux"><span class="fr-only">Jeux</span><span class="en-only">Games</span></a>
-  <a class="lk" href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help</span></a>
+  <a class="lk" href="/support/"><span class="fr-only">Aide<span class="xl"> et contact</span></span><span class="en-only">Help</span></a>
   <div class="lang"><a href="?lang=fr" data-l="fr">FR</a><a href="?lang=en" data-l="en">EN</a></div>
 </div></header>
 <main class="wrap">

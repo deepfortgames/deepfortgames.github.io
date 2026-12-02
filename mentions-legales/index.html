@@ -64,7 +64,8 @@ p{margin:0}.mu{color:var(--mu)}
 .lang{display:flex;gap:2px;margin-left:6px;padding:3px;border-radius:10px;background:rgba(255,255,255,.06);font:700 12px/1 var(--ff)}
 .lang a{color:var(--mu);text-decoration:none;padding:7px 9px;border-radius:8px}
 .lang a.on{background:var(--tx);color:var(--bg)}
-@media (max-width:640px){.brand span{display:none}.nav a.lk{padding:9px 9px;font-size:14px}}
+@media (max-width:640px){.brand span{display:none}.nav a.lk{padding:9px 8px;font-size:14px}}
+.nav a.lk{white-space:nowrap}@media (max-width:480px){.nav .xl{display:none}}
 /* boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15.5px/1 var(--ff);text-decoration:none;padding:15px 22px;border-radius:12px;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -247,7 +248,8 @@ html:not(.lang-en) .en-only,.lang-en .fr-only{display:none!important}</style>
   <svg class="wave w2" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="rgba(13,20,31,.6)" d="M0 50 Q150 10 300 50 T600 50 T900 50 T1200 50 T1500 50 T1800 50 T2100 50 T2400 50 V90 H0Z"/></svg><svg class="wave" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#0D141F" d="M0 50 Q150 10 300 50 T600 50 T900 50 T1200 50 T1500 50 T1800 50 T2100 50 T2400 50 V90 H0Z"/></svg>
 </div>
 <header class="nav"><div class="bar">
-  <a class="brand" href="/"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="brand" href="/studio/" title="Le studio · The studio"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="lk" href="/">Accueil · Home</a>
   <a class="lk" href="/#jeux">Jeux · Games</a>
   <a class="lk" href="/support/">Aide · Help</a>
   
