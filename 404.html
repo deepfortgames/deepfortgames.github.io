@@ -140,8 +140,9 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* carte Turncore sur l'accueil */
 .gc .cover{position:relative}.soonb{position:absolute;top:12px;left:12px;font:800 15px/1 'Barlow SC',var(--ff);letter-spacing:.06em;text-transform:uppercase;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;padding:7px 12px 6px;border-radius:10px;box-shadow:0 3px 0 #5A2C08}
 /* page Turncore : ambiance du jeu seulement (le jeu n'est pas figé) : forge, laiton, braises, bandeaux rouges, boutons or, Barlow Semi Condensed */
-.tcg body{position:relative;min-height:100vh;background:#3E8A2E;color:#FFF7EA}
-.tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(50% 40% at 80% 8%,rgba(255,255,255,.55),transparent 70%),linear-gradient(#2F7FE0 0%,#5DB4F5 35%,#A6DDFF 70%,#D8F2FF 100%)}
+.tcg body{position:relative;min-height:100vh;background:#0167DC;color:#FFF7EA}
+.tbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0167DC url(/assets/tc-fond.webp) 50% 100%/cover no-repeat}
+@media (max-width:600px){.tbg{background-size:auto 1150px}}
 .tbg .cl{position:absolute;width:var(--w,260px);height:calc(var(--w,260px) * .32);border-radius:999px;background:#fff;opacity:.9;filter:blur(2px);box-shadow:calc(var(--w,260px) * .22) calc(var(--w,260px) * -.1) 0 calc(var(--w,260px) * .02) #fff,calc(var(--w,260px) * -.2) calc(var(--w,260px) * -.05) 0 calc(var(--w,260px) * -.02) #fff;animation:drift var(--t,80s) linear infinite;animation-delay:var(--dl,0s)}
 @keyframes drift{from{translate:-30vw 0}to{translate:130vw 0}}
 .tbg .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(520px,60%)}
@@ -183,7 +184,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tgo{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;text-decoration:none;font-size:21px;color:#2A1406;background:linear-gradient(#FFD06A,#F2A03A 55%,#D97A1E);border:2px solid #8A4A12;box-shadow:0 4px 0 #5A2C08,0 8px 18px rgba(255,140,40,.3),inset 0 2px 0 rgba(255,250,220,.65);transition:transform .12s}
 .tgo:hover{transform:translateY(-2px)}
 .tcg footer{background:rgba(23,12,8,.94);border-top:2px solid #5B3F2A}
-.tccover{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#2F7FE0,#7CC8F8 55%,#BFE8FF)}.tccover .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%}
+.tccover{position:relative;width:100%;height:100%;overflow:hidden;background:#0167DC url(/assets/tc-fond.webp) 50% 100%/cover no-repeat}
 .tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
 .tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
 @media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
