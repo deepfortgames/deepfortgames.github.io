@@ -77,8 +77,15 @@ p{margin:0}.mu{color:var(--mu)}
   background:linear-gradient(160deg,var(--k1),var(--k2) 35%,var(--k3) 65%,var(--k4));background-size:220% 220%;animation:sky 22s ease-in-out infinite alternate}
 :root{--k1:#FFB93D;--k2:#FF7A3D;--k3:#FF4F7B;--k4:#8B3DFF}
 @keyframes sky{from{background-position:0% 0%}to{background-position:100% 100%}}
-.home .scene{--sh:min(900px,100svh)}
-.flat .scene{--sh:300px}
+.scene{position:fixed;inset:0;height:auto;--sh:100vh;background:#1A1030;animation:none}
+.scene .img{position:absolute;inset:-4%;background:url(/assets/studio-fond.webp) 50% 100%/cover no-repeat;animation:kb 48s ease-in-out infinite alternate;transform-origin:50% 70%}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@media (max-width:700px) and (orientation:portrait){.scene .img{background-image:url(/assets/studio-fond-m.webp)}}
+.scene .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,12,38,.55),rgba(20,12,38,.18) 40%,rgba(20,12,38,.12) 75%,rgba(20,12,38,.35))}
+.scene .mist{position:absolute;left:-30%;width:160%;height:28%;bottom:var(--b);background:radial-gradient(closest-side,rgba(230,210,255,var(--o)),transparent);filter:blur(30px);animation:mist var(--d) ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.scene .tw{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(200,170,255,.9);animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl);opacity:0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
 .scene .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:orb 26s ease-in-out infinite alternate}
 .scene .o1{width:46vw;height:46vw;left:-12vw;top:-14vw;background:#FFE27A}
 .scene .o2{width:40vw;height:40vw;right:-10vw;top:10%;background:#FF3D8B;animation-duration:31s;animation-delay:-8s}
@@ -100,7 +107,7 @@ p{margin:0}.mu{color:var(--mu)}
 .scene .wave.w2{height:70px;opacity:.5;animation-duration:12s;animation-direction:reverse}
 @keyframes wave{to{transform:translateX(-50%)}}
 .flat .scene .wave{height:60px}.flat .scene .wave.w2{height:46px}
-@media (prefers-reduced-motion:reduce){.scene,.scene *{animation:none!important}.scene .sp{display:none}.hero .logo{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.scene,.scene *{animation:none!important}.scene .sp,.scene .tw{display:none}.hero .logo{animation:none!important}}
 /* barre du haut */
 .nav{position:sticky;top:0;z-index:30;background:#0D141F;border-bottom:1px solid var(--line)}
 
@@ -128,11 +135,11 @@ main{padding:0 0 40px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:20px}
 .sec{padding:56px 0 0}.home .sec#jeux{padding-top:8px}.sec>h2{margin-bottom:8px}.sec>.mu{margin-bottom:26px;max-width:640px}
 /* accueil */
-.hero{min-height:calc(min(860px,100svh) - 62px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:7vh 0 150px}
+.hero{min-height:calc(min(760px,92svh) - 62px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:7vh 0 60px}
 .hero .logo{width:min(250px,56vw);margin:0 auto 22px;display:block;filter:drop-shadow(0 18px 26px rgba(60,10,40,.45));animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
-.hero h1{max-width:820px;color:#1A1236}
-.hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#2E1A3E;font-weight:550}
+.hero h1{max-width:820px;color:#fff;text-shadow:0 4px 24px rgba(20,8,40,.7)}
+.hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#F1EAFF;font-weight:550;text-shadow:0 2px 14px rgba(20,8,40,.85)}
 .hero .btn.p{background:#0D141F;color:#fff;box-shadow:0 12px 30px -10px rgba(40,10,40,.6)}.hero .btn.s{background:#fff;color:#0D141F;box-shadow:none}
 .hero .row{justify-content:center}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
@@ -156,9 +163,8 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* pages du studio (accueil, studio, aide, confidentialité, mentions) : fond illustré (fort Deepfort au crépuscule) sous le ciel animé */
 .home,.flat{--bg:#1A1030;--s1:#1E1436;--s2:#2A1E48;--line:rgba(220,200,255,.14);--mu:#BDB2D3}
 .home body,.flat body{position:relative;background:#1A1030}
-.home body::before,.flat body::before{content:'';position:fixed;inset:0;z-index:-2;background:linear-gradient(to bottom,rgba(26,16,48,.55),rgba(26,16,48,.15) 45%,rgba(26,16,48,.1)),url(/assets/studio-fond.webp) 50% 100%/cover no-repeat #1A1030}
-@media (max-width:700px) and (orientation:portrait){.home body::before,.flat body::before{background-image:linear-gradient(to bottom,rgba(26,16,48,.55),rgba(26,16,48,.15) 45%,rgba(26,16,48,.1)),url(/assets/studio-fond-m.webp)}}
 .home .nav,.flat .nav{background:#140C26}
+.head h1,.head p,.home .sec>h2,.home .sec>.mu,.home .sec>.eyebrow,.flat main>.wrap>h1,.flat main>.wrap>p{text-shadow:0 2px 14px rgba(20,8,40,.9),0 0 3px rgba(20,8,40,.6)}.head .mu,.home .sec>.mu{color:#E4DAF6}
 .home .card,.flat .card{box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 /* page d'un jeu : reprend la direction artistique du jeu (Yummy Trip : carte du monde, bandeaux rouges, cartes crème, boutons jaunes, police Fredoka) */
 .game body{background:#53A6CA;color:#3A2414}
@@ -321,11 +327,11 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
 const WAVE = (fill) => `<svg class="wave" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="${fill}" d="M0 50 Q150 10 300 50 T600 50 T900 50 T1200 50 T1500 50 T1800 50 T2100 50 T2400 50 V90 H0Z"/></svg>`;
 const SCENE = `<div class="scene" aria-hidden="true">
-  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-  ${[[9, '9%', .45, 70, -10], [6, '22%', .3, 95, -60], [12, '3%', .25, 120, -30], [7, '58%', .3, 85, -40]].map(([h, t, o, d, dl]) => `<i class="cl" style="--h:${h * 6}px;top:${t};--o:${o};--d:${d}s;--dl:${dl}s"></i>`).join('')}
-  ${Array.from({ length: 22 }, (_, i) => `<i class="sp" style="left:${(rnd(i, 1) * 100).toFixed(1)}%;--s:${(3 + rnd(i, 2) * 5).toFixed(1)}px;--d:${(7 + rnd(i, 3) * 9).toFixed(1)}s;--dl:-${(rnd(i, 4) * 16).toFixed(1)}s;--x:${((rnd(i, 5) - .5) * 120).toFixed(0)}px"></i>`).join('')}
-  ${[[8, 22, 34], [86, 30, 26], [16, 62, 20], [78, 66, 30], [50, 12, 16]].map(([l, t, sz], i) => `<i class="gem" style="left:${l}%;top:${t}%;--s:${sz}px;--d:${5 + i * 1.3}s;--dl:-${i}s"></i>`).join('')}
-  ${WAVE('rgba(26,16,48,.6)').replace('class="wave"', 'class="wave w2"')}${WAVE('#1A1030')}
+  <i class="img"></i>
+  ${[['18%', .22, 26, 0], ['42%', .14, 34, -9]].map(([b, o, d, dl]) => `<i class="mist" style="--b:${b};--o:${o};--d:${d}s;animation-delay:${dl}s"></i>`).join('')}
+  <i class="shade"></i>
+  ${Array.from({ length: 18 }, (_, i) => `<i class="tw" style="left:${(rnd(i, 7) * 100).toFixed(1)}%;top:${(rnd(i, 8) * 95).toFixed(1)}%;--s:${(2 + rnd(i, 9) * 3).toFixed(1)}px;--d:${(3 + rnd(i, 10) * 4).toFixed(1)}s;--dl:-${(rnd(i, 11) * 7).toFixed(1)}s"></i>`).join('')}
+  ${Array.from({ length: 40 }, (_, i) => `<i class="sp" style="left:${(rnd(i, 1) * 100).toFixed(1)}%;--s:${(3 + rnd(i, 2) * 5).toFixed(1)}px;--d:${(10 + rnd(i, 3) * 12).toFixed(1)}s;--dl:-${(rnd(i, 4) * 22).toFixed(1)}s;--x:${((rnd(i, 5) - .5) * 160).toFixed(0)}px"></i>`).join('')}
 </div>`;
 const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extraHead = '' }) => `<!doctype html>
 <html lang="fr" class="${cls}">
