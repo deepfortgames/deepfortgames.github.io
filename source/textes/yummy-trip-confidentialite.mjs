@@ -1,5 +1,5 @@
 /* Politique de confidentialité de Yummy Trip, 16 langues. Le français fait foi.
-   {{SOCIETE}} et {{EMAIL}} sont remplacés à la construction du site (site-src/site-config.json). */
+   {{SOCIETE}} et {{EMAIL}} sont remplacés à la construction du site (source/config.json). */
 export const PRIVACY = {
  "fr": {
   "name": "Français",

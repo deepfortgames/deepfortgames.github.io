@@ -1,5 +1,5 @@
 {
-  "_note": "Réglages du site Deepfort Games (GitHub Pages). Remplacer les valeurs entre crochets, puis relancer : node scripts/build-site.mjs",
+  "_note": "Réglages du site Deepfort Games (GitHub Pages). Remplacer les valeurs entre crochets, puis relancer : node source/build.mjs",
   "baseUrl": "https://deepfortgames.com",
   "studio": "Deepfort Games",
   "societe": "[À COMPLÉTER : forme juridique, capital, n° RCS et adresse du siège (domiciliation)]",
