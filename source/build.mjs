@@ -49,6 +49,7 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
+  { id: 'turncore', name: 'Turncore', statut: 'bientot' },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 
@@ -253,7 +254,7 @@ const gameCard = g => g.statut === 'sorti'
         <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
       </div>
     </a>`
-  : `<div class="gc card soon"><div class="door"></div><h3>${esc(g.name)}</h3><p class="mu">${T('Bientôt', 'Coming soon')}</p></div>`;
+  : `<div class="gc card soon"><div class="door"></div><h3>${esc(g.name)}</h3><p class="mu">${T('Prochain jeu du studio, bientôt disponible.', 'The studio’s next game, coming soon.')}</p></div>`;
 write('index.html', page({
   title: 'Deepfort Games · studio de jeux mobiles', desc: 'Deepfort Games, studio indépendant de jeux mobiles. Yummy Trip : un tour du monde de la cuisine en 85 restaurants.',
   cls: 'home',
@@ -270,7 +271,6 @@ write('index.html', page({
     <p class="mu">${T('Chaque jeu a sa page : présentation, captures, aide et confidentialité.', 'Each game has its own page: overview, screenshots, help and privacy.')}</p>
     <div class="games">
       ${GAMES.map(gameCard).join('\n      ')}
-      <div class="gc card soon"><div class="door"></div><h3>${T('D’autres jeux arrivent', 'More games are coming')}</h3><p class="mu">${T('De nouveaux projets sont en préparation dans le fort.', 'New projects are being built inside the fort.')}</p></div>
     </div>
   </section>
   <section class="sec studio">
@@ -466,4 +466,4 @@ if (!HOST.endsWith('.github.io')) fs.writeFileSync(path.join(OUT, 'CNAME'), HOST
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /source/\n');
 
 const todos = Object.entries(C).filter(([k, v]) => typeof v === 'string' && /^\[.*\]$/.test(v)).map(([k]) => k);
-console.log(`[build] site prêt : ${GAMES.length} jeu(x), captures ${GAMES.map(g => `${g.name} FR ${g.shots.fr.length}/EN ${g.shots.en.length}`).join(', ')}. Non remplis (cachés) : ${todos.join(', ') || 'aucun'}`);
+console.log(`[build] site prêt : ${GAMES.length} jeu(x), captures ${RELEASED.map(g => `${g.name} FR ${g.shots.fr.length}/EN ${g.shots.en.length}`).join(', ')}. Non remplis (cachés) : ${todos.join(', ') || 'aucun'}`);
