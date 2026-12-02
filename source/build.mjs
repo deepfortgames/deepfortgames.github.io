@@ -153,6 +153,14 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .help{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:28px 32px}
 .help>div{flex:1 1 320px}.help h3{margin-bottom:6px}
 @media (max-width:860px){.studio{grid-template-columns:1fr}.studio .card,.help{padding:24px 22px}.sec{padding-top:48px}}
+/* pages du studio (accueil, studio, aide, confidentialité, mentions) : fond illustré (fort Deepfort au crépuscule) sous le ciel animé */
+.home,.flat{--bg:#1A1030;--s1:#1E1436;--s2:#2A1E48;--line:rgba(220,200,255,.14);--mu:#BDB2D3}
+.home body,.flat body{position:relative;background:#1A1030}
+.home body::before,.flat body::before{content:'';position:absolute;left:0;right:0;bottom:0;top:calc(var(--sh,520px) - 40px);z-index:-2;--ih:calc(max(100vw,1200px) * .56);background:linear-gradient(to top,rgba(26,16,48,.35),rgba(26,16,48,0) 12%,rgba(26,16,48,0) calc(var(--ih) * .62),#1A1030 calc(var(--ih) * .98)),url(/assets/studio-fond.webp) 50% 100%/max(100%,1200px) auto no-repeat}
+.flat body::before{top:260px}
+@media (max-width:700px){.home body::before,.flat body::before{--ih:calc(100vw * 1.787);background:linear-gradient(to top,rgba(26,16,48,.3),rgba(26,16,48,0) 10%,rgba(26,16,48,0) calc(var(--ih) * .7),#1A1030 calc(var(--ih) * .98)),url(/assets/studio-fond-m.webp) 50% 100%/100% auto no-repeat}}
+.home .nav,.flat .nav{background:#140C26}
+.home .card,.flat .card{box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 /* page d'un jeu : reprend la direction artistique du jeu (Yummy Trip : carte du monde, bandeaux rouges, cartes crème, boutons jaunes, police Fredoka) */
 .game body{background:#53A6CA;color:#3A2414}
 .ybg{position:absolute;inset:0 0 auto;height:1150px;z-index:-1;background:url(/assets/yt-map.webp) 50% 0/cover no-repeat}
@@ -318,7 +326,7 @@ const SCENE = `<div class="scene" aria-hidden="true">
   ${[[9, '9%', .45, 70, -10], [6, '22%', .3, 95, -60], [12, '3%', .25, 120, -30], [7, '58%', .3, 85, -40]].map(([h, t, o, d, dl]) => `<i class="cl" style="--h:${h * 6}px;top:${t};--o:${o};--d:${d}s;--dl:${dl}s"></i>`).join('')}
   ${Array.from({ length: 22 }, (_, i) => `<i class="sp" style="left:${(rnd(i, 1) * 100).toFixed(1)}%;--s:${(3 + rnd(i, 2) * 5).toFixed(1)}px;--d:${(7 + rnd(i, 3) * 9).toFixed(1)}s;--dl:-${(rnd(i, 4) * 16).toFixed(1)}s;--x:${((rnd(i, 5) - .5) * 120).toFixed(0)}px"></i>`).join('')}
   ${[[8, 22, 34], [86, 30, 26], [16, 62, 20], [78, 66, 30], [50, 12, 16]].map(([l, t, sz], i) => `<i class="gem" style="left:${l}%;top:${t}%;--s:${sz}px;--d:${5 + i * 1.3}s;--dl:-${i}s"></i>`).join('')}
-  ${WAVE('rgba(13,20,31,.6)').replace('class="wave"', 'class="wave w2"')}${WAVE('#0D141F')}
+  ${WAVE('rgba(26,16,48,.6)').replace('class="wave"', 'class="wave w2"')}${WAVE('#1A1030')}
 </div>`;
 const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extraHead = '' }) => `<!doctype html>
 <html lang="fr" class="${cls}">
