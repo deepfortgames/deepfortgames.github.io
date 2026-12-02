@@ -339,10 +339,10 @@ ${bilingual ? LANG_JS : ''}${extraHead}
 <body>
 ${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : SCENE}
 <header class="nav"><div class="bar">
-  <a class="brand" href="/studio/" title="${bilingual ? 'Le studio' : 'Le studio · The studio'}"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
-  <a class="lk${on === 'accueil' ? ' on' : ''}" href="/">${bilingual ? T('Accueil', 'Home') : 'Accueil · Home'}</a>
-  <a class="lk${on === 'jeux' ? ' on' : ''}" href="/#jeux">${bilingual ? T('Jeux', 'Games') : 'Jeux · Games'}</a>
-  <a class="lk${on === 'aide' ? ' on' : ''}" href="/support/">${bilingual ? T('Aide<span class="xl"> et contact</span>', 'Help') : 'Aide · Help'}</a>
+  <a class="brand" href="/studio/" title="Le studio"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
+  <a class="lk${on === 'accueil' ? ' on' : ''}" href="/">${bilingual ? T('Accueil', 'Home') : 'Accueil'}</a>
+  <a class="lk${on === 'jeux' ? ' on' : ''}" href="/#jeux">${bilingual ? T('Jeux', 'Games') : 'Jeux'}</a>
+  <a class="lk${on === 'aide' ? ' on' : ''}" href="/support/">${bilingual ? T('Aide<span class="xl"> et contact</span>', 'Help') : 'Aide<span class="xl"> et contact</span>'}</a>
   ${bilingual ? '<div class="lang"><a href="?lang=fr" data-l="fr">FR</a><a href="?lang=en" data-l="en">EN</a></div>' : ''}
 </div></header>
 ${body}
