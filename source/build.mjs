@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
 import { SUPPORT as SC_FAQ } from './textes/streetcrown-faq.mjs';
+import { PRIVACY_TC, FAQ_TC } from './textes/jeux-a-venir.mjs';
 import { PRIVACY as SC_PRIVACY } from './textes/streetcrown-confidentialite.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
@@ -36,6 +37,8 @@ const linkify = s => s.replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, u => `<a href=
 const has = f => fs.existsSync(path.join(A, f));
 const T = (fr, en) => `<span class="fr-only">${fr}</span><span class="en-only">${en}</span>`;
 const LANGS = ['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'ar', 'hi', 'id', 'ja', 'ko', 'zh'];
+/* textes en français et anglais seulement : les autres langues reprennent l'anglais (nom de langue repris de Yummy Trip) */
+const all16 = o => Object.fromEntries(LANGS.map(l => [l, { name: YT_PRIVACY[l].name, ...(o[l] || o.en) }]));
 
 /* ---------- les jeux ----------
    Pour ajouter un jeu : une entrée ici (statut 'sorti' ou 'bientot'), ses images dans assets/,
@@ -51,7 +54,7 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp',
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp', faq: all16(FAQ_TC), privacy: PRIVACY_TC,
     genre: T('Tower defense', 'Tower defense'),
     line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
   { id: 'streetcrown', name: 'Streetcrown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
@@ -62,6 +65,7 @@ const GAMES = [
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 /* jeux présents dans « Aide et contact » : ceux qui ont une FAQ (sortis ou à venir) */
 const HELP = GAMES.filter(g => g.faq);
+const WITH_PRIVACY = GAMES.filter(g => g.privacy);
 
 /* ---------- styles ---------- */
 const UR = { latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
@@ -300,8 +304,8 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .ssec{margin-top:40px;padding:30px 26px 30px}
 .ssec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
 .ssec>p{color:#E8DCBC;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
-.sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start}
-.sshots img{display:block;width:100%;height:auto;aspect-ratio:640/1136;object-fit:cover;object-position:50% 0;border-radius:12px;border:1.5px solid #C9A75C}
+.sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:center}
+.sshots img,.sshots video{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid #C9A75C}
 @media (max-width:980px){.sshots{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.sshots{grid-template-columns:1fr 1fr}.ssec{padding:24px 14px}}
 .sgo{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border:1.5px solid #6A4A18;box-shadow:0 4px 0 #3A2208,0 10px 22px rgba(230,201,127,.25);transition:transform .12s}
 .sgo:hover{transform:translateY(-2px)}
@@ -421,9 +425,9 @@ ${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' 
 ${body}
 <footer><div class="wrap ft">
   <span class="c">© 2026 ${esc(C.studio)}${filled(C.societe_court) ? ' · ' + esc(C.societe_court) : ''}</span>
-  ${RELEASED.map(g => `<a href="/${g.id}/">${esc(g.name)}</a>`).join('\n  ')}
+  ${GAMES.filter(g => g.statut === 'sorti' || g.page).map(g => `<a href="/${g.id}/">${esc(g.name)}</a>`).join('\n  ')}
   <a href="/support/">${bilingual ? T('Aide et contact', 'Help and contact') : 'Aide et contact'}</a>
-  ${RELEASED.map(g => `<a href="/${g.id}/confidentialite/">${bilingual ? T('Confidentialité', 'Privacy') : 'Confidentialité'}${RELEASED.length > 1 ? ' ' + esc(g.name) : ''}</a>`).join('\n  ')}
+  ${WITH_PRIVACY.map(g => `<a href="/${g.id}/confidentialite/">${bilingual ? T('Confidentialité', 'Privacy') : 'Confidentialité'}${WITH_PRIVACY.length > 1 ? ' ' + esc(g.name) : ''}</a>`).join('\n  ')}
   <a href="/mentions-legales/">${bilingual ? T('Mentions légales', 'Legal notice') : 'Mentions légales'}</a>
 </div></footer>
 </body>
@@ -578,9 +582,9 @@ write('studio/index.html', page({
   <section class="tsec plate">
     <div class="band"><h2 class="bsc">${T('Dans le jeu', 'In the game')}</h2></div>
     <div class="in">
-      <p>${T('Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours… et les robots qui débarquent.', 'A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades… and the robots marching in.')}</p>
+      <p>${T('Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours et le Cœur du Turncore, au fond du Volcan.', 'A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades and the Heart of the Turncore, deep in the Volcano.')}</p>
       <div class="tshots">
-        ${[['1_hub', 'La base, posée sur son engrenage géant', 'Your base, set on its giant gear'], ['2_mondes', 'Six mondes à débloquer au fil de l’histoire', 'Six worlds to unlock through the story'], ['3_cartes', 'Le Volcan et ses cinq cartes', 'The Volcano and its five maps'], ['4_ameliorations', 'Chaque tour s’améliore pendant la partie', 'Every tower levels up during the match'], ['5_vague', 'Une vague de robots sur la route de lave', 'A robot wave on the lava road']].map(([f, fr, en]) => `<figure><img src="/assets/tc-jeu_${f}.webp" alt="${esc(fr)}" width="1600" height="738" loading="lazy"><figcaption>${T(fr, en)}</figcaption></figure>`).join('')}
+        ${[['1_hub', 'La base, posée sur son engrenage géant', 'Your base, set on its giant gear'], ['2_mondes', 'Six mondes à débloquer au fil de l’histoire', 'Six worlds to unlock through the story'], ['3_cartes', 'Le Volcan et ses cinq cartes', 'The Volcano and its five maps'], ['4_ameliorations', 'Chaque tour s’améliore pendant la partie', 'Every tower levels up during the match'], ['5_coeur', 'Le Cœur du Turncore, au bout du Volcan', 'The Heart of the Turncore, deep in the Volcano']].map(([f, fr, en]) => `<figure><img src="/assets/tc-jeu_${f}.webp" alt="${esc(fr)}" width="1600" height="738" loading="lazy"><figcaption>${T(fr, en)}</figcaption></figure>`).join('')}
       </div>
       <span class="tnote">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
     </div>
@@ -599,7 +603,7 @@ write('studio/index.html', page({
 /* ---------- page Streetcrown (à venir) : DA du jeu (Paris la nuit, bleu nuit et or, cadres Art déco), vraies captures de la version en cours ---------- */
 {
   const stat = (ic, fr, en, dfr, den) => `<div class="stat"><img src="/assets/sc-ui_${ic}.webp" alt="" width="44" height="44"><b>${T(fr, en)}</b><span>${T(dfr, den)}</span></div>`;
-  const SHOTS = [['1_menu', 'Le menu : les toits de Paris sous la neige', 'Main menu: Paris rooftops in the snow'], ['2_personnages', 'Choisis avec qui repartir de zéro', 'Pick who starts over'], ['3_porche', 'Trois semaines sous un porche', 'Three weeks under a porch'], ['4_choix', 'Chaque scène se termine par un choix', 'Every scene ends with a choice'], ['5_boulangerie', 'Un coup de main à la boulangerie', 'A hand at the bakery'], ['6_affaire', 'La première affaire', 'The first deal']];
+  const SHOTS = [['1_menu', 'Le menu : les toits de Paris sous la neige', 'Main menu: Paris rooftops in the snow'], ['2_personnages', 'Choisis avec qui repartir de zéro', 'Pick who starts over'], ['3_orientation', 'Choisis la vie à tenter', 'Pick the life to try'], ['4_partie', 'En partie : chaque scène est animée', 'In game: every scene is animated', 'video'], ['5_porche', 'Trois semaines sous un porche', 'Three weeks under a porch'], ['6_choix', 'Chaque scène se termine par un choix', 'Every scene ends with a choice']];
   write('streetcrown/index.html', page({
     title: 'Streetcrown · histoire à choix · Deepfort Games', desc: 'Streetcrown, le prochain jeu de Deepfort Games : à la rue, sans un sou, remonte jusqu’au sommet. Chaque choix compte.',
     cls: 'scg', on: 'jeux',
@@ -613,7 +617,7 @@ write('studio/index.html', page({
       <p>${T('Ruiné, à la rue depuis trois semaines, avec trois euros en poche. Chaque scène se termine par un choix : aider, revendre, négocier, tenter le coup… Tes décisions font monter ou fondre ton argent, ta santé et ta réputation. À toi de voir jusqu’où tu iras.', 'Broke, sleeping rough for three weeks, three euros in your pocket. Every scene ends with a choice: help out, resell, negotiate, take a chance… Your decisions grow or drain your money, health and reputation. How far will you go?')}</p>
       ${stores()}
     </div>
-    <div class="phone"><img src="/assets/sc-jeu_4_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
+    <div class="phone"><img src="/assets/sc-jeu_6_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
   </section>
   <div class="stats">
     ${stat('argent', 'Argent', 'Money', 'pars de 3 € et fais-les fructifier', 'start with €3 and make it grow')}
@@ -624,7 +628,9 @@ write('studio/index.html', page({
   <section class="ssec frame">
     <h2 class="scs gold">${T('Dans le jeu', 'In the game')}</h2>
     <p>${T('Une histoire racontée en scènes animées, dans un Paris d’hiver. Plusieurs vies à tenter, chacune avec son personnage.', 'A story told in animated scenes, in a wintry Paris. Several lives to try, each with its own character.')}</p>
-    <div class="sshots">${SHOTS.map(([f, fr]) => `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="${f < '3' ? 1385 : 1136}" loading="lazy">`).join('')}</div>
+    <div class="sshots">${SHOTS.map(([f, fr, en, vid]) => vid
+      ? `<video src="/assets/sc-jeu_${f}.mp4" poster="/assets/sc-jeu_${f}.webp" autoplay muted loop playsinline preload="metadata" width="390" height="692" title="${esc(fr)}" aria-label="${esc(fr)}"></video>`
+      : `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="${f < '4' ? 1385 : 1136}" loading="lazy">`).join('')}</div>
     <span class="tnote" style="color:#BFAE86">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
   </section>
   <section class="ssec frame">
@@ -640,8 +646,8 @@ write('studio/index.html', page({
 const polJs = L => `<script>document.documentElement.classList.add('js');
 (function(){var L=${JSON.stringify(L)};function pick(){var h=(location.hash||'').slice(1),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();var c=L.indexOf(h)>=0?h:L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'fr';document.querySelectorAll('.policy section').forEach(function(s){s.classList.toggle('hide',s.id!==c)});document.querySelectorAll('.langs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});}
 window.addEventListener('hashchange',pick);document.addEventListener('DOMContentLoaded',pick);})();</script>`;
-/* tout jeu qui a une politique (sorti ou à venir) ; langues = celles de sa politique (Streetcrown : fr, en) */
-for (const g of GAMES.filter(g => g.privacy)) {
+/* tout jeu qui a une politique (sorti ou à venir) ; langues = celles de sa politique (Turncore, Streetcrown : fr, en) */
+for (const g of WITH_PRIVACY) {
   const GL = LANGS.filter(c => g.privacy[c]);
   const pol = GL.map(code => {
     const P = g.privacy[code];
@@ -652,7 +658,7 @@ for (const g of GAMES.filter(g => g.privacy)) {
 </section>`;
   }).join('\n');
   write(`${g.id}/confidentialite/index.html`, page({
-    title: `${g.name} · Politique de confidentialité / Privacy policy`, desc: g.privacy.fr.desc || `Politique de confidentialité de ${g.name} (Deepfort Games) : publicité Google AdMob, achats intégrés, données stockées sur le téléphone.`,
+    title: `${g.name} · Politique de confidentialité / Privacy policy`, desc: g.privacy.fr.desc || `Politique de confidentialité de ${g.name} (Deepfort Games)${g.id === 'yummy-trip' ? ' : publicité Google AdMob, achats intégrés, données stockées sur le téléphone' : ''}.`,
     bilingual: false, extraHead: polJs(GL),
     body: `<main class="wrap"><div class="doc policy card">
   <nav class="langs" aria-label="Langue / Language">${GL.map(c => `<a href="#${c}" lang="${c}">${esc(g.privacy[c].name)}</a>`).join('')}</nav>
@@ -698,7 +704,7 @@ const sup = LANGS.map(code => {
       <p class="small">${esc(U.auto)}</p>
       <button class="btn p" type="submit" data-sending="${esc(U.sending)}">${esc(U.send)}</button>
       <p class="status" role="status" data-sent="${esc(U.sent)}" data-error="${esc(fill(U.error).replace(/<[^>]+>/g, ''))}"></p>
-      <p class="small">${esc(U.note)} <a class="pol" href="/${RELEASED[0].id}/confidentialite/#${code}">${esc(U.policy)}</a></p>
+      <p class="small">${esc(U.note)} <a class="pol" href="/${WITH_PRIVACY[0].id}/confidentialite/#${code}">${esc(U.policy)}</a></p>
     </form>
   </div>
 </section>`;
@@ -769,7 +775,7 @@ write('mentions-legales/index.html', page({
   <h2>Propriété intellectuelle</h2>
   <p>Les jeux, textes, images et logos de ce site appartiennent à ${esc(C.studio)}, sauf mention contraire. Polices : Inter et Fredoka (SIL Open Font License).</p>
   <h2>Données personnelles</h2>
-  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le formulaire d’aide transmet votre message par Web3Forms. Pour les jeux, voir ${RELEASED.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
+  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le formulaire d’aide transmet votre message par Web3Forms. Pour les jeux, voir ${WITH_PRIVACY.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
   <h2 lang="en">Legal notice (English)</h2>
   <p lang="en">Publisher: ${editeurEn}.${idsEn ? ` ${idsEn}.` : ''}${mail ? ` Contact: ${mail}.` : ''}${dirPub ? ` Publication director: ${dirPub.replace('président', 'President')}.` : ''} Hosting: GitHub Pages (GitHub, Inc., San Francisco, USA). This site sets no cookies and uses no analytics.</p>
 </div></main>`,
