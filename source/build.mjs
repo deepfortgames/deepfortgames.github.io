@@ -739,17 +739,28 @@ write('yummy-trip/support/index.html', `<!doctype html><html lang="fr"><head><me
 <script>location.replace('/support/'+(location.search?location.search+'&':'?')+'jeu=yummy-trip'+location.hash)</script></head><body><a href="/support/?jeu=yummy-trip">Support</a></body></html>`);
 
 /* ---------- mentions légales (les lignes encore « à compléter » ne s'affichent pas) ---------- */
-const editeur = [esc(C.studio), filled(C.societe) ? esc(C.societe) : filled(C.societe_court) ? esc(C.societe_court) : ''].filter(Boolean).join(' · ');
+const editeur = filled(C.societe) ? esc(C.societe) : [esc(C.studio), filled(C.societe_court) ? esc(C.societe_court) : ''].filter(Boolean).join(' · ');
+const editeurEn = filled(C.societe_en) ? esc(C.societe_en) : editeur;
+const idsFr = [filled(C.siret) ? `SIRET : ${esc(C.siret)}` : '', filled(C.tva_intra) ? `TVA intracommunautaire : ${esc(C.tva_intra)}` : ''].filter(Boolean).join(' · ');
+const idsEn = [filled(C.siret) ? `SIRET: ${esc(C.siret)}` : '', filled(C.tva_intra) ? `EU VAT no.: ${esc(C.tva_intra)}` : ''].filter(Boolean).join(' · ');
 const contactLine = [mail ? `E-mail : ${mail}` : '', filled(C.telephone) ? `Téléphone : ${esc(C.telephone)}` : ''].filter(Boolean).join(' · ');
+const dirPub = filled(C.directeur_publication) ? esc(C.directeur_publication) : '';
+const orgLd = filled(C.siren) ? `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Organization', name: C.studio, legalName: C.studio, url: C.baseUrl,
+  logo: C.baseUrl + '/assets/logo-deepfort.webp', email: filled(C.email) ? C.email : undefined,
+  identifier: [{ '@type': 'PropertyValue', propertyID: 'SIREN', value: C.siren.replace(/\s/g, '') }],
+  address: { '@type': 'PostalAddress', streetAddress: '64 rue Waldeck-Rousseau', postalCode: '69006', addressLocality: 'Lyon', addressCountry: 'FR' },
+}).replace(/</g, '\\u003c')}</script>` : '';
 write('mentions-legales/index.html', page({
   title: 'Mentions légales · Deepfort Games', desc: 'Mentions légales du site et des jeux Deepfort Games.',
-  bilingual: false,
+  bilingual: false, extraHead: orgLd,
   body: `<main class="wrap"><div class="doc card">
   <h1>Mentions légales</h1>
   <h2>Éditeur</h2>
-  <p>${editeur}</p>
+  <p>${editeur}${idsFr ? ' · ' + idsFr : ''}</p>
   ${contactLine ? `<p>${contactLine}</p>` : ''}
-  ${filled(C.directeur_publication) ? `<p>Directeur de la publication : ${esc(C.directeur_publication)}</p>` : ''}
+  ${dirPub ? `<p>Directeur de la publication : ${dirPub}</p>` : ''}
+  <p>Les jeux ${GAMES.map(g => esc(g.name)).join(', ').replace(/, ([^,]*)$/, ' et $1')} sont édités par ${esc(C.studio)}, qui en est seul responsable.</p>
   <h2>Hébergement</h2>
   <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com" rel="noopener">pages.github.com</a>).</p>
   <h2>Propriété intellectuelle</h2>
@@ -757,7 +768,7 @@ write('mentions-legales/index.html', page({
   <h2>Données personnelles</h2>
   <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le formulaire d’aide transmet votre message par Web3Forms. Pour les jeux, voir ${RELEASED.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
   <h2 lang="en">Legal notice (English)</h2>
-  <p lang="en">Publisher: ${editeur}${mail ? ` · Contact: ${mail}` : ''}. Hosting: GitHub Pages (GitHub, Inc., San Francisco, USA). This site sets no cookies and uses no analytics.</p>
+  <p lang="en">Publisher: ${editeurEn}.${idsEn ? ` ${idsEn}.` : ''}${mail ? ` Contact: ${mail}.` : ''}${dirPub ? ` Publication director: ${dirPub.replace('président', 'President')}.` : ''} Hosting: GitHub Pages (GitHub, Inc., San Francisco, USA). This site sets no cookies and uses no analytics.</p>
 </div></main>`,
 }));
 
