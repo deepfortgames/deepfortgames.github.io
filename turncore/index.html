@@ -29,8 +29,15 @@ p{margin:0}.mu{color:var(--mu)}
   background:linear-gradient(160deg,var(--k1),var(--k2) 35%,var(--k3) 65%,var(--k4));background-size:220% 220%;animation:sky 22s ease-in-out infinite alternate}
 :root{--k1:#FFB93D;--k2:#FF7A3D;--k3:#FF4F7B;--k4:#8B3DFF}
 @keyframes sky{from{background-position:0% 0%}to{background-position:100% 100%}}
-.home .scene{--sh:min(900px,100svh)}
-.flat .scene{--sh:300px}
+.scene{position:fixed;inset:0;height:auto;--sh:100vh;background:#1A1030;animation:none}
+.scene .img{position:absolute;inset:-4%;background:url(/assets/studio-fond.webp) 50% 100%/cover no-repeat;animation:kb 48s ease-in-out infinite alternate;transform-origin:50% 70%}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@media (max-width:700px) and (orientation:portrait){.scene .img{background-image:url(/assets/studio-fond-m.webp)}}
+.scene .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,12,38,.55),rgba(20,12,38,.18) 40%,rgba(20,12,38,.12) 75%,rgba(20,12,38,.35))}
+.scene .mist{position:absolute;left:-30%;width:160%;height:28%;bottom:var(--b);background:radial-gradient(closest-side,rgba(230,210,255,var(--o)),transparent);filter:blur(30px);animation:mist var(--d) ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.scene .tw{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(200,170,255,.9);animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl);opacity:0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
 .scene .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:orb 26s ease-in-out infinite alternate}
 .scene .o1{width:46vw;height:46vw;left:-12vw;top:-14vw;background:#FFE27A}
 .scene .o2{width:40vw;height:40vw;right:-10vw;top:10%;background:#FF3D8B;animation-duration:31s;animation-delay:-8s}
@@ -52,7 +59,7 @@ p{margin:0}.mu{color:var(--mu)}
 .scene .wave.w2{height:70px;opacity:.5;animation-duration:12s;animation-direction:reverse}
 @keyframes wave{to{transform:translateX(-50%)}}
 .flat .scene .wave{height:60px}.flat .scene .wave.w2{height:46px}
-@media (prefers-reduced-motion:reduce){.scene,.scene *{animation:none!important}.scene .sp{display:none}.hero .logo{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.scene,.scene *{animation:none!important}.scene .sp,.scene .tw{display:none}.hero .logo{animation:none!important}}
 /* barre du haut */
 .nav{position:sticky;top:0;z-index:30;background:#0D141F;border-bottom:1px solid var(--line)}
 
@@ -80,11 +87,11 @@ main{padding:0 0 40px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:20px}
 .sec{padding:56px 0 0}.home .sec#jeux{padding-top:8px}.sec>h2{margin-bottom:8px}.sec>.mu{margin-bottom:26px;max-width:640px}
 /* accueil */
-.hero{min-height:calc(min(860px,100svh) - 62px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:7vh 0 150px}
+.hero{min-height:calc(min(760px,92svh) - 62px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:7vh 0 60px}
 .hero .logo{width:min(250px,56vw);margin:0 auto 22px;display:block;filter:drop-shadow(0 18px 26px rgba(60,10,40,.45));animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
-.hero h1{max-width:820px;color:#1A1236}
-.hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#2E1A3E;font-weight:550}
+.hero h1{max-width:820px;color:#fff;text-shadow:0 4px 24px rgba(20,8,40,.7)}
+.hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#F1EAFF;font-weight:550;text-shadow:0 2px 14px rgba(20,8,40,.85)}
 .hero .btn.p{background:#0D141F;color:#fff;box-shadow:0 12px 30px -10px rgba(40,10,40,.6)}.hero .btn.s{background:#fff;color:#0D141F;box-shadow:none}
 .hero .row{justify-content:center}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
@@ -108,9 +115,8 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 /* pages du studio (accueil, studio, aide, confidentialité, mentions) : fond illustré (fort Deepfort au crépuscule) sous le ciel animé */
 .home,.flat{--bg:#1A1030;--s1:#1E1436;--s2:#2A1E48;--line:rgba(220,200,255,.14);--mu:#BDB2D3}
 .home body,.flat body{position:relative;background:#1A1030}
-.home body::before,.flat body::before{content:'';position:fixed;inset:0;z-index:-2;background:linear-gradient(to bottom,rgba(26,16,48,.55),rgba(26,16,48,.15) 45%,rgba(26,16,48,.1)),url(/assets/studio-fond.webp) 50% 100%/cover no-repeat #1A1030}
-@media (max-width:700px) and (orientation:portrait){.home body::before,.flat body::before{background-image:linear-gradient(to bottom,rgba(26,16,48,.55),rgba(26,16,48,.15) 45%,rgba(26,16,48,.1)),url(/assets/studio-fond-m.webp)}}
 .home .nav,.flat .nav{background:#140C26}
+.head h1,.head p,.home .sec>h2,.home .sec>.mu,.home .sec>.eyebrow,.flat main>.wrap>h1,.flat main>.wrap>p{text-shadow:0 2px 14px rgba(20,8,40,.9),0 0 3px rgba(20,8,40,.6)}.head .mu,.home .sec>.mu{color:#E4DAF6}
 .home .card,.flat .card{box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 /* page d'un jeu : reprend la direction artistique du jeu (Yummy Trip : carte du monde, bandeaux rouges, cartes crème, boutons jaunes, police Fredoka) */
 .game body{background:#53A6CA;color:#3A2414}
@@ -196,6 +202,57 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
 .tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
 @media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
+/* galerie de captures (pages jeux à venir) */
+.tshots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tshots figure{margin:0}.tshots img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #6D4D32;box-shadow:0 4px 0 #170C08}
+.tshots figure:first-child{grid-column:1/-1}
+.tshots figcaption{margin-top:7px;font-size:14.5px;color:#E6CFAE;text-align:center;font-weight:600}
+@media (max-width:640px){.tshots{grid-template-columns:1fr}}
+.tnote{display:block;margin-top:14px;text-align:center;font-size:13.5px;color:#C9B08C}
+/* page Streetcrown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
+@font-face{font-family:'SC Serif';font-weight:600;font-display:swap;src:url(/assets/cormorant-600.woff2) format('woff2')}
+.scg body{position:relative;min-height:100vh;background:#0E1230;color:#EFE3C4}
+.sbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(to bottom,rgba(14,18,48,.25),rgba(14,18,48,.05) 40%,rgba(10,12,32,.55)),url(/assets/sc-fond.webp) 50% 100%/cover no-repeat #2A2A6A}
+@media (max-width:700px) and (orientation:portrait){.sbg{background-image:linear-gradient(to bottom,rgba(14,18,48,.2),rgba(14,18,48,0) 40%,rgba(10,12,32,.6)),url(/assets/sc-fond-m.webp)}}
+.sbg .sn{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.8;animation:snow var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes snow{to{transform:translate(var(--x),105vh)}}
+@media (prefers-reduced-motion:reduce){.sbg .sn{display:none}}
+.scg .nav{background:linear-gradient(#141A44,#0E1230);border-bottom:2px solid #B8862E;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.scg .nav a.lk.on{color:#F3DFA6}.scg .lang{background:rgba(0,0,0,.3)}.scg .lang a{color:#E9D7A6}.scg .lang a.on{background:linear-gradient(#F3DFA6,#C9A75C);color:#1A1430}
+.scs{font-family:'SC Serif',Georgia,serif;font-weight:600;letter-spacing:.02em}
+.gold{background:linear-gradient(180deg,#FFF6DC,#E6C97F 45%,#B8862E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.frame{position:relative;background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));border:2px solid #C9A75C;border-radius:16px;box-shadow:0 0 0 4px rgba(14,18,48,.9),0 0 0 5px #8A6A2A,0 24px 50px -18px rgba(0,0,0,.7)}
+.frame::before,.frame::after{content:'';position:absolute;left:50%;width:62px;height:12px;translate:-50% 0;background:linear-gradient(#F3DFA6,#B8862E);clip-path:polygon(0 50%,20% 0,80% 0,100% 50%,80% 100%,20% 100%)}
+.frame::before{top:-8px}.frame::after{bottom:-8px}
+.scg .crumb{background:rgba(14,18,48,.88);border:1.5px solid #C9A75C;color:#F3DFA6}
+.scg .gh{align-items:center;grid-template-columns:1.25fr .75fr;gap:30px}
+.scg .gh .txt{background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));padding:38px 40px;border-radius:16px}
+.scg .gh .txt p{color:#E8DCBC}
+.scname{display:flex;align-items:center;gap:18px}.scname img{width:96px;height:96px;border-radius:24px;border:2px solid #C9A75C;box-shadow:0 0 0 3px #0E1230,0 10px 22px rgba(0,0,0,.5)}
+.scname h1{margin:0;font:800 clamp(44px,6.2vw,70px)/1 'Barlow SC',var(--ff);text-transform:uppercase;letter-spacing:.01em;filter:drop-shadow(0 3px 0 #3A2208) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.sctag{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:99px;font-size:16px;color:#1A1430;background:linear-gradient(#F3DFA6,#C9A75C);border:1.5px solid #8A6A2A}
+.sclead{font-size:clamp(20px,2.4vw,25px);line-height:1.3;margin:18px 0 6px;color:#F3DFA6}
+.phone{justify-self:center;width:min(300px,78%);aspect-ratio:640/1136;border-radius:34px;padding:9px;background:linear-gradient(160deg,#F3DFA6,#B8862E 45%,#6A4A18);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:26px}
+@media (max-width:860px){.scg .gh{grid-template-columns:1fr;text-align:center}.scname{justify-content:center}.scname img{width:72px;height:72px;border-radius:18px}.scg .gh .txt{padding:28px 20px}.scg .gh .row{justify-content:center}.phone{width:220px}}
+.scg .stats{grid-template-columns:repeat(4,1fr)}
+.scg .stat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 14px 16px;background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));border:1.5px solid #C9A75C;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.7)}
+.scg .stat img{width:44px;height:44px}
+.scg .stat b{font:600 27px/1.1 'SC Serif',Georgia,serif;color:#F3DFA6;margin:0}
+.scg .stat span{color:#D9C9A0;font-size:14.5px}
+@media (max-width:860px){.scg .stats{grid-template-columns:1fr 1fr}}
+.ssec{margin-top:40px;padding:30px 26px 30px}
+.ssec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.ssec>p{color:#E8DCBC;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
+.sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start}
+.sshots img{display:block;width:100%;height:auto;aspect-ratio:640/1136;object-fit:cover;object-position:50% 0;border-radius:12px;border:1.5px solid #C9A75C}
+@media (max-width:980px){.sshots{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.sshots{grid-template-columns:1fr 1fr}.ssec{padding:24px 14px}}
+.sgo{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border:1.5px solid #6A4A18;box-shadow:0 4px 0 #3A2208,0 10px 22px rgba(230,201,127,.25);transition:transform .12s}
+.sgo:hover{transform:translateY(-2px)}
+.scg footer{background:rgba(8,10,28,.95);border-top:2px solid #8A6A2A}
+.scc .soonb{color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border-color:#6A4A18;box-shadow:0 3px 0 #3A2208;font-family:'Barlow SC',var(--ff)}
+.gc .cover img{object-position:50% 70%}
+.gc .cover .soonb{z-index:1}.ytsoon{font-family:'YT Logo',var(--ff);color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);border-color:#D99A12;box-shadow:0 3px 0 #B57A0A;text-transform:none;letter-spacing:0}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -275,9 +332,19 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     <div class="stat"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2A160E" stroke="#D9A54B" stroke-width="2.5"/><path d="M26 10L15 27h8l-3 11 13-18h-8z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b class="bsc"><span class="fr-only">Repousse</span><span class="en-only">Hold the line</span></b><span><span class="fr-only">les vagues de la Forge-Mère</span><span class="en-only">against the Forge Mother’s waves</span></span></div></div>
   </div>
   <section class="tsec plate">
+    <div class="band"><h2 class="bsc"><span class="fr-only">Dans le jeu</span><span class="en-only">In the game</span></h2></div>
+    <div class="in">
+      <p><span class="fr-only">Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours… et les robots qui débarquent.</span><span class="en-only">A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades… and the robots marching in.</span></p>
+      <div class="tshots">
+        <figure><img src="/assets/tc-jeu_1_hub.webp" alt="La base, posée sur son engrenage géant" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">La base, posée sur son engrenage géant</span><span class="en-only">Your base, set on its giant gear</span></figcaption></figure><figure><img src="/assets/tc-jeu_2_mondes.webp" alt="Six mondes à débloquer au fil de l’histoire" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Six mondes à débloquer au fil de l’histoire</span><span class="en-only">Six worlds to unlock through the story</span></figcaption></figure><figure><img src="/assets/tc-jeu_3_cartes.webp" alt="Le Volcan et ses cinq cartes" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Le Volcan et ses cinq cartes</span><span class="en-only">The Volcano and its five maps</span></figcaption></figure><figure><img src="/assets/tc-jeu_4_ameliorations.webp" alt="Chaque tour s’améliore pendant la partie" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Chaque tour s’améliore pendant la partie</span><span class="en-only">Every tower levels up during the match</span></figcaption></figure><figure><img src="/assets/tc-jeu_5_vague.webp" alt="Une vague de robots sur la route de lave" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Une vague de robots sur la route de lave</span><span class="en-only">A robot wave on the lava road</span></figcaption></figure>
+      </div>
+      <span class="tnote"><span class="fr-only">Images de la version en cours de développement : le jeu peut encore changer.</span><span class="en-only">Images from the build in progress: the game may still change.</span></span>
+    </div>
+  </section>
+  <section class="tsec plate">
     <div class="band"><h2 class="bsc"><span class="fr-only">Bientôt sur mobile</span><span class="en-only">Coming soon to mobile</span></h2></div>
     <div class="in">
-      <p><span class="fr-only">Turncore est en cours de fabrication. Les images du jeu et la date de sortie arriveront ici. Une question d’ici là ? Le studio répond en français et en anglais.</span><span class="en-only">Turncore is being built. Game images and the release date will show up here. A question until then? The studio answers in English and French.</span></p>
+      <p><span class="fr-only">Turncore est en cours de fabrication. La date de sortie arrivera ici. Une question d’ici là ? Le studio répond en français et en anglais.</span><span class="en-only">Turncore is being built. The release date will show up here. A question until then? The studio answers in English and French.</span></p>
       <div class="ybtns"><a class="tgo bsc" href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help and contact</span></a></div>
     </div>
   </section>
