@@ -18,9 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
-import { SUPPORT as SC_FAQ } from './textes/streetcrown-faq.mjs';
-import { PRIVACY_TC, FAQ_TC } from './textes/jeux-a-venir.mjs';
-import { PRIVACY as SC_PRIVACY } from './textes/streetcrown-confidentialite.mjs';
+import { TC_PRIVACY, TC_FAQ, SC_PRIVACY, SC_FAQ, MANQUANTES } from './textes/langues/index.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
@@ -38,7 +36,6 @@ const has = f => fs.existsSync(path.join(A, f));
 const T = (fr, en) => `<span class="fr-only">${fr}</span><span class="en-only">${en}</span>`;
 const LANGS = ['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'ar', 'hi', 'id', 'ja', 'ko', 'zh'];
 /* textes en français et anglais seulement : les autres langues reprennent l'anglais (nom de langue repris de Yummy Trip) */
-const all16 = o => Object.fromEntries(LANGS.map(l => [l, { name: YT_PRIVACY[l].name, ...(o[l] || o.en) }]));
 
 /* ---------- les jeux ----------
    Pour ajouter un jeu : une entrée ici (statut 'sorti' ou 'bientot'), ses images dans assets/,
@@ -54,7 +51,7 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp', faq: all16(FAQ_TC), privacy: PRIVACY_TC,
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp', faq: TC_FAQ, privacy: TC_PRIVACY,
     genre: T('Tower defense', 'Tower defense'),
     line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
   { id: 'streetcrown', name: 'Streetcrown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
@@ -771,13 +768,16 @@ write('mentions-legales/index.html', page({
   ${dirPub ? `<p>Directeur de la publication : ${dirPub}</p>` : ''}
   <p>Les jeux ${GAMES.map(g => esc(g.name)).join(', ').replace(/, ([^,]*)$/, ' et $1')} sont édités par ${esc(C.studio)}, qui en est seul responsable.</p>
   <h2>Hébergement</h2>
-  <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com" rel="noopener">pages.github.com</a>).</p>
+  <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone : +1 877 448 4820 (<a href="https://pages.github.com" rel="noopener">pages.github.com</a>).</p>
   <h2>Propriété intellectuelle</h2>
-  <p>Les jeux, textes, images et logos de ce site appartiennent à ${esc(C.studio)}, sauf mention contraire. Polices : Inter et Fredoka (SIL Open Font License).</p>
+  <p>Les jeux, textes, images et logos de ce site appartiennent à ${esc(C.studio)}, sauf mention contraire. Polices : Inter, Fredoka, Barlow Semi Condensed et Cormorant Garamond (SIL Open Font License), incluses dans le site.</p>
   <h2>Données personnelles</h2>
-  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le formulaire d’aide transmet votre message par Web3Forms. Pour les jeux, voir ${WITH_PRIVACY.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
+  <p>Ce site ne dépose aucun cookie, n’utilise aucun outil de mesure d’audience et ne charge rien depuis un autre site. Responsable du traitement : ${esc(C.studio)}${mail ? ` (${mail})` : ''}.</p>
+  <p>Formulaire « Aide et contact » : si vous nous écrivez, nous recevons votre adresse e-mail, votre message, le jeu et le sujet choisis et, si vous venez d’un jeu, sa version et votre type d’appareil. Le message est transmis par le service Web3Forms (<a href="https://web3forms.com/privacy" rel="noopener">politique de confidentialité</a>), qui nous le fait suivre par e-mail. Ces informations servent uniquement à vous répondre (base : notre intérêt légitime à traiter votre demande) et sont gardées au plus 3 ans après notre dernier échange. Web3Forms et GitHub peuvent traiter des données hors de l’Union européenne, avec les garanties prévues par le droit européen.</p>
+  <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou vous opposer à leur utilisation en écrivant à ${mail || esc(C.studio)}. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+  <p>Pour les jeux, voir ${WITH_PRIVACY.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
   <h2 lang="en">Legal notice (English)</h2>
-  <p lang="en">Publisher: ${editeurEn}.${idsEn ? ` ${idsEn}.` : ''}${mail ? ` Contact: ${mail}.` : ''}${dirPub ? ` Publication director: ${dirPub.replace('président', 'President')}.` : ''} Hosting: GitHub Pages (GitHub, Inc., San Francisco, USA). This site sets no cookies and uses no analytics.</p>
+  <p lang="en">Publisher: ${editeurEn}.${idsEn ? ` ${idsEn}.` : ''}${mail ? ` Contact: ${mail}.` : ''}${dirPub ? ` Publication director: ${dirPub.replace('président', 'President')}.` : ''} Hosting: GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, +1 877 448 4820). This site sets no cookies and uses no analytics. Messages sent with the help form go through Web3Forms, are used only to answer you and are kept at most 3 years; you can ask for access, correction or deletion at the address above.</p>
 </div></main>`,
 }));
 
@@ -793,3 +793,4 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallo
 
 const todos = Object.entries(C).filter(([k, v]) => typeof v === 'string' && /^\[.*\]$/.test(v)).map(([k]) => k);
 console.log(`[build] site prêt : ${GAMES.length} jeu(x), captures ${RELEASED.map(g => `${g.name} FR ${g.shots.fr.length}/EN ${g.shots.en.length}`).join(', ')}. Non remplis (cachés) : ${todos.join(', ') || 'aucun'}`);
+if (MANQUANTES.length) console.log(`[build] textes Turncore/Streetcrown encore en anglais : ${MANQUANTES.join(", ")}`);
