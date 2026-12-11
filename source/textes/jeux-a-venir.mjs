@@ -1,6 +1,6 @@
-/* Textes des jeux pas encore sortis (Turncore, Streetcrown) : politique de confidentialité provisoire et FAQ d'aide,
-   en français et en anglais. Les autres langues reprennent l'anglais (build.mjs) tant que les jeux ne sont pas traduits.
-   Repris des textes des jeux eux-mêmes (Turncore : js/menu.js ; Streetcrown : menu/jeu/legal.js), sans les éléments encore « à compléter ».
+/* Textes de Turncore (pas encore sorti) : politique de confidentialité provisoire et FAQ d'aide,
+   en français et en anglais. La FAQ reprend l'anglais dans les autres langues (build.mjs) ; la politique n'existe qu'en français et en anglais.
+   Repris du texte du jeu (turncore-td, js/menu.js), sans les éléments encore « à compléter ».
    {{SOCIETE}} et {{EMAIL}} sont remplacés à la construction du site. */
 const UPD_FR = 'Version provisoire du 11 décembre 2026, avant la sortie du jeu', UPD_EN = 'Provisional version of 11 December 2026, before the game’s release';
 const who = (g, fr) => fr
@@ -14,7 +14,7 @@ const rights = (fr, del) => fr
   : ['Your rights', [`You can delete your data at any time ${del}. You also have the right to access, correct, erase and object: write to {{EMAIL}}. You may lodge a complaint with the CNIL, the French data protection authority (https://www.cnil.fr).`]];
 
 export const PRIVACY_TC = {
-  fr: { title: 'Politique de confidentialité de Turncore', updated: UPD_FR, s: [
+  fr: { name: 'Français', title: 'Politique de confidentialité de Turncore', updated: UPD_FR, s: [
     who('Turncore', true),
     ['L’essentiel', [
       '• Pas de compte, pas d’adresse e-mail demandée.',
@@ -25,7 +25,7 @@ export const PRIVACY_TC = {
     ['Plus tard', ['Si de la publicité ou une sauvegarde en ligne arrivent, cette page dira avant leur arrivée quelles données sont utilisées, par qui et pourquoi, et ton accord sera demandé quand la loi l’exige.']],
     rights(true, 'dans le jeu (Réglages › Compte › Effacer la progression) ou en désinstallant le jeu'),
   ] },
-  en: { title: 'Turncore privacy policy', updated: UPD_EN, s: [
+  en: { name: 'English', title: 'Turncore privacy policy', updated: UPD_EN, s: [
     who('Turncore', false),
     ['In short', [
       '• No account, no e-mail address asked.',
@@ -35,35 +35,6 @@ export const PRIVACY_TC = {
     buy(false),
     ['Later', ['If ads or cloud saves arrive, this page will say beforehand which data is used, by whom and why, and ask for your consent where the law requires it.']],
     rights(false, 'in the game (Settings › Account › Reset progress) or by uninstalling the game'),
-  ] },
-};
-
-export const PRIVACY_SC = {
-  fr: { title: 'Politique de confidentialité de Streetcrown', updated: UPD_FR, s: [
-    who('Streetcrown', true),
-    ['L’essentiel', [
-      '• Pas de compte ni d’inscription : Deepfort Games n’a pas de serveur pour le jeu et ne reçoit aucune donnée personnelle, sauf si tu nous écris.',
-      '• Ton profil, ta progression, tes vies et tes réglages restent sur ton appareil.',
-      '• Aucune publicité, aucun outil de statistiques ou de suivi. Les interrupteurs Statistiques et Publicité du jeu sont désactivés par défaut et n’envoient rien.',
-      '• Les achats éventuels passent par l’App Store ou Google Play : nous ne voyons jamais tes informations de paiement.']],
-    ['Ce que le jeu enregistre', ['Ton profil (pseudo), ta progression (vies jouées, choix, jauges, succès) et tes réglages, stockés sur ton appareil uniquement. Les polices et les images sont incluses dans le jeu : il ne contacte aucun service extérieur pour s’afficher.']],
-    buy(true),
-    ['Plus tard', ['Si de la publicité ou des statistiques arrivent un jour, ce sera seulement avec ton accord, et cette page dira avant leur arrivée quels services sont utilisés et pourquoi.']],
-    ['Mineurs', ['Nous ne collectons pas sciemment de données sur des enfants de moins de 15 ans sans l’accord d’un parent.']],
-    rights(true, 'dans le jeu (Options › Mes données, où tu peux aussi les télécharger) ou en désinstallant le jeu'),
-  ] },
-  en: { title: 'Streetcrown privacy policy', updated: UPD_EN, s: [
-    who('Streetcrown', false),
-    ['In short', [
-      '• No account, no sign-up: Deepfort Games has no server for the game and receives no personal data, unless you write to us.',
-      '• Your profile, progress, lives and settings stay on your device.',
-      '• No ads, no analytics or tracking tools. The game’s Statistics and Advertising switches are off by default and send nothing.',
-      '• Any purchases go through the App Store or Google Play: we never see your payment details.']],
-    ['What the game saves', ['Your profile (nickname), your progress (lives played, choices, gauges, achievements) and your settings, on your device only. Fonts and images are bundled with the game: it contacts no outside service to display them.']],
-    buy(false),
-    ['Later', ['If ads or statistics ever arrive, it will only be with your consent, and this page will say beforehand which services are used and why.']],
-    ['Minors', ['We do not knowingly collect data about children under 15 without a parent’s consent.']],
-    rights(false, 'in the game (Options › My data, where you can also download it) or by uninstalling the game'),
   ] },
 };
 
