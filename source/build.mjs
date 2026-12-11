@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
 import { SUPPORT as SC_FAQ } from './textes/streetcrown-faq.mjs';
+import { PRIVACY_TC, PRIVACY_SC, FAQ_TC } from './textes/jeux-a-venir.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
@@ -35,6 +36,8 @@ const linkify = s => s.replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, u => `<a href=
 const has = f => fs.existsSync(path.join(A, f));
 const T = (fr, en) => `<span class="fr-only">${fr}</span><span class="en-only">${en}</span>`;
 const LANGS = ['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'ar', 'hi', 'id', 'ja', 'ko', 'zh'];
+/* textes en français et anglais seulement : les autres langues reprennent l'anglais (nom de langue repris de Yummy Trip) */
+const all16 = o => Object.fromEntries(LANGS.map(l => [l, { name: YT_PRIVACY[l].name, ...(o[l] || o.en) }]));
 
 /* ---------- les jeux ----------
    Pour ajouter un jeu : une entrée ici (statut 'sorti' ou 'bientot'), ses images dans assets/,
@@ -50,17 +53,18 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp',
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp', faq: all16(FAQ_TC), privacy: all16(PRIVACY_TC),
     genre: T('Tower defense', 'Tower defense'),
     line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
   { id: 'streetcrown', name: 'Streetcrown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
     genre: T('Histoire à choix', 'Choice-driven story'),
     line: T('À la rue, sans un sou : à toi de remonter jusqu’au sommet. Chaque choix compte.', 'Broke and on the street: climb your way back to the top. Every choice counts.'),
-    faq: SC_FAQ },
+    faq: SC_FAQ, privacy: all16(PRIVACY_SC) },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 /* jeux présents dans « Aide et contact » : ceux qui ont une FAQ (sortis ou à venir) */
 const HELP = GAMES.filter(g => g.faq);
+const WITH_PRIVACY = GAMES.filter(g => g.privacy);
 
 /* ---------- styles ---------- */
 const UR = { latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
@@ -420,9 +424,9 @@ ${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' 
 ${body}
 <footer><div class="wrap ft">
   <span class="c">© 2026 ${esc(C.studio)}${filled(C.societe_court) ? ' · ' + esc(C.societe_court) : ''}</span>
-  ${RELEASED.map(g => `<a href="/${g.id}/">${esc(g.name)}</a>`).join('\n  ')}
+  ${GAMES.filter(g => g.statut === 'sorti' || g.page).map(g => `<a href="/${g.id}/">${esc(g.name)}</a>`).join('\n  ')}
   <a href="/support/">${bilingual ? T('Aide et contact', 'Help and contact') : 'Aide et contact'}</a>
-  ${RELEASED.map(g => `<a href="/${g.id}/confidentialite/">${bilingual ? T('Confidentialité', 'Privacy') : 'Confidentialité'}${RELEASED.length > 1 ? ' ' + esc(g.name) : ''}</a>`).join('\n  ')}
+  ${WITH_PRIVACY.map(g => `<a href="/${g.id}/confidentialite/">${bilingual ? T('Confidentialité', 'Privacy') : 'Confidentialité'}${WITH_PRIVACY.length > 1 ? ' ' + esc(g.name) : ''}</a>`).join('\n  ')}
   <a href="/mentions-legales/">${bilingual ? T('Mentions légales', 'Legal notice') : 'Mentions légales'}</a>
 </div></footer>
 </body>
@@ -577,9 +581,9 @@ write('studio/index.html', page({
   <section class="tsec plate">
     <div class="band"><h2 class="bsc">${T('Dans le jeu', 'In the game')}</h2></div>
     <div class="in">
-      <p>${T('Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours… et les robots qui débarquent.', 'A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades… and the robots marching in.')}</p>
+      <p>${T('Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours et le Cœur du Turncore, au fond du Volcan.', 'A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades and the Heart of the Turncore, deep in the Volcano.')}</p>
       <div class="tshots">
-        ${[['1_hub', 'La base, posée sur son engrenage géant', 'Your base, set on its giant gear'], ['2_mondes', 'Six mondes à débloquer au fil de l’histoire', 'Six worlds to unlock through the story'], ['3_cartes', 'Le Volcan et ses cinq cartes', 'The Volcano and its five maps'], ['4_ameliorations', 'Chaque tour s’améliore pendant la partie', 'Every tower levels up during the match'], ['5_vague', 'Une vague de robots sur la route de lave', 'A robot wave on the lava road']].map(([f, fr, en]) => `<figure><img src="/assets/tc-jeu_${f}.webp" alt="${esc(fr)}" width="1600" height="738" loading="lazy"><figcaption>${T(fr, en)}</figcaption></figure>`).join('')}
+        ${[['1_hub', 'La base, posée sur son engrenage géant', 'Your base, set on its giant gear'], ['2_mondes', 'Six mondes à débloquer au fil de l’histoire', 'Six worlds to unlock through the story'], ['3_cartes', 'Le Volcan et ses cinq cartes', 'The Volcano and its five maps'], ['4_ameliorations', 'Chaque tour s’améliore pendant la partie', 'Every tower levels up during the match'], ['5_coeur', 'Le Cœur du Turncore, au bout du Volcan', 'The Heart of the Turncore, deep in the Volcano']].map(([f, fr, en]) => `<figure><img src="/assets/tc-jeu_${f}.webp" alt="${esc(fr)}" width="1600" height="738" loading="lazy"><figcaption>${T(fr, en)}</figcaption></figure>`).join('')}
       </div>
       <span class="tnote">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
     </div>
@@ -639,7 +643,7 @@ write('studio/index.html', page({
 const polJs = `<script>document.documentElement.classList.add('js');
 (function(){var L=${JSON.stringify(LANGS)};function pick(){var h=(location.hash||'').slice(1),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();var c=L.indexOf(h)>=0?h:L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'fr';document.querySelectorAll('.policy section').forEach(function(s){s.classList.toggle('hide',s.id!==c)});document.querySelectorAll('.langs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});}
 window.addEventListener('hashchange',pick);document.addEventListener('DOMContentLoaded',pick);})();</script>`;
-for (const g of RELEASED) {
+for (const g of WITH_PRIVACY) {
   const pol = LANGS.map(code => {
     const P = g.privacy[code];
     return `<section id="${code}" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}">
@@ -649,7 +653,7 @@ for (const g of RELEASED) {
 </section>`;
   }).join('\n');
   write(`${g.id}/confidentialite/index.html`, page({
-    title: `${g.name} · Politique de confidentialité / Privacy policy`, desc: `Politique de confidentialité de ${g.name} (Deepfort Games) : publicité Google AdMob, achats intégrés, données stockées sur le téléphone.`,
+    title: `${g.name} · Politique de confidentialité / Privacy policy`, desc: `Politique de confidentialité de ${g.name} (Deepfort Games)${g.id === 'yummy-trip' ? ' : publicité Google AdMob, achats intégrés, données stockées sur le téléphone' : ''}.`,
     bilingual: false, extraHead: polJs,
     body: `<main class="wrap"><div class="doc policy card">
   <nav class="langs" aria-label="Langue / Language">${LANGS.map(c => `<a href="#${c}" lang="${c}">${esc(g.privacy[c].name)}</a>`).join('')}</nav>
@@ -695,7 +699,7 @@ const sup = LANGS.map(code => {
       <p class="small">${esc(U.auto)}</p>
       <button class="btn p" type="submit" data-sending="${esc(U.sending)}">${esc(U.send)}</button>
       <p class="status" role="status" data-sent="${esc(U.sent)}" data-error="${esc(fill(U.error).replace(/<[^>]+>/g, ''))}"></p>
-      <p class="small">${esc(U.note)} <a class="pol" href="/${RELEASED[0].id}/confidentialite/#${code}">${esc(U.policy)}</a></p>
+      <p class="small">${esc(U.note)} <a class="pol" href="/${WITH_PRIVACY[0].id}/confidentialite/#${code}">${esc(U.policy)}</a></p>
     </form>
   </div>
 </section>`;
@@ -766,7 +770,7 @@ write('mentions-legales/index.html', page({
   <h2>Propriété intellectuelle</h2>
   <p>Les jeux, textes, images et logos de ce site appartiennent à ${esc(C.studio)}, sauf mention contraire. Polices : Inter et Fredoka (SIL Open Font License).</p>
   <h2>Données personnelles</h2>
-  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le formulaire d’aide transmet votre message par Web3Forms. Pour les jeux, voir ${RELEASED.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
+  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le formulaire d’aide transmet votre message par Web3Forms. Pour les jeux, voir ${WITH_PRIVACY.map(g => `la <a href="/${g.id}/confidentialite/">politique de confidentialité de ${esc(g.name)}</a>`).join(', ')}.</p>
   <h2 lang="en">Legal notice (English)</h2>
   <p lang="en">Publisher: ${editeurEn}.${idsEn ? ` ${idsEn}.` : ''}${mail ? ` Contact: ${mail}.` : ''}${dirPub ? ` Publication director: ${dirPub.replace('président', 'President')}.` : ''} Hosting: GitHub Pages (GitHub, Inc., San Francisco, USA). This site sets no cookies and uses no analytics.</p>
 </div></main>`,
