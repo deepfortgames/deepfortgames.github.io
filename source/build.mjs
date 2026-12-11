@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
 import { SUPPORT as SC_FAQ } from './textes/streetcrown-faq.mjs';
+import { PRIVACY as SC_PRIVACY } from './textes/streetcrown-confidentialite.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
@@ -56,7 +57,7 @@ const GAMES = [
   { id: 'streetcrown', name: 'Streetcrown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
     genre: T('Histoire à choix', 'Choice-driven story'),
     line: T('À la rue, sans un sou : à toi de remonter jusqu’au sommet. Chaque choix compte.', 'Broke and on the street: climb your way back to the top. Every choice counts.'),
-    faq: SC_FAQ },
+    faq: SC_FAQ, privacy: SC_PRIVACY },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 /* jeux présents dans « Aide et contact » : ceux qui ont une FAQ (sortis ou à venir) */
@@ -629,18 +630,20 @@ write('studio/index.html', page({
   <section class="ssec frame">
     <h2 class="scs gold">${T('Bientôt sur mobile', 'Coming soon to mobile')}</h2>
     <p>${T('Streetcrown sortira sur iPhone et Android. Une question, envie de tester le jeu avant sa sortie ? Écris-nous.', 'Streetcrown is coming to iPhone and Android. A question, or want to test the game before release? Write to us.')}</p>
-    <div class="ybtns"><a class="sgo scs" href="/support/?jeu=streetcrown">${T('Aide et contact', 'Help and contact')}</a></div>
+    <div class="ybtns"><a class="sgo scs" href="/support/?jeu=streetcrown">${T('Aide et contact', 'Help and contact')}</a><a class="sgo scs" href="/streetcrown/confidentialite/">${T('Confidentialité', 'Privacy')}</a></div>
   </section>
 </main>`,
   }));
 }
 
 /* ---------- politique de confidentialité de chaque jeu (16 langues) ---------- */
-const polJs = `<script>document.documentElement.classList.add('js');
-(function(){var L=${JSON.stringify(LANGS)};function pick(){var h=(location.hash||'').slice(1),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();var c=L.indexOf(h)>=0?h:L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'fr';document.querySelectorAll('.policy section').forEach(function(s){s.classList.toggle('hide',s.id!==c)});document.querySelectorAll('.langs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});}
+const polJs = L => `<script>document.documentElement.classList.add('js');
+(function(){var L=${JSON.stringify(L)};function pick(){var h=(location.hash||'').slice(1),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();var c=L.indexOf(h)>=0?h:L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'fr';document.querySelectorAll('.policy section').forEach(function(s){s.classList.toggle('hide',s.id!==c)});document.querySelectorAll('.langs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});}
 window.addEventListener('hashchange',pick);document.addEventListener('DOMContentLoaded',pick);})();</script>`;
-for (const g of RELEASED) {
-  const pol = LANGS.map(code => {
+/* tout jeu qui a une politique (sorti ou à venir) ; langues = celles de sa politique (Streetcrown : fr, en) */
+for (const g of GAMES.filter(g => g.privacy)) {
+  const GL = LANGS.filter(c => g.privacy[c]);
+  const pol = GL.map(code => {
     const P = g.privacy[code];
     return `<section id="${code}" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}">
   <h1>${esc(P.title)}</h1>
@@ -649,10 +652,10 @@ for (const g of RELEASED) {
 </section>`;
   }).join('\n');
   write(`${g.id}/confidentialite/index.html`, page({
-    title: `${g.name} · Politique de confidentialité / Privacy policy`, desc: `Politique de confidentialité de ${g.name} (Deepfort Games) : publicité Google AdMob, achats intégrés, données stockées sur le téléphone.`,
-    bilingual: false, extraHead: polJs,
+    title: `${g.name} · Politique de confidentialité / Privacy policy`, desc: g.privacy.fr.desc || `Politique de confidentialité de ${g.name} (Deepfort Games) : publicité Google AdMob, achats intégrés, données stockées sur le téléphone.`,
+    bilingual: false, extraHead: polJs(GL),
     body: `<main class="wrap"><div class="doc policy card">
-  <nav class="langs" aria-label="Langue / Language">${LANGS.map(c => `<a href="#${c}" lang="${c}">${esc(g.privacy[c].name)}</a>`).join('')}</nav>
+  <nav class="langs" aria-label="Langue / Language">${GL.map(c => `<a href="#${c}" lang="${c}">${esc(g.privacy[c].name)}</a>`).join('')}</nav>
   ${pol}
 </div></main>`,
   }));
@@ -727,7 +730,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 });});})();</script>`;
 write('support/index.html', page({
   title: 'Aide et contact · Deepfort Games', desc: 'Aide et contact pour les jeux Deepfort Games : questions fréquentes par jeu et formulaire de contact. Help and contact.',
-  bilingual: false, on: 'aide', extraHead: polJs + supJs,
+  bilingual: false, on: 'aide', extraHead: polJs(LANGS) + supJs,
   body: `<main class="wrap"><div class="sup policy">
   <nav class="langs" aria-label="Langue / Language">${LANGS.map(c => `<a href="#${c}" lang="${c}">${esc(SUPPORT_UI[c].name)}</a>`).join('')}</nav>
   ${sup}

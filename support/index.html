@@ -303,7 +303,7 @@ footer .ft .c{margin-right:auto;color:var(--mu)}
 html:not(.lang-en) .en-only,.lang-en .fr-only{display:none!important}</style>
 <script>document.documentElement.classList.add('js');
 (function(){var L=["fr","en","es","pt","de","it","nl","pl","tr","ru","ar","hi","id","ja","ko","zh"];function pick(){var h=(location.hash||'').slice(1),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();var c=L.indexOf(h)>=0?h:L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'fr';document.querySelectorAll('.policy section').forEach(function(s){s.classList.toggle('hide',s.id!==c)});document.querySelectorAll('.langs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});}
-window.addEventListener('hashchange',pick);document.addEventListener('DOMContentLoaded',pick);})();</script><script>(function(){var CFG={"key":"8377d754-d1c3-4a0e-bc91-1ddcd7826c89","to":"contact@deepfortgames.com","games":{"yummy-trip":"Yummy Trip","streetcrown":"Streetcrown"},"pol":["yummy-trip"]};
+window.addEventListener('hashchange',pick);document.addEventListener('DOMContentLoaded',pick);})();</script><script>(function(){var CFG={"key":"8377d754-d1c3-4a0e-bc91-1ddcd7826c89","to":"contact@deepfortgames.com","games":{"yummy-trip":"Yummy Trip","streetcrown":"Streetcrown"},"pol":["yummy-trip","streetcrown"]};
 var Q={};location.search.slice(1).split('&').forEach(function(kv){if(!kv)return;var i=kv.indexOf('=');Q[decodeURIComponent(i<0?kv:kv.slice(0,i))]=decodeURIComponent((i<0?'':kv.slice(i+1)).replace(/\+/g,' ')).slice(0,60)});
 var only=Object.keys(CFG.games).length===1?Object.keys(CFG.games)[0]:null;
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.policy section').forEach(function(S){
