@@ -245,7 +245,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .ssec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
 .ssec>p{color:#E8DCBC;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
 .sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:center}
-.sshots img{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid #C9A75C}
+.sshots img,.sshots video{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid #C9A75C}
 @media (max-width:980px){.sshots{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.sshots{grid-template-columns:1fr 1fr}.ssec{padding:24px 14px}}
 .sgo{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border:1.5px solid #6A4A18;box-shadow:0 4px 0 #3A2208,0 10px 22px rgba(230,201,127,.25);transition:transform .12s}
 .sgo:hover{transform:translateY(-2px)}
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
   <span class="store"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small><span class="fr-only">Bientôt sur</span><span class="en-only">Coming soon to</span></small><b>App Store</b></span></span>
 </div>
     </div>
-    <div class="phone"><img src="/assets/sc-jeu_4_choix.webp" alt="Streetcrown : une scène et ses choix" width="640" height="1136"></div>
+    <div class="phone"><img src="/assets/sc-jeu_6_choix.webp" alt="Streetcrown : une scène et ses choix" width="640" height="1136"></div>
   </section>
   <div class="stats">
     <div class="stat"><img src="/assets/sc-ui_argent.webp" alt="" width="44" height="44"><b><span class="fr-only">Argent</span><span class="en-only">Money</span></b><span><span class="fr-only">pars de 3 € et fais-les fructifier</span><span class="en-only">start with €3 and make it grow</span></span></div>
@@ -337,7 +337,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
   <section class="ssec frame">
     <h2 class="scs gold"><span class="fr-only">Dans le jeu</span><span class="en-only">In the game</span></h2>
     <p><span class="fr-only">Une histoire racontée en scènes animées, dans un Paris d’hiver. Plusieurs vies à tenter, chacune avec son personnage.</span><span class="en-only">A story told in animated scenes, in a wintry Paris. Several lives to try, each with its own character.</span></p>
-    <div class="sshots"><img src="/assets/sc-jeu_1_menu.webp" alt="Le menu : les toits de Paris sous la neige" title="Le menu : les toits de Paris sous la neige" width="640" height="1385" loading="lazy"><img src="/assets/sc-jeu_2_personnages.webp" alt="Choisis avec qui repartir de zéro" title="Choisis avec qui repartir de zéro" width="640" height="1385" loading="lazy"><img src="/assets/sc-jeu_3_porche.webp" alt="Trois semaines sous un porche" title="Trois semaines sous un porche" width="640" height="1136" loading="lazy"><img src="/assets/sc-jeu_4_choix.webp" alt="Chaque scène se termine par un choix" title="Chaque scène se termine par un choix" width="640" height="1136" loading="lazy"><img src="/assets/sc-jeu_5_boulangerie.webp" alt="Un coup de main à la boulangerie" title="Un coup de main à la boulangerie" width="640" height="1136" loading="lazy"><img src="/assets/sc-jeu_6_affaire.webp" alt="La première affaire" title="La première affaire" width="640" height="1136" loading="lazy"></div>
+    <div class="sshots"><img src="/assets/sc-jeu_1_menu.webp" alt="Le menu : les toits de Paris sous la neige" title="Le menu : les toits de Paris sous la neige" width="640" height="1385" loading="lazy"><img src="/assets/sc-jeu_2_personnages.webp" alt="Choisis avec qui repartir de zéro" title="Choisis avec qui repartir de zéro" width="640" height="1385" loading="lazy"><img src="/assets/sc-jeu_3_orientation.webp" alt="Choisis la vie à tenter" title="Choisis la vie à tenter" width="640" height="1385" loading="lazy"><video src="/assets/sc-jeu_4_partie.mp4" poster="/assets/sc-jeu_4_partie.webp" autoplay muted loop playsinline preload="metadata" width="390" height="692" title="En partie : chaque scène est animée" aria-label="En partie : chaque scène est animée"></video><img src="/assets/sc-jeu_5_porche.webp" alt="Trois semaines sous un porche" title="Trois semaines sous un porche" width="640" height="1136" loading="lazy"><img src="/assets/sc-jeu_6_choix.webp" alt="Chaque scène se termine par un choix" title="Chaque scène se termine par un choix" width="640" height="1136" loading="lazy"></div>
     <span class="tnote" style="color:#BFAE86"><span class="fr-only">Images de la version en cours de développement : le jeu peut encore changer.</span><span class="en-only">Images from the build in progress: the game may still change.</span></span>
   </section>
   <section class="ssec frame">

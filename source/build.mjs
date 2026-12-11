@@ -304,7 +304,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .ssec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
 .ssec>p{color:#E8DCBC;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
 .sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:center}
-.sshots img{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid #C9A75C}
+.sshots img,.sshots video{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid #C9A75C}
 @media (max-width:980px){.sshots{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.sshots{grid-template-columns:1fr 1fr}.ssec{padding:24px 14px}}
 .sgo{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border:1.5px solid #6A4A18;box-shadow:0 4px 0 #3A2208,0 10px 22px rgba(230,201,127,.25);transition:transform .12s}
 .sgo:hover{transform:translateY(-2px)}
@@ -602,7 +602,7 @@ write('studio/index.html', page({
 /* ---------- page Streetcrown (à venir) : DA du jeu (Paris la nuit, bleu nuit et or, cadres Art déco), vraies captures de la version en cours ---------- */
 {
   const stat = (ic, fr, en, dfr, den) => `<div class="stat"><img src="/assets/sc-ui_${ic}.webp" alt="" width="44" height="44"><b>${T(fr, en)}</b><span>${T(dfr, den)}</span></div>`;
-  const SHOTS = [['1_menu', 'Le menu : les toits de Paris sous la neige', 'Main menu: Paris rooftops in the snow'], ['2_personnages', 'Choisis avec qui repartir de zéro', 'Pick who starts over'], ['3_porche', 'Trois semaines sous un porche', 'Three weeks under a porch'], ['4_choix', 'Chaque scène se termine par un choix', 'Every scene ends with a choice'], ['5_boulangerie', 'Un coup de main à la boulangerie', 'A hand at the bakery'], ['6_affaire', 'La première affaire', 'The first deal']];
+  const SHOTS = [['1_menu', 'Le menu : les toits de Paris sous la neige', 'Main menu: Paris rooftops in the snow'], ['2_personnages', 'Choisis avec qui repartir de zéro', 'Pick who starts over'], ['3_orientation', 'Choisis la vie à tenter', 'Pick the life to try'], ['4_partie', 'En partie : chaque scène est animée', 'In game: every scene is animated', 'video'], ['5_porche', 'Trois semaines sous un porche', 'Three weeks under a porch'], ['6_choix', 'Chaque scène se termine par un choix', 'Every scene ends with a choice']];
   write('streetcrown/index.html', page({
     title: 'Streetcrown · histoire à choix · Deepfort Games', desc: 'Streetcrown, le prochain jeu de Deepfort Games : à la rue, sans un sou, remonte jusqu’au sommet. Chaque choix compte.',
     cls: 'scg', on: 'jeux',
@@ -616,7 +616,7 @@ write('studio/index.html', page({
       <p>${T('Ruiné, à la rue depuis trois semaines, avec trois euros en poche. Chaque scène se termine par un choix : aider, revendre, négocier, tenter le coup… Tes décisions font monter ou fondre ton argent, ta santé et ta réputation. À toi de voir jusqu’où tu iras.', 'Broke, sleeping rough for three weeks, three euros in your pocket. Every scene ends with a choice: help out, resell, negotiate, take a chance… Your decisions grow or drain your money, health and reputation. How far will you go?')}</p>
       ${stores()}
     </div>
-    <div class="phone"><img src="/assets/sc-jeu_4_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
+    <div class="phone"><img src="/assets/sc-jeu_6_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
   </section>
   <div class="stats">
     ${stat('argent', 'Argent', 'Money', 'pars de 3 € et fais-les fructifier', 'start with €3 and make it grow')}
@@ -627,7 +627,9 @@ write('studio/index.html', page({
   <section class="ssec frame">
     <h2 class="scs gold">${T('Dans le jeu', 'In the game')}</h2>
     <p>${T('Une histoire racontée en scènes animées, dans un Paris d’hiver. Plusieurs vies à tenter, chacune avec son personnage.', 'A story told in animated scenes, in a wintry Paris. Several lives to try, each with its own character.')}</p>
-    <div class="sshots">${SHOTS.map(([f, fr]) => `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="${f < '3' ? 1385 : 1136}" loading="lazy">`).join('')}</div>
+    <div class="sshots">${SHOTS.map(([f, fr, en, vid]) => vid
+      ? `<video src="/assets/sc-jeu_${f}.mp4" poster="/assets/sc-jeu_${f}.webp" autoplay muted loop playsinline preload="metadata" width="390" height="692" title="${esc(fr)}" aria-label="${esc(fr)}"></video>`
+      : `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="${f < '4' ? 1385 : 1136}" loading="lazy">`).join('')}</div>
     <span class="tnote" style="color:#BFAE86">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
   </section>
   <section class="ssec frame">
