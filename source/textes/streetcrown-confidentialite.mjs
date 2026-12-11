@@ -1,6 +1,6 @@
 /* Politique de confidentialité de Streetcrown, en français et en anglais. Le français fait foi.
    {{SOCIETE}} et {{EMAIL}} sont remplacés à la construction du site (source/config.json).
-   Reflète la version en cours du jeu (11/12/2026) : aucune pub, aucun outil de statistiques, aucun serveur.
+   Reflète la version en cours du jeu (11/12/2026) : aucune pub, aucun outil de statistiques, aucun serveur, polices incluses dans le jeu.
    À mettre à jour AVANT d'ajouter une régie publicitaire, un outil d'analyse ou une sauvegarde en ligne. */
 export const PRIVACY = {
  fr: {
@@ -14,7 +14,7 @@ export const PRIVACY = {
    ['L’essentiel', [
     '• Pas de compte ni d’inscription. Deepfort Games n’a pas de serveur pour le jeu et ne reçoit aucune donnée personnelle, sauf si tu nous écris.',
     '• Ta progression, ton profil et tes réglages restent sur ton téléphone.',
-    '• Le jeu n’affiche aucune publicité et n’utilise aucun outil de statistiques ou de suivi.',
+    '• Le jeu n’affiche aucune publicité, n’utilise aucun outil de statistiques ou de suivi et ne contacte aucun serveur tiers : images, vidéos, textes et polices sont inclus dans l’application.',
     '• Les achats éventuels passent par l’App Store ou Google Play : nous ne voyons jamais tes informations de paiement.']],
    ['Données enregistrées sur ton téléphone', [
     'Le jeu enregistre sur ton appareil : ton profil de joueur (pseudo que tu choisis, personnage de départ, temps de jeu), l’historique de tes vies (orientation, personnage, score, fortune atteinte, date), tes succès, ta partie en cours et tes réglages (musique, effets, vibrations, notifications, langue, choix de confidentialité). Ces données ne nous sont pas envoyées.',
@@ -24,8 +24,6 @@ export const PRIVACY = {
     'Si nous ajoutons un jour de la publicité ou des statistiques, cette politique sera mise à jour avant, le nom du prestataire y sera indiqué, et le jeu te demandera ton accord avant toute collecte.']],
    ['Achats dans le jeu', [
     'Si le jeu propose des contenus payants, ils sont payés avec le système d’achat intégré de l’App Store (Apple) ou de Google Play (Google), selon leurs propres politiques de confidentialité. Deepfort Games ne reçoit ni ton nom, ni ton e-mail, ni tes informations de paiement. Le jeu reçoit seulement, sur ton téléphone, ce qu’il faut pour te donner le contenu acheté (identifiants du produit et de la commande). « Restaurer mes achats » interroge l’App Store ou Google Play. Pour un remboursement, passe par la boutique où tu as payé.']],
-   ['Contenus et polices', [
-    'Les images, vidéos et textes du jeu sont inclus dans l’application. Pour afficher ses polices de caractères, la version actuelle du jeu les télécharge depuis Google Fonts (Google), ce qui transmet ton adresse IP à Google, selon sa politique : https://policies.google.com/privacy.']],
    ['Si tu nous écris', [
     'Si tu nous contactes (formulaire « Aide et contact » de https://deepfortgames.com/support/ ou e-mail), nous recevons ton adresse e-mail, ton message et, si tu viens du jeu, le nom du jeu, sa version et ton type de téléphone (iPhone ou Android). Le formulaire est transmis par le service Web3Forms (https://web3forms.com), qui nous fait suivre le message par e-mail. Nous utilisons ces informations seulement pour te répondre (base : notre intérêt légitime à traiter ta demande) et les gardons au plus 3 ans après notre dernier échange.']],
    ['Ce que nous ne faisons pas', [
@@ -52,7 +50,7 @@ export const PRIVACY = {
    ['The short version', [
     '• No account, no sign-up. Deepfort Games has no server for the game and receives no personal data, unless you write to us.',
     '• Your progress, profile and settings stay on your phone.',
-    '• The game shows no ads and uses no analytics or tracking tools.',
+    '• The game shows no ads, uses no analytics or tracking tools and contacts no third-party server: images, videos, texts and fonts are included in the app.',
     '• Any purchases go through the App Store or Google Play: we never see your payment details.']],
    ['Data stored on your phone', [
     'The game saves on your device: your player profile (the nickname you choose, starting character, play time), the history of your lives (path, character, score, peak fortune, date), your achievements, your current game and your settings (music, effects, vibration, notifications, language, privacy choices). This data is not sent to us.',
@@ -62,8 +60,6 @@ export const PRIVACY = {
     'If we ever add ads or analytics, this policy will be updated first, the provider will be named here, and the game will ask for your consent before any collection.']],
    ['In-game purchases', [
     'If the game offers paid content, it is paid with the in-app purchase system of the App Store (Apple) or Google Play (Google), under their own privacy policies. Deepfort Games never receives your name, email or payment details. The game only receives, on your phone, what it needs to give you the content (product and order identifiers). “Restore purchases” asks the App Store or Google Play. For a refund, use the store where you paid.']],
-   ['Content and fonts', [
-    'The game’s images, videos and texts are included in the app. To display its fonts, the current version of the game downloads them from Google Fonts (Google), which sends your IP address to Google, under its policy: https://policies.google.com/privacy.']],
    ['If you write to us', [
     'If you contact us (the “Help and contact” form at https://deepfortgames.com/support/ or email), we receive your email address, your message and, if you come from the game, the game name, its version and your phone type (iPhone or Android). The form is sent through the Web3Forms service (https://web3forms.com), which forwards the message to us by email. We use this information only to reply to you (basis: our legitimate interest in handling your request) and keep it for at most 3 years after our last exchange.']],
    ['What we do not do', [
