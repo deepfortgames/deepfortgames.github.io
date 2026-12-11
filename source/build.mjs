@@ -617,7 +617,7 @@ write('studio/index.html', page({
       <p>${T('Ruiné, à la rue depuis trois semaines, avec trois euros en poche. Chaque scène se termine par un choix : aider, revendre, négocier, tenter le coup… Tes décisions font monter ou fondre ton argent, ta santé et ta réputation. À toi de voir jusqu’où tu iras.', 'Broke, sleeping rough for three weeks, three euros in your pocket. Every scene ends with a choice: help out, resell, negotiate, take a chance… Your decisions grow or drain your money, health and reputation. How far will you go?')}</p>
       ${stores()}
     </div>
-    <div class="phone"><img src="/assets/sc-jeu_6_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
+    <div class="phone"><img src="/assets/sc-phone-choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
   </section>
   <div class="stats">
     ${stat('argent', 'Argent', 'Money', 'pars de 3 € et fais-les fructifier', 'start with €3 and make it grow')}
@@ -629,8 +629,8 @@ write('studio/index.html', page({
     <h2 class="scs gold">${T('Dans le jeu', 'In the game')}</h2>
     <p>${T('Une histoire racontée en scènes animées, dans un Paris d’hiver. Plusieurs vies à tenter, chacune avec son personnage.', 'A story told in animated scenes, in a wintry Paris. Several lives to try, each with its own character.')}</p>
     <div class="sshots">${SHOTS.map(([f, fr, en, vid]) => vid
-      ? `<video src="/assets/sc-jeu_${f}.mp4" poster="/assets/sc-jeu_${f}.webp" autoplay muted loop playsinline preload="metadata" width="390" height="692" title="${esc(fr)}" aria-label="${esc(fr)}"></video>`
-      : `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="${f < '4' ? 1385 : 1136}" loading="lazy">`).join('')}</div>
+      ? `<video src="/assets/sc-jeu_${f}.mp4" poster="/assets/sc-jeu_${f}.webp" autoplay muted loop playsinline preload="metadata" width="390" height="844" title="${esc(fr)}" aria-label="${esc(fr)}"></video>`
+      : `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="1385" loading="lazy">`).join('')}</div>
     <span class="tnote" style="color:#BFAE86">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
   </section>
   <section class="ssec frame">
