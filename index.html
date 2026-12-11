@@ -203,7 +203,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tshots figcaption{margin-top:7px;font-size:14.5px;color:#E6CFAE;text-align:center;font-weight:600}
 @media (max-width:640px){.tshots{grid-template-columns:1fr}}
 .tnote{display:block;margin-top:14px;text-align:center;font-size:13.5px;color:#C9B08C}
-/* page Street Crown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
+/* page Streetcrown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
 @font-face{font-family:'SC Serif';font-weight:600;font-display:swap;src:url(/assets/cormorant-600.woff2) format('woff2')}
 .scg body{position:relative;min-height:100vh;background:#0E1230;color:#EFE3C4}
 .sbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(to bottom,rgba(14,18,48,.25),rgba(14,18,48,.05) 40%,rgba(10,12,32,.55)),url(/assets/sc-fond.webp) 50% 100%/cover no-repeat #2A2A6A}
@@ -246,6 +246,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .scg footer{background:rgba(8,10,28,.95);border-top:2px solid #8A6A2A}
 .scc .soonb{color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border-color:#6A4A18;box-shadow:0 3px 0 #3A2208;font-family:'Barlow SC',var(--ff)}
 .gc .cover img{object-position:50% 70%}
+.gc .cover .soonb{z-index:1}.ytsoon{font-family:'YT Logo',var(--ff);color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);border-color:#D99A12;box-shadow:0 3px 0 #B57A0A;text-transform:none;letter-spacing:0}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -325,7 +326,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     <p class="mu"><span class="fr-only">Chaque jeu a sa page : présentation, captures, aide et confidentialité.</span><span class="en-only">Each game has its own page: overview, screenshots, help and privacy.</span></p>
     <div class="games">
       <a class="gc card" href="/yummy-trip/">
-      <div class="cover"><img class="fr-only" src="/assets/yt-fr_1_service.jpg" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/yt-en_1_service.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+      <div class="cover"><span class="soonb ytsoon"><span class="fr-only">Bientôt</span><span class="en-only">Coming soon</span></span><img class="fr-only" src="/assets/yt-fr_1_service.jpg" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/yt-en_1_service.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
       <div class="body">
         <div class="hd"><img src="/assets/yummy-trip-icone.png" alt="" width="52" height="52"><div><h3>Yummy Trip</h3><small><span class="fr-only">Cuisine · Gestion du temps</span><span class="en-only">Cooking · Time management</span></small></div></div>
         <p class="mu"><span class="fr-only">Du chariot à hot-dogs de New York aux grandes tables du monde entier : cuisine, sers et gagne tes pourboires dans 85 restaurants.</span><span class="en-only">From a New York hot dog cart to the world’s finest tables: cook, serve and earn tips in 85 restaurants.</span></p>
@@ -340,10 +341,10 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         <span class="go"><span class="fr-only">Découvrir le jeu →</span><span class="en-only">Discover the game →</span></span>
       </div>
     </a>
-      <a class="gc card scc" href="/street-crown/">
+      <a class="gc card scc" href="/streetcrown/">
       <div class="cover"><img src="/assets/sc-fond.webp" alt="" width="1600" height="900" loading="lazy"><span class="soonb"><span class="fr-only">Bientôt</span><span class="en-only">Coming soon</span></span></div>
       <div class="body">
-        <div class="hd"><img src="/assets/sc-icon.webp" alt="" width="52" height="52"><div><h3>Street Crown</h3><small><span class="fr-only">Histoire à choix</span><span class="en-only">Choice-driven story</span></small></div></div>
+        <div class="hd"><img src="/assets/sc-icon.webp" alt="" width="52" height="52"><div><h3>Streetcrown</h3><small><span class="fr-only">Histoire à choix</span><span class="en-only">Choice-driven story</span></small></div></div>
         <p class="mu"><span class="fr-only">À la rue, sans un sou : à toi de remonter jusqu’au sommet. Chaque choix compte.</span><span class="en-only">Broke and on the street: climb your way back to the top. Every choice counts.</span></p>
         <span class="go"><span class="fr-only">Découvrir le jeu →</span><span class="en-only">Discover the game →</span></span>
       </div>

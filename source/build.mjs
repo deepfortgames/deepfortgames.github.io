@@ -18,7 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
-import { SUPPORT as SC_FAQ } from './textes/street-crown-faq.mjs';
+import { SUPPORT as SC_FAQ } from './textes/streetcrown-faq.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
@@ -42,7 +42,7 @@ const LANGS = ['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'ar',
 const shotsOf = (prefix, l) => fs.readdirSync(A).filter(f => f.startsWith(`${prefix}-${l}_`) && /\.(jpg|png|webp)$/.test(f)).sort().slice(0, 6);
 const GAMES = [
   {
-    id: 'yummy-trip', name: 'Yummy Trip', statut: 'sorti',
+    id: 'yummy-trip', name: 'Yummy Trip', statut: 'sorti', soon: true, /* soon : pas encore sur les stores, badge « Bientôt » sur la carte */
     icon: has('yummy-trip-icone.png') ? '/assets/yummy-trip-icone.png' : '',
     shots: { fr: shotsOf('yt', 'fr'), en: shotsOf('yt', 'en') },
     genre: T('Cuisine · Gestion du temps', 'Cooking · Time management'),
@@ -53,7 +53,7 @@ const GAMES = [
   { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp',
     genre: T('Tower defense', 'Tower defense'),
     line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
-  { id: 'street-crown', name: 'Street Crown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
+  { id: 'streetcrown', name: 'Streetcrown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
     genre: T('Histoire à choix', 'Choice-driven story'),
     line: T('À la rue, sans un sou : à toi de remonter jusqu’au sommet. Chaque choix compte.', 'Broke and on the street: climb your way back to the top. Every choice counts.'),
     faq: SC_FAQ },
@@ -258,7 +258,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tshots figcaption{margin-top:7px;font-size:14.5px;color:#E6CFAE;text-align:center;font-weight:600}
 @media (max-width:640px){.tshots{grid-template-columns:1fr}}
 .tnote{display:block;margin-top:14px;text-align:center;font-size:13.5px;color:#C9B08C}
-/* page Street Crown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
+/* page Streetcrown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
 @font-face{font-family:'SC Serif';font-weight:600;font-display:swap;src:url(/assets/cormorant-600.woff2) format('woff2')}
 .scg body{position:relative;min-height:100vh;background:#0E1230;color:#EFE3C4}
 .sbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(to bottom,rgba(14,18,48,.25),rgba(14,18,48,.05) 40%,rgba(10,12,32,.55)),url(/assets/sc-fond.webp) 50% 100%/cover no-repeat #2A2A6A}
@@ -301,6 +301,7 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .scg footer{background:rgba(8,10,28,.95);border-top:2px solid #8A6A2A}
 .scc .soonb{color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border-color:#6A4A18;box-shadow:0 3px 0 #3A2208;font-family:'Barlow SC',var(--ff)}
 .gc .cover img{object-position:50% 70%}
+.gc .cover .soonb{z-index:1}.ytsoon{font-family:'YT Logo',var(--ff);color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);border-color:#D99A12;box-shadow:0 3px 0 #B57A0A;text-transform:none;letter-spacing:0}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -426,7 +427,7 @@ const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.
 /* ---------- accueil ---------- */
 const gameCard = g => g.statut === 'sorti'
   ? `<a class="gc card" href="/${g.id}/">
-      <div class="cover">${g.shots.fr[0] ? `<img class="fr-only" src="/assets/${g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/${g.shots.en[0] || g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy">` : ''}</div>
+      <div class="cover">${g.soon ? `<span class="soonb ytsoon">${T('Bientôt', 'Coming soon')}</span>` : ''}${g.shots.fr[0] ? `<img class="fr-only" src="/assets/${g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/${g.shots.en[0] || g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy">` : ''}</div>
       <div class="body">
         <div class="hd">${g.icon ? `<img src="${g.icon}" alt="" width="52" height="52">` : ''}<div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
         <p class="mu">${g.line}</p>
@@ -588,24 +589,24 @@ write('studio/index.html', page({
   }));
 }
 
-/* ---------- page Street Crown (à venir) : DA du jeu (Paris la nuit, bleu nuit et or, cadres Art déco), vraies captures de la version en cours ---------- */
+/* ---------- page Streetcrown (à venir) : DA du jeu (Paris la nuit, bleu nuit et or, cadres Art déco), vraies captures de la version en cours ---------- */
 {
   const stat = (ic, fr, en, dfr, den) => `<div class="stat"><img src="/assets/sc-ui_${ic}.webp" alt="" width="44" height="44"><b>${T(fr, en)}</b><span>${T(dfr, den)}</span></div>`;
   const SHOTS = [['1_menu', 'Le menu : les toits de Paris sous la neige', 'Main menu: Paris rooftops in the snow'], ['2_personnages', 'Choisis avec qui repartir de zéro', 'Pick who starts over'], ['3_porche', 'Trois semaines sous un porche', 'Three weeks under a porch'], ['4_choix', 'Chaque scène se termine par un choix', 'Every scene ends with a choice'], ['5_boulangerie', 'Un coup de main à la boulangerie', 'A hand at the bakery'], ['6_affaire', 'La première affaire', 'The first deal']];
-  write('street-crown/index.html', page({
-    title: 'Street Crown · histoire à choix · Deepfort Games', desc: 'Street Crown, le prochain jeu de Deepfort Games : à la rue, sans un sou, remonte jusqu’au sommet. Chaque choix compte.',
+  write('streetcrown/index.html', page({
+    title: 'Streetcrown · histoire à choix · Deepfort Games', desc: 'Streetcrown, le prochain jeu de Deepfort Games : à la rue, sans un sou, remonte jusqu’au sommet. Chaque choix compte.',
     cls: 'scg', on: 'jeux',
     body: `<main class="wrap">
   <a class="crumb" href="/#jeux">‹ ${T('Tous les jeux', 'All games')}</a>
   <section class="gh">
     <div class="txt frame">
       <span class="sctag scs">${T('En fabrication', 'In the works')}</span>
-      <div class="scname"><img src="/assets/sc-icon.webp" alt="" width="96" height="96"><h1 class="gold" translate="no">Street Crown</h1></div>
+      <div class="scname"><img src="/assets/sc-icon.webp" alt="" width="96" height="96"><h1 class="gold" translate="no">Streetcrown</h1></div>
       <p class="sclead scs">${T('De la rue au sommet.', 'From the street to the top.')}</p>
       <p>${T('Ruiné, à la rue depuis trois semaines, avec trois euros en poche. Chaque scène se termine par un choix : aider, revendre, négocier, tenter le coup… Tes décisions font monter ou fondre ton argent, ta santé et ta réputation. À toi de voir jusqu’où tu iras.', 'Broke, sleeping rough for three weeks, three euros in your pocket. Every scene ends with a choice: help out, resell, negotiate, take a chance… Your decisions grow or drain your money, health and reputation. How far will you go?')}</p>
       ${stores()}
     </div>
-    <div class="phone"><img src="/assets/sc-jeu_4_choix.webp" alt="${esc('Street Crown : une scène et ses choix')}" width="640" height="1136"></div>
+    <div class="phone"><img src="/assets/sc-jeu_4_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
   </section>
   <div class="stats">
     ${stat('argent', 'Argent', 'Money', 'pars de 3 € et fais-les fructifier', 'start with €3 and make it grow')}
@@ -621,8 +622,8 @@ write('studio/index.html', page({
   </section>
   <section class="ssec frame">
     <h2 class="scs gold">${T('Bientôt sur mobile', 'Coming soon to mobile')}</h2>
-    <p>${T('Street Crown sortira sur iPhone et Android. Une question, envie de tester le jeu avant sa sortie ? Écris-nous.', 'Street Crown is coming to iPhone and Android. A question, or want to test the game before release? Write to us.')}</p>
-    <div class="ybtns"><a class="sgo scs" href="/support/?jeu=street-crown">${T('Aide et contact', 'Help and contact')}</a></div>
+    <p>${T('Streetcrown sortira sur iPhone et Android. Une question, envie de tester le jeu avant sa sortie ? Écris-nous.', 'Streetcrown is coming to iPhone and Android. A question, or want to test the game before release? Write to us.')}</p>
+    <div class="ybtns"><a class="sgo scs" href="/support/?jeu=streetcrown">${T('Aide et contact', 'Help and contact')}</a></div>
   </section>
 </main>`,
   }));
