@@ -202,6 +202,57 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
 .tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
 @media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
+/* galerie de captures (pages jeux à venir) */
+.tshots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tshots figure{margin:0}.tshots img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #6D4D32;box-shadow:0 4px 0 #170C08}
+.tshots figure:first-child{grid-column:1/-1}
+.tshots figcaption{margin-top:7px;font-size:14.5px;color:#E6CFAE;text-align:center;font-weight:600}
+@media (max-width:640px){.tshots{grid-template-columns:1fr}}
+.tnote{display:block;margin-top:14px;text-align:center;font-size:13.5px;color:#C9B08C}
+/* page Streetcrown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
+@font-face{font-family:'SC Serif';font-weight:600;font-display:swap;src:url(/assets/cormorant-600.woff2) format('woff2')}
+.scg body{position:relative;min-height:100vh;background:#0E1230;color:#EFE3C4}
+.sbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(to bottom,rgba(14,18,48,.25),rgba(14,18,48,.05) 40%,rgba(10,12,32,.55)),url(/assets/sc-fond.webp) 50% 100%/cover no-repeat #2A2A6A}
+@media (max-width:700px) and (orientation:portrait){.sbg{background-image:linear-gradient(to bottom,rgba(14,18,48,.2),rgba(14,18,48,0) 40%,rgba(10,12,32,.6)),url(/assets/sc-fond-m.webp)}}
+.sbg .sn{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.8;animation:snow var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes snow{to{transform:translate(var(--x),105vh)}}
+@media (prefers-reduced-motion:reduce){.sbg .sn{display:none}}
+.scg .nav{background:linear-gradient(#141A44,#0E1230);border-bottom:2px solid #B8862E;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.scg .nav a.lk.on{color:#F3DFA6}.scg .lang{background:rgba(0,0,0,.3)}.scg .lang a{color:#E9D7A6}.scg .lang a.on{background:linear-gradient(#F3DFA6,#C9A75C);color:#1A1430}
+.scs{font-family:'SC Serif',Georgia,serif;font-weight:600;letter-spacing:.02em}
+.gold{background:linear-gradient(180deg,#FFF6DC,#E6C97F 45%,#B8862E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.frame{position:relative;background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));border:2px solid #C9A75C;border-radius:16px;box-shadow:0 0 0 4px rgba(14,18,48,.9),0 0 0 5px #8A6A2A,0 24px 50px -18px rgba(0,0,0,.7)}
+.frame::before,.frame::after{content:'';position:absolute;left:50%;width:62px;height:12px;translate:-50% 0;background:linear-gradient(#F3DFA6,#B8862E);clip-path:polygon(0 50%,20% 0,80% 0,100% 50%,80% 100%,20% 100%)}
+.frame::before{top:-8px}.frame::after{bottom:-8px}
+.scg .crumb{background:rgba(14,18,48,.88);border:1.5px solid #C9A75C;color:#F3DFA6}
+.scg .gh{align-items:center;grid-template-columns:1.25fr .75fr;gap:30px}
+.scg .gh .txt{background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));padding:38px 40px;border-radius:16px}
+.scg .gh .txt p{color:#E8DCBC}
+.scname{display:flex;align-items:center;gap:18px}.scname img{width:96px;height:96px;border-radius:24px;border:2px solid #C9A75C;box-shadow:0 0 0 3px #0E1230,0 10px 22px rgba(0,0,0,.5)}
+.scname h1{margin:0;font:800 clamp(44px,6.2vw,70px)/1 'Barlow SC',var(--ff);text-transform:uppercase;letter-spacing:.01em;filter:drop-shadow(0 3px 0 #3A2208) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.sctag{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:99px;font-size:16px;color:#1A1430;background:linear-gradient(#F3DFA6,#C9A75C);border:1.5px solid #8A6A2A}
+.sclead{font-size:clamp(20px,2.4vw,25px);line-height:1.3;margin:18px 0 6px;color:#F3DFA6}
+.phone{justify-self:center;width:min(300px,78%);aspect-ratio:640/1136;border-radius:34px;padding:9px;background:linear-gradient(160deg,#F3DFA6,#B8862E 45%,#6A4A18);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:26px}
+@media (max-width:860px){.scg .gh{grid-template-columns:1fr;text-align:center}.scname{justify-content:center}.scname img{width:72px;height:72px;border-radius:18px}.scg .gh .txt{padding:28px 20px}.scg .gh .row{justify-content:center}.phone{width:220px}}
+.scg .stats{grid-template-columns:repeat(4,1fr)}
+.scg .stat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 14px 16px;background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));border:1.5px solid #C9A75C;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.7)}
+.scg .stat img{width:44px;height:44px}
+.scg .stat b{font:600 27px/1.1 'SC Serif',Georgia,serif;color:#F3DFA6;margin:0}
+.scg .stat span{color:#D9C9A0;font-size:14.5px}
+@media (max-width:860px){.scg .stats{grid-template-columns:1fr 1fr}}
+.ssec{margin-top:40px;padding:30px 26px 30px}
+.ssec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.ssec>p{color:#E8DCBC;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
+.sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start}
+.sshots img{display:block;width:100%;height:auto;aspect-ratio:640/1136;object-fit:cover;object-position:50% 0;border-radius:12px;border:1.5px solid #C9A75C}
+@media (max-width:980px){.sshots{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.sshots{grid-template-columns:1fr 1fr}.ssec{padding:24px 14px}}
+.sgo{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border:1.5px solid #6A4A18;box-shadow:0 4px 0 #3A2208,0 10px 22px rgba(230,201,127,.25);transition:transform .12s}
+.sgo:hover{transform:translateY(-2px)}
+.scg footer{background:rgba(8,10,28,.95);border-top:2px solid #8A6A2A}
+.scc .soonb{color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border-color:#6A4A18;box-shadow:0 3px 0 #3A2208;font-family:'Barlow SC',var(--ff)}
+.gc .cover img{object-position:50% 70%}
+.gc .cover .soonb{z-index:1}.ytsoon{font-family:'YT Logo',var(--ff);color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);border-color:#D99A12;box-shadow:0 3px 0 #B57A0A;text-transform:none;letter-spacing:0}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -281,9 +332,19 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     <div class="stat"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2A160E" stroke="#D9A54B" stroke-width="2.5"/><path d="M26 10L15 27h8l-3 11 13-18h-8z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b class="bsc"><span class="fr-only">Repousse</span><span class="en-only">Hold the line</span></b><span><span class="fr-only">les vagues de la Forge-Mère</span><span class="en-only">against the Forge Mother’s waves</span></span></div></div>
   </div>
   <section class="tsec plate">
+    <div class="band"><h2 class="bsc"><span class="fr-only">Dans le jeu</span><span class="en-only">In the game</span></h2></div>
+    <div class="in">
+      <p><span class="fr-only">Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours… et les robots qui débarquent.</span><span class="en-only">A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades… and the robots marching in.</span></p>
+      <div class="tshots">
+        <figure><img src="/assets/tc-jeu_1_hub.webp" alt="La base, posée sur son engrenage géant" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">La base, posée sur son engrenage géant</span><span class="en-only">Your base, set on its giant gear</span></figcaption></figure><figure><img src="/assets/tc-jeu_2_mondes.webp" alt="Six mondes à débloquer au fil de l’histoire" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Six mondes à débloquer au fil de l’histoire</span><span class="en-only">Six worlds to unlock through the story</span></figcaption></figure><figure><img src="/assets/tc-jeu_3_cartes.webp" alt="Le Volcan et ses cinq cartes" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Le Volcan et ses cinq cartes</span><span class="en-only">The Volcano and its five maps</span></figcaption></figure><figure><img src="/assets/tc-jeu_4_ameliorations.webp" alt="Chaque tour s’améliore pendant la partie" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Chaque tour s’améliore pendant la partie</span><span class="en-only">Every tower levels up during the match</span></figcaption></figure><figure><img src="/assets/tc-jeu_5_vague.webp" alt="Une vague de robots sur la route de lave" width="1600" height="738" loading="lazy"><figcaption><span class="fr-only">Une vague de robots sur la route de lave</span><span class="en-only">A robot wave on the lava road</span></figcaption></figure>
+      </div>
+      <span class="tnote"><span class="fr-only">Images de la version en cours de développement : le jeu peut encore changer.</span><span class="en-only">Images from the build in progress: the game may still change.</span></span>
+    </div>
+  </section>
+  <section class="tsec plate">
     <div class="band"><h2 class="bsc"><span class="fr-only">Bientôt sur mobile</span><span class="en-only">Coming soon to mobile</span></h2></div>
     <div class="in">
-      <p><span class="fr-only">Turncore est en cours de fabrication. Les images du jeu et la date de sortie arriveront ici. Une question d’ici là ? Le studio répond en français et en anglais.</span><span class="en-only">Turncore is being built. Game images and the release date will show up here. A question until then? The studio answers in English and French.</span></p>
+      <p><span class="fr-only">Turncore est en cours de fabrication. La date de sortie arrivera ici. Une question d’ici là ? Le studio répond en français et en anglais.</span><span class="en-only">Turncore is being built. The release date will show up here. A question until then? The studio answers in English and French.</span></p>
       <div class="ybtns"><a class="tgo bsc" href="/support/"><span class="fr-only">Aide et contact</span><span class="en-only">Help and contact</span></a></div>
     </div>
   </section>

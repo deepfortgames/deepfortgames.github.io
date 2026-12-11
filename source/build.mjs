@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
+import { SUPPORT as SC_FAQ } from './textes/streetcrown-faq.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
@@ -41,7 +42,7 @@ const LANGS = ['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'ar',
 const shotsOf = (prefix, l) => fs.readdirSync(A).filter(f => f.startsWith(`${prefix}-${l}_`) && /\.(jpg|png|webp)$/.test(f)).sort().slice(0, 6);
 const GAMES = [
   {
-    id: 'yummy-trip', name: 'Yummy Trip', statut: 'sorti',
+    id: 'yummy-trip', name: 'Yummy Trip', statut: 'sorti', soon: true, /* soon : pas encore sur les stores, badge « Bientôt » sur la carte */
     icon: has('yummy-trip-icone.png') ? '/assets/yummy-trip-icone.png' : '',
     shots: { fr: shotsOf('yt', 'fr'), en: shotsOf('yt', 'en') },
     genre: T('Cuisine · Gestion du temps', 'Cooking · Time management'),
@@ -49,11 +50,17 @@ const GAMES = [
     play: C.play_url, appstore: C.appstore_url,
     faq: YT_FAQ, privacy: YT_PRIVACY,
   },
-  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp',
+  { id: 'turncore', name: 'Turncore', statut: 'bientot', page: true, icon: '/assets/tc-icon.webp', cls: 'tcc', cover: '/assets/tc-jeu_1_hub.webp',
     genre: T('Tower defense', 'Tower defense'),
     line: T('Un tower defense plein d’engrenages et d’étincelles, en fabrication.', 'A tower defense game full of gears and sparks, in the works.') },
+  { id: 'streetcrown', name: 'Streetcrown', statut: 'bientot', page: true, icon: '/assets/sc-icon.webp', cls: 'scc', cover: '/assets/sc-fond.webp',
+    genre: T('Histoire à choix', 'Choice-driven story'),
+    line: T('À la rue, sans un sou : à toi de remonter jusqu’au sommet. Chaque choix compte.', 'Broke and on the street: climb your way back to the top. Every choice counts.'),
+    faq: SC_FAQ },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
+/* jeux présents dans « Aide et contact » : ceux qui ont une FAQ (sortis ou à venir) */
+const HELP = GAMES.filter(g => g.faq);
 
 /* ---------- styles ---------- */
 const UR = { latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
@@ -250,6 +257,57 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .tccover .gr{position:absolute;animation:spin var(--d,40s) linear infinite}.tccover .gr.r{animation-direction:reverse}
 .tccover .core{position:absolute;left:50%;top:50%;width:46%;margin:0;translate:-50% -50%}
 @media (prefers-reduced-motion:reduce){.tbg *,.tbg::before,.core *,.tccover *{animation:none!important}.tbg .em{display:none}}
+/* galerie de captures (pages jeux à venir) */
+.tshots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tshots figure{margin:0}.tshots img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #6D4D32;box-shadow:0 4px 0 #170C08}
+.tshots figure:first-child{grid-column:1/-1}
+.tshots figcaption{margin-top:7px;font-size:14.5px;color:#E6CFAE;text-align:center;font-weight:600}
+@media (max-width:640px){.tshots{grid-template-columns:1fr}}
+.tnote{display:block;margin-top:14px;text-align:center;font-size:13.5px;color:#C9B08C}
+/* page Streetcrown : DA du jeu (Paris la nuit sous la neige, bleu nuit, cadres dorés Art déco, Cormorant Garamond) */
+@font-face{font-family:'SC Serif';font-weight:600;font-display:swap;src:url(/assets/cormorant-600.woff2) format('woff2')}
+.scg body{position:relative;min-height:100vh;background:#0E1230;color:#EFE3C4}
+.sbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(to bottom,rgba(14,18,48,.25),rgba(14,18,48,.05) 40%,rgba(10,12,32,.55)),url(/assets/sc-fond.webp) 50% 100%/cover no-repeat #2A2A6A}
+@media (max-width:700px) and (orientation:portrait){.sbg{background-image:linear-gradient(to bottom,rgba(14,18,48,.2),rgba(14,18,48,0) 40%,rgba(10,12,32,.6)),url(/assets/sc-fond-m.webp)}}
+.sbg .sn{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.8;animation:snow var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes snow{to{transform:translate(var(--x),105vh)}}
+@media (prefers-reduced-motion:reduce){.sbg .sn{display:none}}
+.scg .nav{background:linear-gradient(#141A44,#0E1230);border-bottom:2px solid #B8862E;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.scg .nav a.lk.on{color:#F3DFA6}.scg .lang{background:rgba(0,0,0,.3)}.scg .lang a{color:#E9D7A6}.scg .lang a.on{background:linear-gradient(#F3DFA6,#C9A75C);color:#1A1430}
+.scs{font-family:'SC Serif',Georgia,serif;font-weight:600;letter-spacing:.02em}
+.gold{background:linear-gradient(180deg,#FFF6DC,#E6C97F 45%,#B8862E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.frame{position:relative;background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));border:2px solid #C9A75C;border-radius:16px;box-shadow:0 0 0 4px rgba(14,18,48,.9),0 0 0 5px #8A6A2A,0 24px 50px -18px rgba(0,0,0,.7)}
+.frame::before,.frame::after{content:'';position:absolute;left:50%;width:62px;height:12px;translate:-50% 0;background:linear-gradient(#F3DFA6,#B8862E);clip-path:polygon(0 50%,20% 0,80% 0,100% 50%,80% 100%,20% 100%)}
+.frame::before{top:-8px}.frame::after{bottom:-8px}
+.scg .crumb{background:rgba(14,18,48,.88);border:1.5px solid #C9A75C;color:#F3DFA6}
+.scg .gh{align-items:center;grid-template-columns:1.25fr .75fr;gap:30px}
+.scg .gh .txt{background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));padding:38px 40px;border-radius:16px}
+.scg .gh .txt p{color:#E8DCBC}
+.scname{display:flex;align-items:center;gap:18px}.scname img{width:96px;height:96px;border-radius:24px;border:2px solid #C9A75C;box-shadow:0 0 0 3px #0E1230,0 10px 22px rgba(0,0,0,.5)}
+.scname h1{margin:0;font:800 clamp(44px,6.2vw,70px)/1 'Barlow SC',var(--ff);text-transform:uppercase;letter-spacing:.01em;filter:drop-shadow(0 3px 0 #3A2208) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.sctag{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:99px;font-size:16px;color:#1A1430;background:linear-gradient(#F3DFA6,#C9A75C);border:1.5px solid #8A6A2A}
+.sclead{font-size:clamp(20px,2.4vw,25px);line-height:1.3;margin:18px 0 6px;color:#F3DFA6}
+.phone{justify-self:center;width:min(300px,78%);aspect-ratio:640/1136;border-radius:34px;padding:9px;background:linear-gradient(160deg,#F3DFA6,#B8862E 45%,#6A4A18);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:26px}
+@media (max-width:860px){.scg .gh{grid-template-columns:1fr;text-align:center}.scname{justify-content:center}.scname img{width:72px;height:72px;border-radius:18px}.scg .gh .txt{padding:28px 20px}.scg .gh .row{justify-content:center}.phone{width:220px}}
+.scg .stats{grid-template-columns:repeat(4,1fr)}
+.scg .stat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 14px 16px;background:linear-gradient(180deg,rgba(20,26,68,.94),rgba(12,16,44,.96));border:1.5px solid #C9A75C;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.7)}
+.scg .stat img{width:44px;height:44px}
+.scg .stat b{font:600 27px/1.1 'SC Serif',Georgia,serif;color:#F3DFA6;margin:0}
+.scg .stat span{color:#D9C9A0;font-size:14.5px}
+@media (max-width:860px){.scg .stats{grid-template-columns:1fr 1fr}}
+.ssec{margin-top:40px;padding:30px 26px 30px}
+.ssec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.ssec>p{color:#E8DCBC;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
+.sshots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start}
+.sshots img{display:block;width:100%;height:auto;aspect-ratio:640/1136;object-fit:cover;object-position:50% 0;border-radius:12px;border:1.5px solid #C9A75C}
+@media (max-width:980px){.sshots{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.sshots{grid-template-columns:1fr 1fr}.ssec{padding:24px 14px}}
+.sgo{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border:1.5px solid #6A4A18;box-shadow:0 4px 0 #3A2208,0 10px 22px rgba(230,201,127,.25);transition:transform .12s}
+.sgo:hover{transform:translateY(-2px)}
+.scg footer{background:rgba(8,10,28,.95);border-top:2px solid #8A6A2A}
+.scc .soonb{color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border-color:#6A4A18;box-shadow:0 3px 0 #3A2208;font-family:'Barlow SC',var(--ff)}
+.gc .cover img{object-position:50% 70%}
+.gc .cover .soonb{z-index:1}.ytsoon{font-family:'YT Logo',var(--ff);color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);border-color:#D99A12;box-shadow:0 3px 0 #B57A0A;text-transform:none;letter-spacing:0}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
@@ -314,6 +372,7 @@ const HILLS = `<svg class="hills" viewBox="0 0 1440 520" preserveAspectRatio="no
 const bolt = (style) => `<svg class="bolt" style="${style}" viewBox="0 0 100 160" aria-hidden="true"><path d="M60 0 L30 60 L55 62 L20 160 L80 50 L52 48 L75 0Z" fill="#E8FBFF" stroke="#5CC8FF" stroke-width="3" stroke-linejoin="round"/></svg>`;
 const clouds = () => [[ '8%', 300, 90, -10], ['30%', 220, 70, -40], ['18%', 180, 110, -70], ['42%', 260, 95, -25]].map(([top, w, t, dl]) => `<i class="cl" style="top:${top};--w:${w}px;--t:${t}s;--dl:${dl}s"></i>`).join('');
 const embers = () => Array.from({ length: 18 }, (_, i) => `<i class="em" style="left:${(i * 53 + 7) % 100}%;--s:${4 + (i * 7) % 7}px;--t:${7 + (i * 3) % 8}s;--dl:-${(i * 1.7) % 12}s;--x:${((i * 37) % 120) - 60}px"></i>`).join('');
+const SCBG = `<div class="sbg" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i class="sn" style="left:${(i * 37 + 11) % 100}%;--s:${2 + (i * 5) % 4}px;--t:${9 + (i * 7) % 9}s;--dl:-${(i * 1.9) % 14}s;--x:${((i * 29) % 80) - 40}px"></i>`).join('')}</div>`;
 const TCBG = () => `<div class="tbg" aria-hidden="true">${embers()}</div>`;
 const stores = (play, appstore) => `<div class="row">
   ${play ? `<a class="store" href="${esc(play)}" rel="noopener">${ICO.play}<span><small>${T('Disponible sur', 'Get it on')}</small><b>Google Play</b></span></a>` : `<span class="store">${ICO.play}<span><small>${T('Bientôt sur', 'Coming soon to')}</small><b>Google Play</b></span></span>`}
@@ -350,7 +409,7 @@ const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extr
 ${bilingual ? LANG_JS : ''}${extraHead}
 </head>
 <body>
-${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : SCENE}
+${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : cls === 'scg' ? SCBG : SCENE}
 <header class="nav"><div class="bar">
   <a class="brand" href="/studio/" title="Le studio"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk${on === 'accueil' ? ' on' : ''}" href="/">${bilingual ? T('Accueil', 'Home') : 'Accueil'}</a>
@@ -374,15 +433,15 @@ const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.
 /* ---------- accueil ---------- */
 const gameCard = g => g.statut === 'sorti'
   ? `<a class="gc card" href="/${g.id}/">
-      <div class="cover">${g.shots.fr[0] ? `<img class="fr-only" src="/assets/${g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/${g.shots.en[0] || g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy">` : ''}</div>
+      <div class="cover">${g.soon ? `<span class="soonb ytsoon">${T('Bientôt', 'Coming soon')}</span>` : ''}${g.shots.fr[0] ? `<img class="fr-only" src="/assets/${g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/${g.shots.en[0] || g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy">` : ''}</div>
       <div class="body">
         <div class="hd">${g.icon ? `<img src="${g.icon}" alt="" width="52" height="52">` : ''}<div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
         <p class="mu">${g.line}</p>
         <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
       </div>
     </a>`
-  : g.page ? `<a class="gc card tcc" href="/${g.id}/">
-      <div class="cover"><div class="tccover" aria-hidden="true"></div><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
+  : g.page ? `<a class="gc card ${g.cls || ''}" href="/${g.id}/">
+      <div class="cover"><img src="${g.cover}" alt="" width="1600" height="900" loading="lazy"><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
       <div class="body">
         <div class="hd"><img src="${g.icon}" alt="" width="52" height="52"><div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
         <p class="mu">${g.line}</p>
@@ -516,11 +575,61 @@ write('studio/index.html', page({
     ${pill(ic('<path d="M26 10L15 27h8l-3 11 13-18h-8z" fill="#F3CF7A" stroke="#5A2C08" stroke-width="1.5" stroke-linejoin="round"/>'), 'Repousse', 'Hold the line', 'les vagues de la Forge-Mère', 'against the Forge Mother’s waves')}
   </div>
   <section class="tsec plate">
+    <div class="band"><h2 class="bsc">${T('Dans le jeu', 'In the game')}</h2></div>
+    <div class="in">
+      <p>${T('Un aperçu de la version en cours : la base qui tourne sur son engrenage géant, les mondes à débloquer, les cartes et leurs défis, les améliorations de tours… et les robots qui débarquent.', 'A look at the current build: the base spinning on its giant gear, the worlds to unlock, the maps and their challenges, tower upgrades… and the robots marching in.')}</p>
+      <div class="tshots">
+        ${[['1_hub', 'La base, posée sur son engrenage géant', 'Your base, set on its giant gear'], ['2_mondes', 'Six mondes à débloquer au fil de l’histoire', 'Six worlds to unlock through the story'], ['3_cartes', 'Le Volcan et ses cinq cartes', 'The Volcano and its five maps'], ['4_ameliorations', 'Chaque tour s’améliore pendant la partie', 'Every tower levels up during the match'], ['5_vague', 'Une vague de robots sur la route de lave', 'A robot wave on the lava road']].map(([f, fr, en]) => `<figure><img src="/assets/tc-jeu_${f}.webp" alt="${esc(fr)}" width="1600" height="738" loading="lazy"><figcaption>${T(fr, en)}</figcaption></figure>`).join('')}
+      </div>
+      <span class="tnote">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
+    </div>
+  </section>
+  <section class="tsec plate">
     <div class="band"><h2 class="bsc">${T('Bientôt sur mobile', 'Coming soon to mobile')}</h2></div>
     <div class="in">
-      <p>${T('Turncore est en cours de fabrication. Les images du jeu et la date de sortie arriveront ici. Une question d’ici là ? Le studio répond en français et en anglais.', 'Turncore is being built. Game images and the release date will show up here. A question until then? The studio answers in English and French.')}</p>
+      <p>${T('Turncore est en cours de fabrication. La date de sortie arrivera ici. Une question d’ici là ? Le studio répond en français et en anglais.', 'Turncore is being built. The release date will show up here. A question until then? The studio answers in English and French.')}</p>
       <div class="ybtns"><a class="tgo bsc" href="/support/">${T('Aide et contact', 'Help and contact')}</a></div>
     </div>
+  </section>
+</main>`,
+  }));
+}
+
+/* ---------- page Streetcrown (à venir) : DA du jeu (Paris la nuit, bleu nuit et or, cadres Art déco), vraies captures de la version en cours ---------- */
+{
+  const stat = (ic, fr, en, dfr, den) => `<div class="stat"><img src="/assets/sc-ui_${ic}.webp" alt="" width="44" height="44"><b>${T(fr, en)}</b><span>${T(dfr, den)}</span></div>`;
+  const SHOTS = [['1_menu', 'Le menu : les toits de Paris sous la neige', 'Main menu: Paris rooftops in the snow'], ['2_personnages', 'Choisis avec qui repartir de zéro', 'Pick who starts over'], ['3_porche', 'Trois semaines sous un porche', 'Three weeks under a porch'], ['4_choix', 'Chaque scène se termine par un choix', 'Every scene ends with a choice'], ['5_boulangerie', 'Un coup de main à la boulangerie', 'A hand at the bakery'], ['6_affaire', 'La première affaire', 'The first deal']];
+  write('streetcrown/index.html', page({
+    title: 'Streetcrown · histoire à choix · Deepfort Games', desc: 'Streetcrown, le prochain jeu de Deepfort Games : à la rue, sans un sou, remonte jusqu’au sommet. Chaque choix compte.',
+    cls: 'scg', on: 'jeux',
+    body: `<main class="wrap">
+  <a class="crumb" href="/#jeux">‹ ${T('Tous les jeux', 'All games')}</a>
+  <section class="gh">
+    <div class="txt frame">
+      <span class="sctag scs">${T('En fabrication', 'In the works')}</span>
+      <div class="scname"><img src="/assets/sc-icon.webp" alt="" width="96" height="96"><h1 class="gold" translate="no">Streetcrown</h1></div>
+      <p class="sclead scs">${T('De la rue au sommet.', 'From the street to the top.')}</p>
+      <p>${T('Ruiné, à la rue depuis trois semaines, avec trois euros en poche. Chaque scène se termine par un choix : aider, revendre, négocier, tenter le coup… Tes décisions font monter ou fondre ton argent, ta santé et ta réputation. À toi de voir jusqu’où tu iras.', 'Broke, sleeping rough for three weeks, three euros in your pocket. Every scene ends with a choice: help out, resell, negotiate, take a chance… Your decisions grow or drain your money, health and reputation. How far will you go?')}</p>
+      ${stores()}
+    </div>
+    <div class="phone"><img src="/assets/sc-jeu_4_choix.webp" alt="${esc('Streetcrown : une scène et ses choix')}" width="640" height="1136"></div>
+  </section>
+  <div class="stats">
+    ${stat('argent', 'Argent', 'Money', 'pars de 3 € et fais-les fructifier', 'start with €3 and make it grow')}
+    ${stat('sante', 'Santé', 'Health', 'la rue use, prends soin de toi', 'the street wears you down')}
+    ${stat('reputation', 'Réputation', 'Reputation', 'on se souvient de tes choix', 'people remember your choices')}
+    ${stat('amour', 'Rencontres', 'People', 'une galerie de personnages à Paris', 'a cast of characters across Paris')}
+  </div>
+  <section class="ssec frame">
+    <h2 class="scs gold">${T('Dans le jeu', 'In the game')}</h2>
+    <p>${T('Une histoire racontée en scènes animées, dans un Paris d’hiver. Plusieurs vies à tenter, chacune avec son personnage.', 'A story told in animated scenes, in a wintry Paris. Several lives to try, each with its own character.')}</p>
+    <div class="sshots">${SHOTS.map(([f, fr]) => `<img src="/assets/sc-jeu_${f}.webp" alt="${esc(fr)}" title="${esc(fr)}" width="640" height="${f < '3' ? 1385 : 1136}" loading="lazy">`).join('')}</div>
+    <span class="tnote" style="color:#BFAE86">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress: the game may still change.')}</span>
+  </section>
+  <section class="ssec frame">
+    <h2 class="scs gold">${T('Bientôt sur mobile', 'Coming soon to mobile')}</h2>
+    <p>${T('Streetcrown sortira sur iPhone et Android. Une question, envie de tester le jeu avant sa sortie ? Écris-nous.', 'Streetcrown is coming to iPhone and Android. A question, or want to test the game before release? Write to us.')}</p>
+    <div class="ybtns"><a class="sgo scs" href="/support/?jeu=streetcrown">${T('Aide et contact', 'Help and contact')}</a></div>
   </section>
 </main>`,
   }));
@@ -558,7 +667,7 @@ const noNum = s => s.replace(/^\s*\d+[.)、]\s*/, '');
 const para = p => `<p${/^\d\. /.test(p) ? ' class="b"' : ''}>${linkify(fill(esc(p)))}</p>`;
 const faqHtml = (g, code, U) => `<div class="faq" data-game="${g.id}" hidden>${g.faq[code].q.map(([q, ps], i) => {
   const a = [...ps];
-  if (i === 0) a.splice(3, 1, U.receipt); /* « écris-nous à … » devient « écris-nous ci-dessous » */
+  if (i === 0 && g.id === 'yummy-trip') a.splice(3, 1, U.receipt); /* « écris-nous à … » devient « écris-nous ci-dessous » */
   return `<details class="q"><summary>${esc(q)}</summary><div class="a">${a.map(para).join('')}</div></details>`;
 }).join('')}</div>`;
 const hints = U => ({ achat: U.receipt, bug: U.bugHint, autre: U.otherHint });
@@ -568,11 +677,11 @@ const sup = LANGS.map(code => {
   <div class="head"><span class="eyebrow">Deepfort Games</span><h1>${esc(U.title)}</h1><p class="mu">${esc(U.intro)}</p></div>
   <div class="card blk">
     <h2>${esc(noNum(U.s1))}</h2>
-    <div class="chips games">${RELEASED.map(g => `<button type="button" class="chip" data-game="${g.id}">${g.icon ? `<img src="${g.icon}" alt="" width="28" height="28">` : ''}${esc(g.name)}</button>`).join('')}</div>
+    <div class="chips games">${HELP.map(g => `<button type="button" class="chip" data-game="${g.id}">${g.icon ? `<img src="${g.icon}" alt="" width="28" height="28">` : ''}${esc(g.name)}</button>`).join('')}</div>
   </div>
   <div class="card blk step2" hidden>
-    <h2>${esc(RELEASED[0].faq[code].faq)}</h2>
-    ${RELEASED.map(g => faqHtml(g, code, U)).join('')}
+    <h2>${esc(HELP[0].faq[code].faq)}</h2>
+    ${HELP.map(g => faqHtml(g, code, U)).join('')}
   </div>
   <div class="card blk contact" hidden>
     <h2>${esc(U.write)}</h2>
@@ -591,7 +700,7 @@ const sup = LANGS.map(code => {
   </div>
 </section>`;
 }).join('\n');
-const SUP_CFG = { key: C.web3forms_key || '', to: C.email, games: Object.fromEntries(RELEASED.map(g => [g.id, g.name])) };
+const SUP_CFG = { key: C.web3forms_key || '', to: C.email, games: Object.fromEntries(HELP.map(g => [g.id, g.name])), pol: HELP.filter(g => g.privacy).map(g => g.id) };
 const supJs = `<script>(function(){var CFG=${JSON.stringify(SUP_CFG)};
 var Q={};location.search.slice(1).split('&').forEach(function(kv){if(!kv)return;var i=kv.indexOf('=');Q[decodeURIComponent(i<0?kv:kv.slice(0,i))]=decodeURIComponent((i<0?'':kv.slice(i+1)).replace(/\\+/g,' ')).slice(0,60)});
 var only=Object.keys(CFG.games).length===1?Object.keys(CFG.games)[0]:null;
@@ -599,7 +708,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
   var game=null,topic=null,step2=S.querySelector('.step2'),contact=S.querySelector('.contact');
   function pickGame(g){game=g;S.querySelectorAll('.games .chip').forEach(function(b){b.classList.toggle('on',b.dataset.game===g)});
     S.querySelectorAll('.faq').forEach(function(f){f.hidden=f.dataset.game!==g});
-    var pl=S.querySelector('a.pol');if(pl)pl.setAttribute('href','/'+g+'/confidentialite/#'+S.id);
+    var pl=S.querySelector('a.pol');if(pl)pl.setAttribute('href','/'+(CFG.pol.indexOf(g)>=0?g:CFG.pol[0])+'/confidentialite/#'+S.id);
     step2.hidden=false;contact.hidden=false;}
   S.querySelectorAll('.games .chip').forEach(function(b){b.onclick=function(){pickGame(b.dataset.game)}});
   S.querySelectorAll('.topics .chip').forEach(function(b){b.onclick=function(){topic=b.dataset.topic;S.querySelectorAll('.topics .chip').forEach(function(x){x.classList.toggle('on',x===b)});
