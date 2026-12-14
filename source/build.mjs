@@ -754,7 +754,8 @@ const dirPub = filled(C.directeur_publication) ? esc(C.directeur_publication) : 
 const orgLd = filled(C.siren) ? `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization', name: C.studio, legalName: C.studio, url: C.baseUrl,
   logo: C.baseUrl + '/assets/logo-deepfort.webp', email: filled(C.email) ? C.email : undefined,
-  identifier: [{ '@type': 'PropertyValue', propertyID: 'SIREN', value: C.siren.replace(/\s/g, '') }],
+  identifier: [{ '@type': 'PropertyValue', propertyID: 'SIREN', value: C.siren.replace(/\s/g, '') }].concat(filled(C.siret) ? [{ '@type': 'PropertyValue', propertyID: 'SIRET', value: C.siret.replace(/\s/g, '') }] : []),
+  vatID: filled(C.tva_intra) ? C.tva_intra.replace(/\s/g, '') : undefined,
   address: { '@type': 'PostalAddress', streetAddress: '64 rue Waldeck-Rousseau', postalCode: '69006', addressLocality: 'Lyon', addressCountry: 'FR' },
 }).replace(/</g, '\\u003c')}</script>` : '';
 write('mentions-legales/index.html', page({
