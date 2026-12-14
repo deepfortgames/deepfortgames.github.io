@@ -1,2 +1,1 @@
-# app-ads.txt de Deepfort Games (compte AdMob pub-3215569780145386)
 google.com, pub-3215569780145386, DIRECT, f08c47fec0942fa0
