@@ -4,7 +4,7 @@ export const PRIVACY = {
  "fr": {
   "name": "Français",
   "title": "Politique de confidentialité de Yummy Trip",
-  "updated": "Dernière mise à jour : 2 décembre 2026",
+  "updated": "Dernière mise à jour : 14 décembre 2026",
   "s": [
    [
     "Qui sommes-nous ?",
@@ -16,7 +16,7 @@ export const PRIVACY = {
     "L’essentiel",
     [
      "• Pas de compte ni d’inscription. Deepfort Games n’a pas de serveur pour le jeu et ne reçoit aucune donnée personnelle, sauf si tu nous écris.",
-     "• Ta progression reste sur ton téléphone.",
+     "• Ta progression reste sur ton téléphone. Si tu te connectes à Google Play Jeux (Android) ou à Game Center (iPhone), une copie est gardée dans ton compte pour retrouver ta partie sur un autre appareil.",
      "• Le jeu est gratuit grâce à la publicité de Google AdMob, qui collecte certaines données (voir plus bas). Dans l’Espace économique européen, au Royaume-Uni et en Suisse, Google te demande ton choix au premier lancement.",
      "• Les achats passent par Google Play ou l’App Store : nous ne voyons jamais tes informations de paiement."
     ]
@@ -26,6 +26,13 @@ export const PRIVACY = {
     [
      "Le jeu enregistre sur ton appareil ta progression (pièces, toques d’or, étoiles, améliorations, nom d’enseigne que tu choisis), tes réglages (langue, son, musique), ton choix sur la publicité et la liste des achats déjà livrés. Ces données ne nous sont pas envoyées.",
      "Elles sont effacées si tu désinstalles le jeu ou si tu effaces ses données ; tu peux aussi tout remettre à zéro dans Réglages > Effacer ma progression. Si la sauvegarde Android de ton compte Google est activée, Android peut sauvegarder ces données chez Google pour les remettre sur un nouveau téléphone ; cette sauvegarde est gérée par Google, pas par nous. Le nom d’enseigne reste sur ton téléphone : évite d’y mettre ton vrai nom."
+    ]
+   ],
+   [
+    "Sauvegarde en ligne (Google Play Jeux et Game Center)",
+    [
+     "Si tu es connecté à Google Play Jeux (Android) ou à Game Center (iPhone), le jeu enregistre une copie de ta progression (les mêmes données que sur ton téléphone, voir plus haut) dans ton compte : chez Google, dans les parties sauvegardées de Google Play Jeux ; chez Apple, dans ton iCloud. Elle sert uniquement à retrouver ta partie sur un autre appareil. Deepfort Games n’a pas accès à ton compte : le jeu ne lit que ton identifiant de joueur et ton pseudo, affichés dans Réglages > Sauvegarde en ligne.",
+     "Ces services sont fournis par Google et par Apple selon leurs propres politiques de confidentialité. Tu peux te déconnecter, ou supprimer les données du jeu, dans l’appli Google Play Jeux ou dans les réglages iCloud de ton iPhone."
     ]
    ],
    [
@@ -52,6 +59,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Rappels et avis",
+    [
+     "Si tu les acceptes, le jeu programme sur ton téléphone des rappels : quand ton cadeau du jour est prêt, et si tu n’es pas revenu depuis 3 ou 7 jours (une notification par jour au plus). Ils sont créés par le téléphone lui-même : aucune donnée n’est envoyée pour cela. Tu peux les couper dans Réglages > Rappels ou dans les réglages de ton téléphone.",
+     "Après quelques niveaux, le jeu peut afficher une seule fois la fenêtre officielle de Google Play ou de l’App Store pour noter le jeu. Ta note et ton avis sont gérés par Google ou par Apple."
+    ]
+   ],
+   [
+    "Connexion Internet",
+    [
+     "Le jeu a besoin d’Internet (publicités, achats, sauvegarde en ligne). Pour vérifier que tu es connecté, il contacte de temps en temps une adresse de test de Google (www.gstatic.com) et, si besoin, notre site deepfortgames.com, sans rien envoyer d’autre que ce que transmet toute connexion (adresse IP, informations techniques de l’appareil)."
+    ]
+   ],
+   [
     "Si tu nous écris",
     [
      "Si tu nous contactes (formulaire « Aide et contact » de https://deepfortgames.com/support/ ou e-mail), nous recevons ton adresse e-mail, ton message et, si tu viens du jeu, le nom du jeu, sa version, ton type de téléphone (Android ou iPhone) et un identifiant technique aléatoire créé par le jeu, qui ne permet pas de t’identifier. Le formulaire est transmis par le service Web3Forms (https://web3forms.com), qui nous fait suivre le message par e-mail. Nous utilisons ces informations seulement pour te répondre (base : notre intérêt légitime à traiter ta demande) et les gardons au plus 3 ans après notre dernier échange."
@@ -60,7 +80,7 @@ export const PRIVACY = {
    [
     "Ce que nous ne faisons pas",
     [
-     "• Pas de compte, pas de messagerie, pas de localisation précise (GPS).",
+     "• Pas de compte à créer chez nous, pas de messagerie, pas de localisation précise (GPS).",
      "• Aucun accès à tes contacts, photos, fichiers, micro ou caméra.",
      "• Pas d’outil de statistiques à nous, aucune vente de données."
     ]
@@ -74,7 +94,8 @@ export const PRIVACY = {
    [
     "Bases légales, durée et transferts",
     [
-     "La publicité personnalisée et l’accès aux informations de l’appareil reposent sur ton consentement, que tu peux retirer à tout moment. La livraison et la restauration des achats sont nécessaires pour te fournir ce que tu as acheté. Les données sur ton téléphone sont gardées tant que le jeu est installé. Les données collectées par Google sont conservées, et peuvent être traitées hors de l’Union européenne, selon les règles de Google et avec les garanties prévues par le droit européen."
+     "La publicité personnalisée et l’accès aux informations de l’appareil reposent sur ton consentement, que tu peux retirer à tout moment. La livraison et la restauration des achats sont nécessaires pour te fournir ce que tu as acheté. Les données sur ton téléphone sont gardées tant que le jeu est installé. Les données collectées par Google sont conservées, et peuvent être traitées hors de l’Union européenne, selon les règles de Google et avec les garanties prévues par le droit européen.",
+     "La sauvegarde en ligne et les rappels ne fonctionnent que si tu les actives (connexion à Google Play Jeux ou à Game Center, acceptation des notifications) ; tu peux les arrêter à tout moment."
     ]
    ],
    [
@@ -94,7 +115,7 @@ export const PRIVACY = {
  "en": {
   "name": "English",
   "title": "Yummy Trip Privacy Policy",
-  "updated": "Last updated: December 2, 2026",
+  "updated": "Last updated: December 14, 2026",
   "s": [
    [
     "Who we are",
@@ -106,7 +127,7 @@ export const PRIVACY = {
     "The short version",
     [
      "• No account, no sign-up. Deepfort Games has no server for the game and receives no personal data, unless you write to us.",
-     "• Your progress stays on your phone.",
+     "• Your progress stays on your phone. If you sign in to Google Play Games (Android) or Game Center (iPhone), a copy is kept in your account so you can pick up your game on another device.",
      "• The game is free thanks to ads from Google AdMob, which collects some data (see below). In the European Economic Area, the United Kingdom and Switzerland, Google asks for your choice the first time you play.",
      "• Purchases go through Google Play or the App Store: we never see your payment details."
     ]
@@ -116,6 +137,13 @@ export const PRIVACY = {
     [
      "The game saves on your device your progress (coins, Gold Toques, stars, upgrades, the restaurant name you choose), your settings (language, sound, music), your ad choice and the list of purchases already delivered. This data is not sent to us.",
      "It is deleted if you uninstall the game or clear its data; you can also reset everything in Settings > Erase my progress. If Android backup is turned on for your Google account, Android may back up this data with Google to restore it on a new phone; that backup is managed by Google, not by us. The restaurant name stays on your phone: avoid using your real name."
+    ]
+   ],
+   [
+    "Online save (Google Play Games and Game Center)",
+    [
+     "If you are signed in to Google Play Games (Android) or Game Center (iPhone), the game saves a copy of your progress (the same data as on your phone, see above) to your account: with Google, in Google Play Games saved games; with Apple, in your iCloud. It is used only to pick up your game on another device. Deepfort Games has no access to your account: the game only reads your player ID and nickname, shown in Settings > Online save.",
+     "These services are provided by Google and Apple under their own privacy policies. You can sign out, or delete the game’s data, in the Google Play Games app or in your iPhone’s iCloud settings."
     ]
    ],
    [
@@ -142,6 +170,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Reminders and reviews",
+    [
+     "If you accept them, the game schedules reminders on your phone: when your daily gift is ready, and if you haven’t come back for 3 or 7 days (one notification a day at most). They are created by the phone itself: no data is sent for this. You can turn them off in Settings > Reminders or in your phone’s settings.",
+     "After a few levels, the game may show the official Google Play or App Store window to rate the game, once. Your rating and review are handled by Google or Apple."
+    ]
+   ],
+   [
+    "Internet connection",
+    [
+     "The game needs the internet (ads, purchases, online save). To check that you are connected, it occasionally contacts a Google test address (www.gstatic.com) and, if needed, our website deepfortgames.com, sending nothing beyond what any connection transmits (IP address, technical information about the device)."
+    ]
+   ],
+   [
     "If you write to us",
     [
      "If you contact us (the “Help and contact” form at https://deepfortgames.com/support/ or email), we receive your email address, your message and, if you come from the game, the game name, its version, your type of phone (Android or iPhone) and a random technical ID created by the game, which does not identify you. The form is delivered by the Web3Forms (https://web3forms.com) service, which forwards the message to us by email. We use this information only to reply to you (basis: our legitimate interest in handling your request) and keep it for at most 3 years after our last exchange."
@@ -150,7 +191,7 @@ export const PRIVACY = {
    [
     "What we don’t do",
     [
-     "• No account, no messaging, no precise location (GPS).",
+     "• No account to create with us, no messaging, no precise location (GPS).",
      "• No access to your contacts, photos, files, microphone or camera.",
      "• No analytics tool of our own, no selling of data."
     ]
@@ -164,7 +205,8 @@ export const PRIVACY = {
    [
     "Legal bases, retention and transfers",
     [
-     "Personalized advertising and access to device information are based on your consent, which you can withdraw at any time. Delivering and restoring purchases is necessary to provide what you bought. Data on your phone is kept while the game is installed. Data collected by Google is retained, and may be processed outside the European Union, under Google’s rules and with the safeguards required by European law."
+     "Personalized advertising and access to device information are based on your consent, which you can withdraw at any time. Delivering and restoring purchases is necessary to provide what you bought. Data on your phone is kept while the game is installed. Data collected by Google is retained, and may be processed outside the European Union, under Google’s rules and with the safeguards required by European law.",
+     "Online save and reminders only work if you turn them on (signing in to Google Play Games or Game Center, accepting notifications); you can stop them at any time."
     ]
    ],
    [
@@ -184,7 +226,7 @@ export const PRIVACY = {
  "es": {
   "name": "Español",
   "title": "Política de privacidad de Yummy Trip",
-  "updated": "Última actualización: 2 de diciembre de 2026",
+  "updated": "Última actualización: 14 de diciembre de 2026",
   "s": [
    [
     "Quiénes somos",
@@ -196,7 +238,7 @@ export const PRIVACY = {
     "Lo esencial",
     [
      "• Sin cuenta ni registro. Deepfort Games no tiene servidor para el juego y no recibe ningún dato personal, salvo si nos escribes.",
-     "• Tu progreso se queda en tu teléfono.",
+     "• Tu progreso se queda en tu teléfono. Si inicias sesión en Google Play Juegos (Android) o Game Center (iPhone), se guarda una copia en tu cuenta para recuperar tu partida en otro dispositivo.",
      "• El juego es gratis gracias a la publicidad de Google AdMob, que recoge algunos datos (ver más abajo). En el Espacio Económico Europeo, el Reino Unido y Suiza, Google te pide tu elección la primera vez que juegas.",
      "• Las compras pasan por Google Play o la App Store: nunca vemos tus datos de pago."
     ]
@@ -206,6 +248,13 @@ export const PRIVACY = {
     [
      "El juego guarda en tu dispositivo tu progreso (monedas, gorros de oro, estrellas, mejoras, el nombre de restaurante que elijas), tus ajustes (idioma, sonido, música), tu elección sobre la publicidad y la lista de compras ya entregadas. Estos datos no se nos envían.",
      "Se borran si desinstalas el juego o borras sus datos; también puedes reiniciarlo todo en Ajustes > Borrar mi progreso. Si la copia de seguridad de Android de tu cuenta de Google está activada, Android puede guardar estos datos en Google para recuperarlos en un teléfono nuevo; esa copia la gestiona Google, no nosotros. El nombre del restaurante se queda en tu teléfono: evita poner tu nombre real."
+    ]
+   ],
+   [
+    "Guardado en línea (Google Play Juegos y Game Center)",
+    [
+     "Si has iniciado sesión en Google Play Juegos (Android) o Game Center (iPhone), el juego guarda una copia de tu progreso (los mismos datos que en tu teléfono, ver arriba) en tu cuenta: en Google, en las partidas guardadas de Google Play Juegos; en Apple, en tu iCloud. Solo sirve para recuperar tu partida en otro dispositivo. Deepfort Games no tiene acceso a tu cuenta: el juego solo lee tu identificador de jugador y tu apodo, que se muestran en Ajustes > Guardado en línea.",
+     "Estos servicios los prestan Google y Apple según sus propias políticas de privacidad. Puedes cerrar sesión, o borrar los datos del juego, en la app Google Play Juegos o en los ajustes de iCloud de tu iPhone."
     ]
    ],
    [
@@ -232,6 +281,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Recordatorios y opiniones",
+    [
+     "Si los aceptas, el juego programa recordatorios en tu teléfono: cuando tu regalo del día está listo y si no has vuelto en 3 o 7 días (como mucho, una notificación al día). Los crea el propio teléfono: no se envía ningún dato para ello. Puedes desactivarlos en Ajustes > Recordatorios o en los ajustes del teléfono.",
+     "Tras algunos niveles, el juego puede mostrar una sola vez la ventana oficial de Google Play o de la App Store para valorar el juego. Tu valoración y tu opinión las gestiona Google o Apple."
+    ]
+   ],
+   [
+    "Conexión a Internet",
+    [
+     "El juego necesita Internet (anuncios, compras, guardado en línea). Para comprobar que estás conectado, contacta de vez en cuando una dirección de prueba de Google (www.gstatic.com) y, si hace falta, nuestro sitio deepfortgames.com, sin enviar nada más que lo que transmite cualquier conexión (dirección IP, información técnica del dispositivo)."
+    ]
+   ],
+   [
     "Si nos escribes",
     [
      "Si nos contactas (formulario «Ayuda y contacto» de https://deepfortgames.com/support/ o correo), recibimos tu correo electrónico, tu mensaje y, si vienes desde el juego, el nombre del juego, su versión, tu tipo de teléfono (Android o iPhone) y un identificador técnico aleatorio creado por el juego, que no permite identificarte. El formulario se transmite mediante el servicio Web3Forms (https://web3forms.com), que nos reenvía el mensaje por correo. Usamos esta información solo para responderte (base: nuestro interés legítimo en atender tu solicitud) y la conservamos como máximo 3 años tras nuestro último intercambio."
@@ -240,7 +302,7 @@ export const PRIVACY = {
    [
     "Lo que no hacemos",
     [
-     "• Sin cuenta, sin mensajería, sin ubicación precisa (GPS).",
+     "• No hay que crear ninguna cuenta con nosotros, sin mensajería, sin ubicación precisa (GPS).",
      "• Sin acceso a tus contactos, fotos, archivos, micrófono o cámara.",
      "• Sin herramienta de estadísticas propia y sin venta de datos."
     ]
@@ -254,7 +316,8 @@ export const PRIVACY = {
    [
     "Bases legales, conservación y transferencias",
     [
-     "La publicidad personalizada y el acceso a la información del dispositivo se basan en tu consentimiento, que puedes retirar en cualquier momento. Entregar y restaurar las compras es necesario para darte lo que compraste. Los datos de tu teléfono se guardan mientras el juego esté instalado. Los datos recogidos por Google se conservan, y pueden tratarse fuera de la Unión Europea, según las normas de Google y con las garantías que exige el derecho europeo."
+     "La publicidad personalizada y el acceso a la información del dispositivo se basan en tu consentimiento, que puedes retirar en cualquier momento. Entregar y restaurar las compras es necesario para darte lo que compraste. Los datos de tu teléfono se guardan mientras el juego esté instalado. Los datos recogidos por Google se conservan, y pueden tratarse fuera de la Unión Europea, según las normas de Google y con las garantías que exige el derecho europeo.",
+     "El guardado en línea y los recordatorios solo funcionan si los activas (inicio de sesión en Google Play Juegos o Game Center, aceptación de las notificaciones); puedes detenerlos en cualquier momento."
     ]
    ],
    [
@@ -274,7 +337,7 @@ export const PRIVACY = {
  "pt": {
   "name": "Português (Brasil)",
   "title": "Política de privacidade do Yummy Trip",
-  "updated": "Última atualização: 2 de dezembro de 2026",
+  "updated": "Última atualização: 14 de dezembro de 2026",
   "s": [
    [
     "Quem somos",
@@ -286,7 +349,7 @@ export const PRIVACY = {
     "O essencial",
     [
      "• Sem conta e sem cadastro. A Deepfort Games não tem servidor para o jogo e não recebe nenhum dado pessoal, a não ser que você nos escreva.",
-     "• Seu progresso fica no seu celular.",
+     "• Seu progresso fica no seu celular. Se você entrar no Google Play Games (Android) ou no Game Center (iPhone), uma cópia fica guardada na sua conta para recuperar seu jogo em outro aparelho.",
      "• O jogo é grátis graças aos anúncios do Google AdMob, que coleta alguns dados (veja abaixo). No Espaço Econômico Europeu, no Reino Unido e na Suíça, o Google pede a sua escolha na primeira vez que você joga.",
      "• As compras passam pelo Google Play ou pela App Store: nunca vemos seus dados de pagamento."
     ]
@@ -296,6 +359,13 @@ export const PRIVACY = {
     [
      "O jogo salva no seu aparelho o seu progresso (moedas, toucas de ouro, estrelas, melhorias, o nome de restaurante que você escolher), suas configurações (idioma, som, música), sua escolha sobre anúncios e a lista de compras já entregues. Esses dados não são enviados para nós.",
      "Eles são apagados se você desinstalar o jogo ou limpar os dados dele; você também pode zerar tudo em Configurações > Apagar meu progresso. Se o backup do Android da sua conta Google estiver ativado, o Android pode guardar esses dados no Google para restaurá-los em um celular novo; esse backup é gerenciado pelo Google, não por nós. O nome do restaurante fica no seu celular: evite usar seu nome verdadeiro."
+    ]
+   ],
+   [
+    "Salvamento online (Google Play Games e Game Center)",
+    [
+     "Se você estiver conectado ao Google Play Games (Android) ou ao Game Center (iPhone), o jogo salva uma cópia do seu progresso (os mesmos dados do celular, veja acima) na sua conta: no Google, nos jogos salvos do Google Play Games; na Apple, no seu iCloud. Ela serve apenas para recuperar seu jogo em outro aparelho. A Deepfort Games não tem acesso à sua conta: o jogo só lê seu identificador de jogador e seu apelido, exibidos em Configurações > Salvamento online.",
+     "Esses serviços são fornecidos pelo Google e pela Apple de acordo com as próprias políticas de privacidade. Você pode sair da conta, ou apagar os dados do jogo, no app Google Play Games ou nos ajustes do iCloud do seu iPhone."
     ]
    ],
    [
@@ -322,6 +392,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Lembretes e avaliações",
+    [
+     "Se você aceitar, o jogo agenda lembretes no seu celular: quando seu presente do dia estiver pronto e se você não voltar por 3 ou 7 dias (no máximo uma notificação por dia). Eles são criados pelo próprio celular: nenhum dado é enviado para isso. Você pode desativá-los em Configurações > Lembretes ou nos ajustes do celular.",
+     "Depois de alguns níveis, o jogo pode mostrar uma única vez a janela oficial do Google Play ou da App Store para avaliar o jogo. Sua nota e sua avaliação são tratadas pelo Google ou pela Apple."
+    ]
+   ],
+   [
+    "Conexão com a internet",
+    [
+     "O jogo precisa de internet (anúncios, compras, salvamento online). Para verificar se você está conectado, ele acessa de vez em quando um endereço de teste do Google (www.gstatic.com) e, se necessário, nosso site deepfortgames.com, sem enviar nada além do que qualquer conexão transmite (endereço IP, informações técnicas do aparelho)."
+    ]
+   ],
+   [
     "Se você nos escrever",
     [
      "Se você entrar em contato (formulário «Ajuda e contato» em https://deepfortgames.com/support/ ou e-mail), recebemos seu e-mail, sua mensagem e, se você vier do jogo, o nome do jogo, a versão, seu tipo de celular (Android ou iPhone) e um identificador técnico aleatório criado pelo jogo, que não permite identificar você. O formulário é enviado pelo serviço Web3Forms (https://web3forms.com), que nos encaminha a mensagem por e-mail. Usamos essas informações só para responder (base: nosso interesse legítimo em tratar seu pedido) e as guardamos por no máximo 3 anos após nosso último contato."
@@ -330,7 +413,7 @@ export const PRIVACY = {
    [
     "O que não fazemos",
     [
-     "• Sem conta, sem mensagens, sem localização precisa (GPS).",
+     "• Nenhuma conta para criar conosco, sem mensagens, sem localização precisa (GPS).",
      "• Sem acesso aos seus contatos, fotos, arquivos, microfone ou câmera.",
      "• Sem ferramenta de estatísticas própria e sem venda de dados."
     ]
@@ -344,7 +427,8 @@ export const PRIVACY = {
    [
     "Bases legais, retenção e transferências",
     [
-     "A publicidade personalizada e o acesso a informações do aparelho se baseiam no seu consentimento, que pode ser retirado a qualquer momento. Entregar e restaurar compras é necessário para fornecer o que você comprou. Os dados no seu celular ficam guardados enquanto o jogo estiver instalado. Os dados coletados pelo Google são mantidos, e podem ser tratados fora da União Europeia, segundo as regras do Google e com as garantias exigidas pela lei europeia."
+     "A publicidade personalizada e o acesso a informações do aparelho se baseiam no seu consentimento, que pode ser retirado a qualquer momento. Entregar e restaurar compras é necessário para fornecer o que você comprou. Os dados no seu celular ficam guardados enquanto o jogo estiver instalado. Os dados coletados pelo Google são mantidos, e podem ser tratados fora da União Europeia, segundo as regras do Google e com as garantias exigidas pela lei europeia.",
+     "O salvamento online e os lembretes só funcionam se você os ativar (entrar no Google Play Games ou no Game Center, aceitar as notificações); você pode desativá-los a qualquer momento."
     ]
    ],
    [
@@ -364,7 +448,7 @@ export const PRIVACY = {
  "de": {
   "name": "Deutsch",
   "title": "Datenschutzerklärung von Yummy Trip",
-  "updated": "Zuletzt aktualisiert: 2. Dezember 2026",
+  "updated": "Zuletzt aktualisiert: 14. Dezember 2026",
   "s": [
    [
     "Wer wir sind",
@@ -376,7 +460,7 @@ export const PRIVACY = {
     "Das Wichtigste",
     [
      "• Kein Konto, keine Anmeldung. Deepfort Games hat keinen Server für das Spiel und erhält keine personenbezogenen Daten, außer wenn du uns schreibst.",
-     "• Dein Spielstand bleibt auf deinem Handy.",
+     "• Dein Fortschritt bleibt auf deinem Handy. Wenn du dich bei Google Play Spiele (Android) oder Game Center (iPhone) anmeldest, wird eine Kopie in deinem Konto aufbewahrt, damit du dein Spiel auf einem anderen Gerät fortsetzen kannst.",
      "• Das Spiel ist dank Werbung von Google AdMob kostenlos; AdMob erhebt einige Daten (siehe unten). Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragt Google beim ersten Start nach deiner Wahl.",
      "• Käufe laufen über Google Play oder den App Store: Deine Zahlungsdaten sehen wir nie."
     ]
@@ -386,6 +470,13 @@ export const PRIVACY = {
     [
      "Das Spiel speichert auf deinem Gerät deinen Spielstand (Münzen, Goldmützen, Sterne, Verbesserungen, den von dir gewählten Restaurantnamen), deine Einstellungen (Sprache, Ton, Musik), deine Werbeauswahl und die Liste bereits gelieferter Käufe. Diese Daten werden nicht an uns gesendet.",
      "Sie werden gelöscht, wenn du das Spiel deinstallierst oder seine Daten löschst; du kannst auch alles unter Einstellungen > Meinen Fortschritt löschen zurücksetzen. Ist die Android-Sicherung deines Google-Kontos aktiviert, kann Android diese Daten bei Google sichern, um sie auf einem neuen Handy wiederherzustellen; diese Sicherung verwaltet Google, nicht wir. Der Restaurantname bleibt auf deinem Handy: Verwende besser nicht deinen echten Namen."
+    ]
+   ],
+   [
+    "Online-Speicherstand (Google Play Spiele und Game Center)",
+    [
+     "Wenn du bei Google Play Spiele (Android) oder Game Center (iPhone) angemeldet bist, speichert das Spiel eine Kopie deines Fortschritts (dieselben Daten wie auf deinem Handy, siehe oben) in deinem Konto: bei Google in den gespeicherten Spielen von Google Play Spiele, bei Apple in deiner iCloud. Sie dient nur dazu, dein Spiel auf einem anderen Gerät fortzusetzen. Deepfort Games hat keinen Zugriff auf dein Konto: Das Spiel liest nur deine Spieler-ID und deinen Spielernamen, die unter Einstellungen > Online-Speicherstand angezeigt werden.",
+     "Diese Dienste werden von Google und Apple nach ihren eigenen Datenschutzrichtlinien bereitgestellt. Du kannst dich abmelden oder die Spieldaten löschen, in der App Google Play Spiele oder in den iCloud-Einstellungen deines iPhones."
     ]
    ],
    [
@@ -412,6 +503,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Erinnerungen und Bewertungen",
+    [
+     "Wenn du zustimmst, plant das Spiel Erinnerungen auf deinem Handy: wenn dein Tagesgeschenk bereit ist und wenn du 3 oder 7 Tage nicht zurückgekommen bist (höchstens eine Mitteilung pro Tag). Sie werden vom Handy selbst erzeugt: Dafür werden keine Daten gesendet. Du kannst sie unter Einstellungen > Erinnerungen oder in den Einstellungen deines Handys abschalten.",
+     "Nach einigen Levels kann das Spiel einmalig das offizielle Fenster von Google Play oder dem App Store zur Bewertung des Spiels anzeigen. Deine Bewertung wird von Google oder Apple verwaltet."
+    ]
+   ],
+   [
+    "Internetverbindung",
+    [
+     "Das Spiel braucht Internet (Werbung, Käufe, Online-Speicherstand). Um zu prüfen, ob du verbunden bist, ruft es gelegentlich eine Testadresse von Google (www.gstatic.com) und bei Bedarf unsere Website deepfortgames.com auf, ohne mehr zu senden, als jede Verbindung überträgt (IP-Adresse, technische Angaben zum Gerät)."
+    ]
+   ],
+   [
     "Wenn du uns schreibst",
     [
      "Wenn du uns kontaktierst (Formular „Hilfe und Kontakt“ auf https://deepfortgames.com/support/ oder E-Mail), erhalten wir deine E-Mail-Adresse, deine Nachricht und, wenn du aus dem Spiel kommst, den Spielnamen, die Version, deinen Handytyp (Android oder iPhone) und eine zufällige technische ID, die das Spiel erzeugt und die dich nicht identifiziert. Das Formular wird über den Dienst Web3Forms (https://web3forms.com) übermittelt, der uns die Nachricht per E-Mail weiterleitet. Wir nutzen diese Angaben nur für unsere Antwort (Grundlage: unser berechtigtes Interesse, deine Anfrage zu bearbeiten) und bewahren sie höchstens 3 Jahre nach unserem letzten Austausch auf."
@@ -420,7 +524,7 @@ export const PRIVACY = {
    [
     "Was wir nicht tun",
     [
-     "• Kein Konto, keine Nachrichten, kein genauer Standort (GPS).",
+     "• Kein Konto bei uns nötig, keine Nachrichten, kein genauer Standort (GPS).",
      "• Kein Zugriff auf Kontakte, Fotos, Dateien, Mikrofon oder Kamera.",
      "• Kein eigenes Analysetool, kein Verkauf von Daten."
     ]
@@ -434,7 +538,8 @@ export const PRIVACY = {
    [
     "Rechtsgrundlagen, Speicherdauer und Übermittlungen",
     [
-     "Personalisierte Werbung und der Zugriff auf Geräteinformationen beruhen auf deiner Einwilligung, die du jederzeit widerrufen kannst. Das Liefern und Wiederherstellen von Käufen ist zur Erfüllung deines Kaufs erforderlich. Die Daten auf deinem Handy bleiben gespeichert, solange das Spiel installiert ist. Von Google erhobene Daten werden nach den Regeln von Google gespeichert und können außerhalb der Europäischen Union verarbeitet werden, mit den im europäischen Recht vorgesehenen Garantien."
+     "Personalisierte Werbung und der Zugriff auf Geräteinformationen beruhen auf deiner Einwilligung, die du jederzeit widerrufen kannst. Das Liefern und Wiederherstellen von Käufen ist zur Erfüllung deines Kaufs erforderlich. Die Daten auf deinem Handy bleiben gespeichert, solange das Spiel installiert ist. Von Google erhobene Daten werden nach den Regeln von Google gespeichert und können außerhalb der Europäischen Union verarbeitet werden, mit den im europäischen Recht vorgesehenen Garantien.",
+     "Online-Speicherstand und Erinnerungen funktionieren nur, wenn du sie einschaltest (Anmeldung bei Google Play Spiele oder Game Center, Zustimmung zu Mitteilungen); du kannst sie jederzeit beenden."
     ]
    ],
    [
@@ -454,7 +559,7 @@ export const PRIVACY = {
  "it": {
   "name": "Italiano",
   "title": "Informativa sulla privacy di Yummy Trip",
-  "updated": "Ultimo aggiornamento: 2 dicembre 2026",
+  "updated": "Ultimo aggiornamento: 14 dicembre 2026",
   "s": [
    [
     "Chi siamo",
@@ -466,7 +571,7 @@ export const PRIVACY = {
     "In breve",
     [
      "• Nessun account, nessuna registrazione. Deepfort Games non ha server per il gioco e non riceve alcun dato personale, salvo se ci scrivi.",
-     "• I tuoi progressi restano sul tuo telefono.",
+     "• I tuoi progressi restano sul tuo telefono. Se accedi a Google Play Giochi (Android) o a Game Center (iPhone), una copia viene conservata nel tuo account per ritrovare la partita su un altro dispositivo.",
      "• Il gioco è gratuito grazie alla pubblicità di Google AdMob, che raccoglie alcuni dati (vedi sotto). Nello Spazio economico europeo, nel Regno Unito e in Svizzera, Google ti chiede la tua scelta al primo avvio.",
      "• Gli acquisti passano da Google Play o dall’App Store: non vediamo mai i tuoi dati di pagamento."
     ]
@@ -476,6 +581,13 @@ export const PRIVACY = {
     [
      "Il gioco salva sul tuo dispositivo i tuoi progressi (monete, toque d’oro, stelle, miglioramenti, il nome del ristorante che scegli), le tue impostazioni (lingua, suoni, musica), la tua scelta sulla pubblicità e l’elenco degli acquisti già consegnati. Questi dati non ci vengono inviati.",
      "Vengono cancellati se disinstalli il gioco o ne cancelli i dati; puoi anche azzerare tutto in Impostazioni > Cancella i miei progressi. Se il backup Android del tuo account Google è attivo, Android può salvare questi dati presso Google per ripristinarli su un nuovo telefono; quel backup è gestito da Google, non da noi. Il nome del ristorante resta sul tuo telefono: evita di usare il tuo vero nome."
+    ]
+   ],
+   [
+    "Salvataggio online (Google Play Giochi e Game Center)",
+    [
+     "Se hai effettuato l’accesso a Google Play Giochi (Android) o a Game Center (iPhone), il gioco salva una copia dei tuoi progressi (gli stessi dati del telefono, vedi sopra) nel tuo account: presso Google, nelle partite salvate di Google Play Giochi; presso Apple, nel tuo iCloud. Serve solo a ritrovare la partita su un altro dispositivo. Deepfort Games non ha accesso al tuo account: il gioco legge solo il tuo identificativo di giocatore e il tuo nickname, mostrati in Impostazioni > Salvataggio online.",
+     "Questi servizi sono forniti da Google e da Apple secondo le loro informative sulla privacy. Puoi disconnetterti, o eliminare i dati del gioco, nell’app Google Play Giochi o nelle impostazioni iCloud del tuo iPhone."
     ]
    ],
    [
@@ -502,6 +614,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Promemoria e recensioni",
+    [
+     "Se li accetti, il gioco programma dei promemoria sul telefono: quando il regalo del giorno è pronto e se non torni da 3 o 7 giorni (al massimo una notifica al giorno). Li crea il telefono stesso: non viene inviato alcun dato. Puoi disattivarli in Impostazioni > Promemoria o nelle impostazioni del telefono.",
+     "Dopo alcuni livelli, il gioco può mostrare una sola volta la finestra ufficiale di Google Play o dell’App Store per valutare il gioco. Il tuo voto e la tua recensione sono gestiti da Google o da Apple."
+    ]
+   ],
+   [
+    "Connessione a Internet",
+    [
+     "Il gioco ha bisogno di Internet (pubblicità, acquisti, salvataggio online). Per verificare che tu sia connesso, contatta di tanto in tanto un indirizzo di prova di Google (www.gstatic.com) e, se serve, il nostro sito deepfortgames.com, senza inviare altro che ciò che trasmette qualsiasi connessione (indirizzo IP, informazioni tecniche del dispositivo)."
+    ]
+   ],
+   [
     "Se ci scrivi",
     [
      "Se ci contatti (modulo «Aiuto e contatti» su https://deepfortgames.com/support/ o e-mail), riceviamo il tuo indirizzo e-mail, il tuo messaggio e, se arrivi dal gioco, il nome del gioco, la versione, il tipo di telefono (Android o iPhone) e un identificativo tecnico casuale creato dal gioco, che non permette di identificarti. Il modulo è trasmesso dal servizio Web3Forms (https://web3forms.com), che ci inoltra il messaggio via e-mail. Usiamo queste informazioni solo per risponderti (base: il nostro legittimo interesse a gestire la tua richiesta) e le conserviamo al massimo 3 anni dopo l’ultimo scambio."
@@ -510,7 +635,7 @@ export const PRIVACY = {
    [
     "Cosa non facciamo",
     [
-     "• Nessun account, nessuna messaggistica, nessuna posizione precisa (GPS).",
+     "• Nessun account da creare presso di noi, nessuna messaggistica, nessuna posizione precisa (GPS).",
      "• Nessun accesso a contatti, foto, file, microfono o fotocamera.",
      "• Nessuno strumento di statistiche nostro, nessuna vendita di dati."
     ]
@@ -524,7 +649,8 @@ export const PRIVACY = {
    [
     "Basi giuridiche, conservazione e trasferimenti",
     [
-     "La pubblicità personalizzata e l’accesso alle informazioni del dispositivo si basano sul tuo consenso, che puoi revocare in qualsiasi momento. Consegnare e ripristinare gli acquisti è necessario per fornirti ciò che hai comprato. I dati sul tuo telefono restano finché il gioco è installato. I dati raccolti da Google vengono conservati, e possono essere trattati fuori dall’Unione europea, secondo le regole di Google e con le garanzie previste dal diritto europeo."
+     "La pubblicità personalizzata e l’accesso alle informazioni del dispositivo si basano sul tuo consenso, che puoi revocare in qualsiasi momento. Consegnare e ripristinare gli acquisti è necessario per fornirti ciò che hai comprato. I dati sul tuo telefono restano finché il gioco è installato. I dati raccolti da Google vengono conservati, e possono essere trattati fuori dall’Unione europea, secondo le regole di Google e con le garanzie previste dal diritto europeo.",
+     "Il salvataggio online e i promemoria funzionano solo se li attivi (accesso a Google Play Giochi o a Game Center, consenso alle notifiche); puoi interromperli in qualsiasi momento."
     ]
    ],
    [
@@ -544,7 +670,7 @@ export const PRIVACY = {
  "nl": {
   "name": "Nederlands",
   "title": "Privacybeleid van Yummy Trip",
-  "updated": "Laatst bijgewerkt: 2 december 2026",
+  "updated": "Laatst bijgewerkt: 14 december 2026",
   "s": [
    [
     "Wie zijn wij",
@@ -556,7 +682,7 @@ export const PRIVACY = {
     "In het kort",
     [
      "• Geen account, geen registratie. Deepfort Games heeft geen server voor het spel en ontvangt geen persoonsgegevens, behalve als je ons schrijft.",
-     "• Je voortgang blijft op je telefoon.",
+     "• Je voortgang blijft op je telefoon. Als je inlogt bij Google Play Games (Android) of Game Center (iPhone), wordt een kopie in je account bewaard zodat je je spel op een ander apparaat kunt voortzetten.",
      "• Het spel is gratis dankzij advertenties van Google AdMob, dat enkele gegevens verzamelt (zie hieronder). In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland vraagt Google bij de eerste keer spelen om je keuze.",
      "• Aankopen lopen via Google Play of de App Store: wij zien je betaalgegevens nooit."
     ]
@@ -566,6 +692,13 @@ export const PRIVACY = {
     [
      "Het spel bewaart op je toestel je voortgang (munten, gouden toques, sterren, verbeteringen, de restaurantnaam die je kiest), je instellingen (taal, geluid, muziek), je advertentiekeuze en de lijst met al geleverde aankopen. Deze gegevens worden niet naar ons gestuurd.",
      "Ze worden gewist als je het spel verwijdert of de gegevens ervan wist; je kunt ook alles resetten via Instellingen > Mijn voortgang wissen. Als de Android-back-up van je Google-account aanstaat, kan Android deze gegevens bij Google bewaren om ze op een nieuwe telefoon terug te zetten; die back-up wordt beheerd door Google, niet door ons. De restaurantnaam blijft op je telefoon: gebruik liever niet je echte naam."
+    ]
+   ],
+   [
+    "Online opslaan (Google Play Games en Game Center)",
+    [
+     "Als je bent ingelogd bij Google Play Games (Android) of Game Center (iPhone), slaat het spel een kopie van je voortgang (dezelfde gegevens als op je telefoon, zie hierboven) op in je account: bij Google in de opgeslagen games van Google Play Games, bij Apple in je iCloud. Die dient alleen om je spel op een ander apparaat voort te zetten. Deepfort Games heeft geen toegang tot je account: het spel leest alleen je spelers-ID en bijnaam, die je ziet bij Instellingen > Online opslaan.",
+     "Deze diensten worden geleverd door Google en Apple volgens hun eigen privacybeleid. Je kunt uitloggen, of de gegevens van het spel wissen, in de app Google Play Games of in de iCloud-instellingen van je iPhone."
     ]
    ],
    [
@@ -592,6 +725,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Herinneringen en beoordelingen",
+    [
+     "Als je ermee instemt, plant het spel herinneringen op je telefoon: als je dagcadeau klaarstaat en als je 3 of 7 dagen niet bent teruggekomen (hooguit één melding per dag). Ze worden door de telefoon zelf gemaakt: daarvoor worden geen gegevens verstuurd. Je kunt ze uitzetten bij Instellingen > Herinneringen of in de instellingen van je telefoon.",
+     "Na een paar levels kan het spel één keer het officiële venster van Google Play of de App Store tonen om het spel te beoordelen. Je beoordeling wordt beheerd door Google of Apple."
+    ]
+   ],
+   [
+    "Internetverbinding",
+    [
+     "Het spel heeft internet nodig (advertenties, aankopen, online opslaan). Om te controleren of je verbonden bent, maakt het af en toe contact met een testadres van Google (www.gstatic.com) en zo nodig met onze website deepfortgames.com, zonder meer te versturen dan elke verbinding doorgeeft (IP-adres, technische gegevens van het apparaat)."
+    ]
+   ],
+   [
     "Als je ons schrijft",
     [
      "Als je contact opneemt (formulier „Hulp en contact” op https://deepfortgames.com/support/ of e-mail), ontvangen we je e-mailadres, je bericht en, als je vanuit het spel komt, de naam van het spel, de versie, je type telefoon (Android of iPhone) en een willekeurige technische ID die het spel aanmaakt en die jou niet identificeert. Het formulier wordt verstuurd via de dienst Web3Forms (https://web3forms.com), die het bericht per e-mail aan ons doorstuurt. We gebruiken deze gegevens alleen om je te antwoorden (grondslag: ons gerechtvaardigd belang om je vraag te behandelen) en bewaren ze hooguit 3 jaar na ons laatste contact."
@@ -600,7 +746,7 @@ export const PRIVACY = {
    [
     "Wat we niet doen",
     [
-     "• Geen account, geen berichten, geen precieze locatie (gps).",
+     "• Geen account bij ons aan te maken, geen berichten, geen precieze locatie (gps).",
      "• Geen toegang tot je contacten, foto’s, bestanden, microfoon of camera.",
      "• Geen eigen statistiektool, geen verkoop van gegevens."
     ]
@@ -614,7 +760,8 @@ export const PRIVACY = {
    [
     "Rechtsgronden, bewaartermijn en doorgifte",
     [
-     "Gepersonaliseerde advertenties en toegang tot toestelinformatie zijn gebaseerd op je toestemming, die je altijd kunt intrekken. Het leveren en herstellen van aankopen is nodig om je te geven wat je hebt gekocht. De gegevens op je telefoon blijven bewaard zolang het spel geïnstalleerd is. Door Google verzamelde gegevens worden bewaard, en kunnen buiten de Europese Unie worden verwerkt, volgens de regels van Google en met de waarborgen uit het Europese recht."
+     "Gepersonaliseerde advertenties en toegang tot toestelinformatie zijn gebaseerd op je toestemming, die je altijd kunt intrekken. Het leveren en herstellen van aankopen is nodig om je te geven wat je hebt gekocht. De gegevens op je telefoon blijven bewaard zolang het spel geïnstalleerd is. Door Google verzamelde gegevens worden bewaard, en kunnen buiten de Europese Unie worden verwerkt, volgens de regels van Google en met de waarborgen uit het Europese recht.",
+     "Online opslaan en herinneringen werken alleen als je ze aanzet (inloggen bij Google Play Games of Game Center, meldingen toestaan); je kunt ze op elk moment stoppen."
     ]
    ],
    [
@@ -634,7 +781,7 @@ export const PRIVACY = {
  "pl": {
   "name": "Polski",
   "title": "Polityka prywatności Yummy Trip",
-  "updated": "Ostatnia aktualizacja: 2 grudnia 2026 r.",
+  "updated": "Ostatnia aktualizacja: 14 grudnia 2026",
   "s": [
    [
     "Kim jesteśmy",
@@ -646,7 +793,7 @@ export const PRIVACY = {
     "Najważniejsze",
     [
      "• Bez konta i rejestracji. Deepfort Games nie ma serwera dla gry i nie otrzymuje żadnych danych osobowych, chyba że do nas napiszesz.",
-     "• Twoje postępy zostają na twoim telefonie.",
+     "• Twoje postępy zostają na telefonie. Jeśli zalogujesz się do Gier Google Play (Android) lub Game Center (iPhone), kopia jest przechowywana na twoim koncie, abyś mógł wrócić do gry na innym urządzeniu.",
      "• Gra jest darmowa dzięki reklamom Google AdMob, które zbierają niektóre dane (patrz niżej). W Europejskim Obszarze Gospodarczym, Wielkiej Brytanii i Szwajcarii Google pyta o twój wybór przy pierwszym uruchomieniu.",
      "• Zakupy odbywają się przez Google Play lub App Store: nigdy nie widzimy twoich danych płatniczych."
     ]
@@ -656,6 +803,13 @@ export const PRIVACY = {
     [
      "Gra zapisuje na urządzeniu twoje postępy (monety, złote toki, gwiazdki, ulepszenia, wybraną nazwę restauracji), ustawienia (język, dźwięk, muzyka), twój wybór dotyczący reklam i listę już dostarczonych zakupów. Te dane nie są do nas wysyłane.",
      "Zostają usunięte, gdy odinstalujesz grę lub wyczyścisz jej dane; możesz też wszystko wyzerować w Ustawienia > Usuń moje postępy. Jeśli kopia zapasowa Androida na twoim koncie Google jest włączona, Android może zapisać te dane w Google, aby przywrócić je na nowym telefonie; tą kopią zarządza Google, nie my. Nazwa restauracji zostaje na telefonie: lepiej nie używaj prawdziwego imienia i nazwiska."
+    ]
+   ],
+   [
+    "Zapis online (Gry Google Play i Game Center)",
+    [
+     "Jeśli jesteś zalogowany do Gier Google Play (Android) lub Game Center (iPhone), gra zapisuje kopię twoich postępów (te same dane co na telefonie, patrz wyżej) na twoim koncie: w Google — w zapisanych grach Gier Google Play; w Apple — w twoim iCloud. Służy ona wyłącznie do odzyskania gry na innym urządzeniu. Deepfort Games nie ma dostępu do twojego konta: gra odczytuje tylko twój identyfikator gracza i pseudonim, widoczne w Ustawienia > Zapis online.",
+     "Te usługi świadczą Google i Apple zgodnie z własnymi politykami prywatności. Możesz się wylogować lub usunąć dane gry w aplikacji Gry Google Play albo w ustawieniach iCloud na iPhonie."
     ]
    ],
    [
@@ -682,6 +836,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Przypomnienia i opinie",
+    [
+     "Jeśli się zgodzisz, gra planuje przypomnienia na telefonie: gdy codzienny prezent jest gotowy oraz gdy nie wracasz przez 3 lub 7 dni (najwyżej jedno powiadomienie dziennie). Tworzy je sam telefon: nie są w tym celu wysyłane żadne dane. Możesz je wyłączyć w Ustawienia > Przypomnienia lub w ustawieniach telefonu.",
+     "Po kilku poziomach gra może jeden raz pokazać oficjalne okno Google Play lub App Store do oceny gry. Twoją ocenę i opinię obsługuje Google lub Apple."
+    ]
+   ],
+   [
+    "Połączenie z internetem",
+    [
+     "Gra potrzebuje internetu (reklamy, zakupy, zapis online). Aby sprawdzić, czy masz połączenie, od czasu do czasu łączy się z testowym adresem Google (www.gstatic.com) i w razie potrzeby z naszą stroną deepfortgames.com, nie wysyłając nic poza tym, co przekazuje każde połączenie (adres IP, informacje techniczne o urządzeniu)."
+    ]
+   ],
+   [
     "Jeśli do nas napiszesz",
     [
      "Jeśli się z nami skontaktujesz (formularz „Pomoc i kontakt” na https://deepfortgames.com/support/ lub e-mail), otrzymujemy twój adres e-mail, wiadomość oraz, jeśli przychodzisz z gry, nazwę gry, jej wersję, typ telefonu (Android lub iPhone) i losowy identyfikator techniczny utworzony przez grę, który nie pozwala cię zidentyfikować. Formularz jest przesyłany przez usługę Web3Forms (https://web3forms.com), która przekazuje nam wiadomość e-mailem. Używamy tych informacji tylko do odpowiedzi (podstawa: nasz prawnie uzasadniony interes w obsłudze twojej prośby) i przechowujemy je najwyżej 3 lata od ostatniego kontaktu."
@@ -690,7 +857,7 @@ export const PRIVACY = {
    [
     "Czego nie robimy",
     [
-     "• Brak konta, brak wiadomości, brak dokładnej lokalizacji (GPS).",
+     "• Nie trzeba zakładać u nas konta, brak wiadomości, brak dokładnej lokalizacji (GPS).",
      "• Brak dostępu do kontaktów, zdjęć, plików, mikrofonu i aparatu.",
      "• Brak własnych narzędzi statystycznych, brak sprzedaży danych."
     ]
@@ -704,7 +871,8 @@ export const PRIVACY = {
    [
     "Podstawy prawne, przechowywanie i przekazywanie",
     [
-     "Reklamy spersonalizowane i dostęp do informacji na urządzeniu opierają się na twojej zgodzie, którą możesz w każdej chwili wycofać. Dostarczanie i przywracanie zakupów jest niezbędne, by przekazać to, co kupiłeś. Dane na telefonie są przechowywane, dopóki gra jest zainstalowana. Dane zebrane przez Google są przechowywane i mogą być przetwarzane poza Unią Europejską zgodnie z zasadami Google i z zabezpieczeniami wymaganymi przez prawo europejskie."
+     "Reklamy spersonalizowane i dostęp do informacji na urządzeniu opierają się na twojej zgodzie, którą możesz w każdej chwili wycofać. Dostarczanie i przywracanie zakupów jest niezbędne, by przekazać to, co kupiłeś. Dane na telefonie są przechowywane, dopóki gra jest zainstalowana. Dane zebrane przez Google są przechowywane i mogą być przetwarzane poza Unią Europejską zgodnie z zasadami Google i z zabezpieczeniami wymaganymi przez prawo europejskie.",
+     "Zapis online i przypomnienia działają tylko wtedy, gdy je włączysz (logowanie do Gier Google Play lub Game Center, zgoda na powiadomienia); możesz je w każdej chwili wyłączyć."
     ]
    ],
    [
@@ -724,7 +892,7 @@ export const PRIVACY = {
  "tr": {
   "name": "Türkçe",
   "title": "Yummy Trip Gizlilik Politikası",
-  "updated": "Son güncelleme: 2 Aralık 2026",
+  "updated": "Son güncelleme: 14 Aralık 2026",
   "s": [
    [
     "Biz kimiz",
@@ -736,7 +904,7 @@ export const PRIVACY = {
     "Özetle",
     [
      "• Hesap ya da kayıt yok. Deepfort Games’in oyun için sunucusu yoktur ve bize yazmadığın sürece hiçbir kişisel veri almaz.",
-     "• İlerlemen telefonunda kalır.",
+     "• İlerlemen telefonunda kalır. Google Play Oyunlar’a (Android) veya Game Center’a (iPhone) giriş yaparsan, oyununa başka bir cihazda devam edebilmen için hesabında bir kopya saklanır.",
      "• Oyun, bazı verileri toplayan Google AdMob reklamları sayesinde ücretsizdir (aşağıya bak). Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de Google ilk açılışta tercihini sorar.",
      "• Satın almalar Google Play veya App Store üzerinden yapılır: ödeme bilgilerini asla görmeyiz."
     ]
@@ -746,6 +914,13 @@ export const PRIVACY = {
     [
      "Oyun cihazına ilerlemeni (paralar, altın şapkalar, yıldızlar, geliştirmeler, seçtiğin restoran adı), ayarlarını (dil, ses, müzik), reklam tercihini ve teslim edilmiş satın almaların listesini kaydeder. Bu veriler bize gönderilmez.",
      "Oyunu kaldırırsan veya verilerini silersen bu veriler silinir; Ayarlar > İlerlememi sil ile her şeyi sıfırlayabilirsin de. Google hesabında Android yedeklemesi açıksa Android bu verileri yeni bir telefona geri yüklemek için Google’da yedekleyebilir; bu yedeği biz değil Google yönetir. Restoran adı telefonunda kalır: gerçek adını kullanmamaya özen göster."
+    ]
+   ],
+   [
+    "Çevrimiçi kayıt (Google Play Oyunlar ve Game Center)",
+    [
+     "Google Play Oyunlar’a (Android) veya Game Center’a (iPhone) giriş yaptıysan, oyun ilerlemenin bir kopyasını (telefonundakiyle aynı veriler, yukarıya bak) hesabına kaydeder: Google’da Google Play Oyunlar’ın kayıtlı oyunlarına, Apple’da iCloud’una. Bu kopya yalnızca oyununa başka bir cihazda devam etmek içindir. Deepfort Games’in hesabına erişimi yoktur: oyun yalnızca Ayarlar > Çevrimiçi kayıt bölümünde gösterilen oyuncu kimliğini ve takma adını okur.",
+     "Bu hizmetler Google ve Apple tarafından kendi gizlilik politikalarına göre sunulur. Google Play Oyunlar uygulamasından veya iPhone’unun iCloud ayarlarından çıkış yapabilir ya da oyunun verilerini silebilirsin."
     ]
    ],
    [
@@ -772,6 +947,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Hatırlatmalar ve değerlendirmeler",
+    [
+     "Kabul edersen, oyun telefonunda hatırlatmalar planlar: günlük hediyen hazır olduğunda ve 3 ya da 7 gündür geri gelmediysen (günde en fazla bir bildirim). Bunları telefonun kendisi oluşturur: bunun için hiçbir veri gönderilmez. Ayarlar > Hatırlatmalar bölümünden veya telefonunun ayarlarından kapatabilirsin.",
+     "Birkaç bölümden sonra oyun, oyunu puanlaman için Google Play’in veya App Store’un resmi penceresini yalnızca bir kez gösterebilir. Puanın ve yorumun Google veya Apple tarafından yönetilir."
+    ]
+   ],
+   [
+    "İnternet bağlantısı",
+    [
+     "Oyunun internete ihtiyacı vardır (reklamlar, satın almalar, çevrimiçi kayıt). Bağlı olduğunu kontrol etmek için zaman zaman Google’ın bir test adresine (www.gstatic.com) ve gerekirse sitemiz deepfortgames.com’a bağlanır; her bağlantının ilettiğinden (IP adresi, cihazla ilgili teknik bilgiler) başka hiçbir şey göndermez."
+    ]
+   ],
+   [
     "Bize yazarsan",
     [
      "Bizimle iletişime geçersen (https://deepfortgames.com/support/ adresindeki “Yardım ve iletişim” formu veya e-posta), e-posta adresini, mesajını ve oyundan geliyorsan oyunun adını, sürümünü, telefon türünü (Android veya iPhone) ve oyunun oluşturduğu, seni tanımlamayan rastgele bir teknik kimliği alırız. Form, mesajı bize e-postayla ileten Web3Forms (https://web3forms.com) hizmeti aracılığıyla iletilir. Bu bilgileri yalnızca sana yanıt vermek için kullanırız (dayanak: talebini işleme konusundaki meşru menfaatimiz) ve son yazışmamızdan sonra en fazla 3 yıl saklarız."
@@ -780,7 +968,7 @@ export const PRIVACY = {
    [
     "Yapmadıklarımız",
     [
-     "• Hesap yok, mesajlaşma yok, kesin konum (GPS) yok.",
+     "• Bizde hesap açmana gerek yok, mesajlaşma yok, kesin konum (GPS) yok.",
      "• Kişilerine, fotoğraflarına, dosyalarına, mikrofonuna veya kamerana erişim yok.",
      "• Kendi istatistik aracımız yok, veri satışı yok."
     ]
@@ -794,7 +982,8 @@ export const PRIVACY = {
    [
     "Hukuki dayanaklar, saklama ve aktarımlar",
     [
-     "Kişiselleştirilmiş reklamlar ve cihaz bilgilerine erişim, istediğin zaman geri çekebileceğin onayına dayanır. Satın almaların teslimi ve geri yüklenmesi, satın aldığını sana sağlamak için gereklidir. Telefonundaki veriler oyun yüklü olduğu sürece saklanır. Google’ın topladığı veriler Google’ın kurallarına göre saklanır ve Avrupa hukukunun öngördüğü güvencelerle Avrupa Birliği dışında işlenebilir."
+     "Kişiselleştirilmiş reklamlar ve cihaz bilgilerine erişim, istediğin zaman geri çekebileceğin onayına dayanır. Satın almaların teslimi ve geri yüklenmesi, satın aldığını sana sağlamak için gereklidir. Telefonundaki veriler oyun yüklü olduğu sürece saklanır. Google’ın topladığı veriler Google’ın kurallarına göre saklanır ve Avrupa hukukunun öngördüğü güvencelerle Avrupa Birliği dışında işlenebilir.",
+     "Çevrimiçi kayıt ve hatırlatmalar yalnızca onları açarsan çalışır (Google Play Oyunlar’a veya Game Center’a giriş, bildirimlere izin); istediğin zaman durdurabilirsin."
     ]
    ],
    [
@@ -814,7 +1003,7 @@ export const PRIVACY = {
  "ru": {
   "name": "Русский",
   "title": "Политика конфиденциальности Yummy Trip",
-  "updated": "Последнее обновление: 2 декабря 2026 г.",
+  "updated": "Последнее обновление: 14 декабря 2026 г.",
   "s": [
    [
     "Кто мы",
@@ -826,7 +1015,7 @@ export const PRIVACY = {
     "Коротко",
     [
      "• Без аккаунта и регистрации. У Deepfort Games нет сервера для игры, и мы не получаем никаких персональных данных, если только ты сам нам не напишешь.",
-     "• Твой прогресс хранится на твоём телефоне.",
+     "• Твой прогресс хранится на телефоне. Если ты войдёшь в Google Play Игры (Android) или Game Center (iPhone), копия сохраняется в твоём аккаунте, чтобы продолжить игру на другом устройстве.",
      "• Игра бесплатна благодаря рекламе Google AdMob, которая собирает некоторые данные (см. ниже). В Европейской экономической зоне, Великобритании и Швейцарии Google спрашивает твой выбор при первом запуске.",
      "• Покупки проходят через Google Play или App Store: мы никогда не видим твои платёжные данные."
     ]
@@ -836,6 +1025,13 @@ export const PRIVACY = {
     [
      "Игра сохраняет на устройстве твой прогресс (монеты, золотые колпаки, звёзды, улучшения, выбранное название ресторана), настройки (язык, звук, музыка), твой выбор насчёт рекламы и список уже выданных покупок. Эти данные нам не отправляются.",
      "Они удаляются, если удалить игру или очистить её данные; можно также всё сбросить в разделе «Настройки» > «Стереть мой прогресс». Если в твоём аккаунте Google включено резервное копирование Android, Android может сохранить эти данные в Google, чтобы восстановить их на новом телефоне; этой копией управляет Google, а не мы. Название ресторана остаётся на телефоне: лучше не указывать своё настоящее имя."
+    ]
+   ],
+   [
+    "Сохранение онлайн (Google Play Игры и Game Center)",
+    [
+     "Если ты вошёл в Google Play Игры (Android) или Game Center (iPhone), игра сохраняет копию твоего прогресса (те же данные, что и на телефоне, см. выше) в твоём аккаунте: у Google — в сохранённых играх Google Play Игры, у Apple — в твоём iCloud. Она нужна только для того, чтобы продолжить игру на другом устройстве. У Deepfort Games нет доступа к твоему аккаунту: игра читает только твой идентификатор игрока и ник, которые показаны в разделе Настройки > Сохранение онлайн.",
+     "Эти сервисы предоставляют Google и Apple в соответствии со своими политиками конфиденциальности. Ты можешь выйти из аккаунта или удалить данные игры в приложении Google Play Игры или в настройках iCloud на iPhone."
     ]
    ],
    [
@@ -862,6 +1058,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Напоминания и отзывы",
+    [
+     "Если ты согласишься, игра будет ставить напоминания на телефоне: когда готов ежедневный подарок и если ты не заходил 3 или 7 дней (не больше одного уведомления в день). Их создаёт сам телефон: никакие данные для этого не отправляются. Отключить их можно в разделе Настройки > Напоминания или в настройках телефона.",
+     "После нескольких уровней игра может один раз показать официальное окно Google Play или App Store, чтобы оценить игру. Твоей оценкой и отзывом управляет Google или Apple."
+    ]
+   ],
+   [
+    "Подключение к интернету",
+    [
+     "Игре нужен интернет (реклама, покупки, сохранение онлайн). Чтобы проверить подключение, она время от времени обращается к тестовому адресу Google (www.gstatic.com) и при необходимости к нашему сайту deepfortgames.com, не передавая ничего, кроме того, что передаёт любое подключение (IP-адрес, технические сведения об устройстве)."
+    ]
+   ],
+   [
     "Если ты нам пишешь",
     [
      "Если ты обращаешься к нам (форма «Помощь и контакты» на https://deepfortgames.com/support/ или e-mail), мы получаем твой адрес e-mail, сообщение и, если ты пришёл из игры, название игры, её версию, тип телефона (Android или iPhone) и случайный технический идентификатор, созданный игрой, который не позволяет тебя опознать. Форма передаётся через сервис Web3Forms (https://web3forms.com), который пересылает нам сообщение по e-mail. Мы используем эти данные только для ответа (основание: наш законный интерес в обработке запроса) и храним их не более 3 лет после последней переписки."
@@ -870,7 +1079,7 @@ export const PRIVACY = {
    [
     "Чего мы не делаем",
     [
-     "• Нет аккаунта, нет переписки, нет точного местоположения (GPS).",
+     "• Не нужно создавать у нас аккаунт, нет сообщений, нет точного местоположения (GPS).",
      "• Нет доступа к контактам, фото, файлам, микрофону и камере.",
      "• Нет собственной аналитики, никакой продажи данных."
     ]
@@ -884,7 +1093,8 @@ export const PRIVACY = {
    [
     "Правовые основания, сроки хранения и передача",
     [
-     "Персонализированная реклама и доступ к информации на устройстве основаны на твоём согласии, которое можно отозвать в любой момент. Выдача и восстановление покупок необходимы, чтобы предоставить то, что ты купил. Данные на телефоне хранятся, пока игра установлена. Данные, собранные Google, хранятся и могут обрабатываться за пределами Европейского союза по правилам Google и с гарантиями, предусмотренными европейским правом."
+     "Персонализированная реклама и доступ к информации на устройстве основаны на твоём согласии, которое можно отозвать в любой момент. Выдача и восстановление покупок необходимы, чтобы предоставить то, что ты купил. Данные на телефоне хранятся, пока игра установлена. Данные, собранные Google, хранятся и могут обрабатываться за пределами Европейского союза по правилам Google и с гарантиями, предусмотренными европейским правом.",
+     "Сохранение онлайн и напоминания работают, только если ты их включишь (вход в Google Play Игры или Game Center, разрешение уведомлений); их можно отключить в любой момент."
     ]
    ],
    [
@@ -904,7 +1114,7 @@ export const PRIVACY = {
  "ar": {
   "name": "العربية",
   "title": "سياسة الخصوصية لـ Yummy Trip",
-  "updated": "آخر تحديث: 2 ديسمبر 2026",
+  "updated": "آخر تحديث: 14 ديسمبر 2026",
   "s": [
    [
     "من نحن",
@@ -916,7 +1126,7 @@ export const PRIVACY = {
     "باختصار",
     [
      "• لا حساب ولا تسجيل. ليس لدى Deepfort Games خادم للعبة ولا تتلقى أي بيانات شخصية، إلا إذا راسلتنا.",
-     "• يبقى تقدّمك على هاتفك.",
+     "• يبقى تقدّمك على هاتفك. إذا سجّلت الدخول إلى ألعاب Google Play (أندرويد) أو Game Center (آيفون)، تُحفظ نسخة في حسابك لتستكمل لعبتك على جهاز آخر.",
      "• اللعبة مجانية بفضل إعلانات Google AdMob التي تجمع بعض البيانات (انظر أدناه). في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، تطلب Google اختيارك عند أول تشغيل.",
      "• تتم المشتريات عبر Google Play أو App Store: لا نرى بيانات الدفع الخاصة بك أبدًا."
     ]
@@ -926,6 +1136,13 @@ export const PRIVACY = {
     [
      "تحفظ اللعبة على جهازك تقدّمك (العملات، القبعات الذهبية، النجوم، التحسينات، اسم المطعم الذي تختاره)، وإعداداتك (اللغة، الصوت، الموسيقى)، واختيارك بشأن الإعلانات، وقائمة المشتريات التي تم تسليمها. لا تُرسل هذه البيانات إلينا.",
      "تُحذف إذا ألغيت تثبيت اللعبة أو مسحت بياناتها؛ ويمكنك أيضًا إعادة ضبط كل شيء من الإعدادات > مسح تقدّمي. إذا كان النسخ الاحتياطي لأندرويد مفعّلًا في حسابك على Google، فقد يحفظ أندرويد هذه البيانات لدى Google لاستعادتها على هاتف جديد؛ وتدير Google هذه النسخة، لا نحن. يبقى اسم المطعم على هاتفك: تجنّب استخدام اسمك الحقيقي."
+    ]
+   ],
+   [
+    "الحفظ عبر الإنترنت (ألعاب Google Play وGame Center)",
+    [
+     "إذا كنت مسجّل الدخول إلى ألعاب Google Play (أندرويد) أو Game Center (آيفون)، تحفظ اللعبة نسخة من تقدّمك (البيانات نفسها الموجودة على هاتفك، انظر أعلاه) في حسابك: لدى Google في الألعاب المحفوظة في ألعاب Google Play، ولدى Apple في iCloud الخاص بك. وتُستخدم فقط لاستكمال لعبتك على جهاز آخر. لا تملك Deepfort Games أي وصول إلى حسابك: لا تقرأ اللعبة سوى معرّف اللاعب واسمك المستعار، المعروضين في الإعدادات > الحفظ عبر الإنترنت.",
+     "تقدّم Google وApple هذه الخدمات وفق سياسات الخصوصية الخاصة بكل منهما. يمكنك تسجيل الخروج أو حذف بيانات اللعبة من تطبيق ألعاب Google Play أو من إعدادات iCloud في آيفون."
     ]
    ],
    [
@@ -952,6 +1169,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "التذكيرات والتقييمات",
+    [
+     "إذا وافقت، تجدول اللعبة تذكيرات على هاتفك: عندما تكون هديتك اليومية جاهزة، وإذا لم تعد منذ 3 أو 7 أيام (إشعار واحد في اليوم على الأكثر). ينشئها الهاتف نفسه: لا تُرسل أي بيانات لهذا الغرض. يمكنك إيقافها من الإعدادات > التذكيرات أو من إعدادات هاتفك.",
+     "بعد بضعة مستويات، قد تعرض اللعبة مرة واحدة النافذة الرسمية لـ Google Play أو App Store لتقييم اللعبة. تتولى Google أو Apple إدارة تقييمك ومراجعتك."
+    ]
+   ],
+   [
+    "الاتصال بالإنترنت",
+    [
+     "تحتاج اللعبة إلى الإنترنت (الإعلانات، المشتريات، الحفظ عبر الإنترنت). للتحقق من اتصالك، تتصل من حين لآخر بعنوان اختبار من Google (www.gstatic.com) وعند الحاجة بموقعنا deepfortgames.com، دون إرسال أي شيء غير ما ينقله أي اتصال (عنوان IP، معلومات تقنية عن الجهاز)."
+    ]
+   ],
+   [
     "إذا راسلتنا",
     [
      "إذا تواصلت معنا (نموذج «المساعدة والتواصل» على https://deepfortgames.com/support/ أو البريد الإلكتروني)، نتلقى بريدك الإلكتروني ورسالتك، وإذا أتيت من اللعبة: اسم اللعبة وإصدارها ونوع هاتفك (Android أو iPhone) ومعرّفًا تقنيًا عشوائيًا تنشئه اللعبة ولا يكشف هويتك. يُرسَل النموذج عبر خدمة Web3Forms (https://web3forms.com) التي تحوّل الرسالة إلينا بالبريد الإلكتروني. نستخدم هذه المعلومات فقط للرد عليك (الأساس: مصلحتنا المشروعة في معالجة طلبك) ونحتفظ بها 3 سنوات على الأكثر بعد آخر تواصل بيننا."
@@ -960,7 +1190,7 @@ export const PRIVACY = {
    [
     "ما لا نفعله",
     [
-     "• لا حساب، لا مراسلة، لا موقع دقيق (GPS).",
+     "• لا حاجة لإنشاء حساب لدينا، لا رسائل، لا موقع دقيق (GPS).",
      "• لا وصول إلى جهات الاتصال أو الصور أو الملفات أو الميكروفون أو الكاميرا.",
      "• لا أداة إحصاءات خاصة بنا، ولا بيع للبيانات."
     ]
@@ -974,7 +1204,8 @@ export const PRIVACY = {
    [
     "الأسس القانونية والمدة والنقل",
     [
-     "تعتمد الإعلانات المخصّصة والوصول إلى معلومات الجهاز على موافقتك، ويمكنك سحبها في أي وقت. تسليم المشتريات واستعادتها ضروريان لتقديم ما اشتريته. تُحفظ البيانات على هاتفك ما دامت اللعبة مثبّتة. تحتفظ Google بالبيانات التي تجمعها وقد تعالجها خارج الاتحاد الأوروبي وفق قواعدها ومع الضمانات التي يفرضها القانون الأوروبي."
+     "تعتمد الإعلانات المخصّصة والوصول إلى معلومات الجهاز على موافقتك، ويمكنك سحبها في أي وقت. تسليم المشتريات واستعادتها ضروريان لتقديم ما اشتريته. تُحفظ البيانات على هاتفك ما دامت اللعبة مثبّتة. تحتفظ Google بالبيانات التي تجمعها وقد تعالجها خارج الاتحاد الأوروبي وفق قواعدها ومع الضمانات التي يفرضها القانون الأوروبي.",
+     "لا يعمل الحفظ عبر الإنترنت والتذكيرات إلا إذا فعّلتها (تسجيل الدخول إلى ألعاب Google Play أو Game Center، الموافقة على الإشعارات)؛ ويمكنك إيقافها في أي وقت."
     ]
    ],
    [
@@ -994,7 +1225,7 @@ export const PRIVACY = {
  "hi": {
   "name": "हिन्दी",
   "title": "Yummy Trip की निजता नीति",
-  "updated": "अंतिम अपडेट: 2 दिसंबर 2026",
+  "updated": "पिछला अपडेट: 14 दिसंबर 2026",
   "s": [
    [
     "हम कौन हैं",
@@ -1006,7 +1237,7 @@ export const PRIVACY = {
     "मुख्य बातें",
     [
      "• कोई खाता या पंजीकरण नहीं। Deepfort Games के पास गेम के लिए कोई सर्वर नहीं है और जब तक आप हमें न लिखें, हमें कोई निजी डेटा नहीं मिलता।",
-     "• आपकी प्रगति आपके फ़ोन पर ही रहती है।",
+     "• आपकी प्रगति आपके फ़ोन पर रहती है। अगर आप Google Play Games (Android) या Game Center (iPhone) में साइन इन करते हैं, तो आपके खाते में एक कॉपी रखी जाती है ताकि आप दूसरे डिवाइस पर अपना गेम जारी रख सकें।",
      "• गेम Google AdMob के विज्ञापनों की वजह से मुफ़्त है, जो कुछ डेटा इकट्ठा करता है (नीचे देखें)। यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड में Google पहली बार खोलने पर आपकी पसंद पूछता है।",
      "• खरीदारी Google Play या App Store से होती है: हम आपकी भुगतान जानकारी कभी नहीं देखते।"
     ]
@@ -1016,6 +1247,13 @@ export const PRIVACY = {
     [
      "गेम आपके डिवाइस पर आपकी प्रगति (सिक्के, सुनहरी टोपियाँ, सितारे, अपग्रेड, आपका चुना हुआ रेस्तरां का नाम), सेटिंग्स (भाषा, आवाज़, संगीत), विज्ञापन से जुड़ी आपकी पसंद और पहले से दी जा चुकी खरीदारियों की सूची सहेजता है। यह डेटा हमें नहीं भेजा जाता।",
      "गेम अनइंस्टॉल करने या उसका डेटा मिटाने पर यह मिट जाता है; आप सेटिंग्स > मेरी प्रगति मिटाएँ से सब कुछ शुरू से भी कर सकते हैं। अगर आपके Google खाते में Android बैकअप चालू है, तो Android नए फ़ोन पर वापस लाने के लिए यह डेटा Google के पास सहेज सकता है; यह बैकअप Google संभालता है, हम नहीं। रेस्तरां का नाम आपके फ़ोन पर ही रहता है: इसमें अपना असली नाम न लिखें।"
+    ]
+   ],
+   [
+    "ऑनलाइन सेव (Google Play Games और Game Center)",
+    [
+     "अगर आपने Google Play Games (Android) या Game Center (iPhone) में साइन इन किया है, तो गेम आपकी प्रगति की एक कॉपी (वही डेटा जो आपके फ़ोन पर है, ऊपर देखें) आपके खाते में सेव करता है: Google पर, Google Play Games के सेव किए गए गेम में; Apple पर, आपके iCloud में। इसका इस्तेमाल सिर्फ़ दूसरे डिवाइस पर गेम जारी रखने के लिए होता है। Deepfort Games की आपके खाते तक कोई पहुँच नहीं है: गेम सिर्फ़ आपकी प्लेयर ID और उपनाम पढ़ता है, जो सेटिंग्स > ऑनलाइन सेव में दिखते हैं।",
+     "ये सेवाएँ Google और Apple अपनी-अपनी निजता नीतियों के अनुसार देते हैं। आप Google Play Games ऐप में या अपने iPhone की iCloud सेटिंग में साइन आउट कर सकते हैं या गेम का डेटा मिटा सकते हैं।"
     ]
    ],
    [
@@ -1042,6 +1280,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "रिमाइंडर और रिव्यू",
+    [
+     "अगर आप स्वीकार करते हैं, तो गेम आपके फ़ोन पर रिमाइंडर तय करता है: जब आपका आज का तोहफ़ा तैयार हो, और अगर आप 3 या 7 दिन से वापस नहीं आए (दिन में ज़्यादा से ज़्यादा एक सूचना)। इन्हें फ़ोन खुद बनाता है: इसके लिए कोई डेटा नहीं भेजा जाता। आप इन्हें सेटिंग्स > रिमाइंडर में या फ़ोन की सेटिंग में बंद कर सकते हैं।",
+     "कुछ लेवल के बाद, गेम सिर्फ़ एक बार Google Play या App Store की आधिकारिक विंडो दिखा सकता है ताकि आप गेम को रेटिंग दे सकें। आपकी रेटिंग और रिव्यू Google या Apple संभालते हैं।"
+    ]
+   ],
+   [
+    "इंटरनेट कनेक्शन",
+    [
+     "गेम को इंटरनेट चाहिए (विज्ञापन, खरीदारी, ऑनलाइन सेव)। यह जाँचने के लिए कि आप कनेक्ट हैं, गेम समय-समय पर Google के एक टेस्ट पते (www.gstatic.com) से और ज़रूरत हो तो हमारी साइट deepfortgames.com से संपर्क करता है, और उससे ज़्यादा कुछ नहीं भेजता जो हर कनेक्शन भेजता है (IP पता, डिवाइस की तकनीकी जानकारी)।"
+    ]
+   ],
+   [
     "अगर आप हमें लिखते हैं",
     [
      "अगर आप हमसे संपर्क करते हैं (https://deepfortgames.com/support/ पर “मदद और संपर्क” फ़ॉर्म या ईमेल), तो हमें आपका ईमेल पता, आपका संदेश और, अगर आप गेम से आए हैं, गेम का नाम, उसका वर्ज़न, आपके फ़ोन का प्रकार (Android या iPhone) और गेम द्वारा बनाई गई एक रैंडम तकनीकी ID मिलती है, जिससे आपकी पहचान नहीं होती। फ़ॉर्म Web3Forms (https://web3forms.com) सेवा से भेजा जाता है, जो संदेश हमें ईमेल से आगे भेजती है। हम यह जानकारी सिर्फ़ जवाब देने के लिए इस्तेमाल करते हैं (आधार: आपके अनुरोध को संभालने में हमारा वैध हित) और आख़िरी बातचीत के बाद ज़्यादा से ज़्यादा 3 साल रखते हैं।"
@@ -1050,7 +1301,7 @@ export const PRIVACY = {
    [
     "हम क्या नहीं करते",
     [
-     "• कोई खाता नहीं, कोई मैसेजिंग नहीं, कोई सटीक लोकेशन (GPS) नहीं।",
+     "• हमारे यहाँ कोई खाता बनाने की ज़रूरत नहीं, कोई मैसेजिंग नहीं, कोई सटीक लोकेशन (GPS) नहीं।",
      "• आपके संपर्कों, फ़ोटो, फ़ाइलों, माइक्रोफ़ोन या कैमरे तक कोई पहुँच नहीं।",
      "• हमारा अपना कोई एनालिटिक्स टूल नहीं, डेटा की कोई बिक्री नहीं।"
     ]
@@ -1064,7 +1315,8 @@ export const PRIVACY = {
    [
     "कानूनी आधार, अवधि और ट्रांसफ़र",
     [
-     "पर्सनलाइज़्ड विज्ञापन और डिवाइस की जानकारी तक पहुँच आपकी सहमति पर आधारित है, जिसे आप कभी भी वापस ले सकते हैं। खरीदारी देना और वापस लाना ज़रूरी है ताकि आपको वह मिले जो आपने खरीदा। आपके फ़ोन का डेटा तब तक रहता है जब तक गेम इंस्टॉल है। Google द्वारा इकट्ठा किया गया डेटा Google के नियमों के अनुसार रखा जाता है और यूरोपीय कानून की सुरक्षा शर्तों के साथ यूरोपीय संघ के बाहर प्रोसेस हो सकता है।"
+     "पर्सनलाइज़्ड विज्ञापन और डिवाइस की जानकारी तक पहुँच आपकी सहमति पर आधारित है, जिसे आप कभी भी वापस ले सकते हैं। खरीदारी देना और वापस लाना ज़रूरी है ताकि आपको वह मिले जो आपने खरीदा। आपके फ़ोन का डेटा तब तक रहता है जब तक गेम इंस्टॉल है। Google द्वारा इकट्ठा किया गया डेटा Google के नियमों के अनुसार रखा जाता है और यूरोपीय कानून की सुरक्षा शर्तों के साथ यूरोपीय संघ के बाहर प्रोसेस हो सकता है।",
+     "ऑनलाइन सेव और रिमाइंडर तभी काम करते हैं जब आप उन्हें चालू करते हैं (Google Play Games या Game Center में साइन इन, सूचनाओं की अनुमति); आप इन्हें कभी भी बंद कर सकते हैं।"
     ]
    ],
    [
@@ -1084,7 +1336,7 @@ export const PRIVACY = {
  "id": {
   "name": "Bahasa Indonesia",
   "title": "Kebijakan Privasi Yummy Trip",
-  "updated": "Terakhir diperbarui: 2 Desember 2026",
+  "updated": "Terakhir diperbarui: 14 Desember 2026",
   "s": [
    [
     "Siapa kami",
@@ -1096,7 +1348,7 @@ export const PRIVACY = {
     "Intinya",
     [
      "• Tanpa akun, tanpa pendaftaran. Deepfort Games tidak punya server untuk game ini dan tidak menerima data pribadi apa pun, kecuali jika kamu menulis kepada kami.",
-     "• Progresmu tetap di ponselmu.",
+     "• Progresmu tetap ada di ponselmu. Jika kamu masuk ke Google Play Game (Android) atau Game Center (iPhone), salinannya disimpan di akunmu agar kamu bisa melanjutkan permainan di perangkat lain.",
      "• Game ini gratis berkat iklan dari Google AdMob, yang mengumpulkan sebagian data (lihat di bawah). Di Wilayah Ekonomi Eropa, Inggris, dan Swiss, Google menanyakan pilihanmu saat pertama kali bermain.",
      "• Pembelian dilakukan lewat Google Play atau App Store: kami tidak pernah melihat data pembayaranmu."
     ]
@@ -1106,6 +1358,13 @@ export const PRIVACY = {
     [
      "Game menyimpan di perangkatmu progresmu (koin, topi emas, bintang, peningkatan, nama restoran yang kamu pilih), pengaturanmu (bahasa, suara, musik), pilihan iklanmu, dan daftar pembelian yang sudah diberikan. Data ini tidak dikirim ke kami.",
      "Data ini terhapus jika kamu mencopot game atau menghapus datanya; kamu juga bisa mengulang semuanya di Pengaturan > Hapus progresku. Jika cadangan Android di akun Google-mu aktif, Android dapat mencadangkan data ini di Google untuk dipulihkan di ponsel baru; cadangan itu dikelola Google, bukan kami. Nama restoran tetap di ponselmu: sebaiknya jangan pakai nama aslimu."
+    ]
+   ],
+   [
+    "Simpan online (Google Play Game dan Game Center)",
+    [
+     "Jika kamu masuk ke Google Play Game (Android) atau Game Center (iPhone), game menyimpan salinan progresmu (data yang sama seperti di ponselmu, lihat di atas) di akunmu: di Google, dalam game tersimpan Google Play Game; di Apple, dalam iCloud-mu. Salinan ini hanya dipakai untuk melanjutkan permainan di perangkat lain. Deepfort Games tidak punya akses ke akunmu: game hanya membaca ID pemain dan nama panggilanmu, yang ditampilkan di Pengaturan > Simpan online.",
+     "Layanan ini disediakan oleh Google dan Apple sesuai kebijakan privasi masing-masing. Kamu bisa keluar dari akun, atau menghapus data game, di aplikasi Google Play Game atau di pengaturan iCloud iPhone-mu."
     ]
    ],
    [
@@ -1132,6 +1391,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "Pengingat dan ulasan",
+    [
+     "Jika kamu setuju, game menjadwalkan pengingat di ponselmu: saat hadiah harianmu siap, dan jika kamu tidak kembali selama 3 atau 7 hari (paling banyak satu notifikasi per hari). Pengingat dibuat oleh ponsel itu sendiri: tidak ada data yang dikirim untuk itu. Kamu bisa mematikannya di Pengaturan > Pengingat atau di pengaturan ponsel.",
+     "Setelah beberapa level, game bisa menampilkan satu kali jendela resmi Google Play atau App Store untuk menilai game. Penilaian dan ulasanmu dikelola oleh Google atau Apple."
+    ]
+   ],
+   [
+    "Koneksi internet",
+    [
+     "Game ini butuh internet (iklan, pembelian, simpan online). Untuk memeriksa apakah kamu terhubung, game sesekali menghubungi alamat uji Google (www.gstatic.com) dan, bila perlu, situs kami deepfortgames.com, tanpa mengirim apa pun selain yang dikirim oleh setiap koneksi (alamat IP, informasi teknis perangkat)."
+    ]
+   ],
+   [
     "Jika kamu menulis kepada kami",
     [
      "Jika kamu menghubungi kami (formulir “Bantuan dan kontak” di https://deepfortgames.com/support/ atau email), kami menerima alamat emailmu, pesanmu, dan, jika kamu datang dari game, nama game, versinya, jenis ponselmu (Android atau iPhone) serta ID teknis acak yang dibuat game dan tidak mengidentifikasimu. Formulir dikirim melalui layanan Web3Forms (https://web3forms.com), yang meneruskan pesan kepada kami lewat email. Kami memakai informasi ini hanya untuk membalasmu (dasar: kepentingan sah kami menangani permintaanmu) dan menyimpannya paling lama 3 tahun setelah komunikasi terakhir."
@@ -1140,7 +1412,7 @@ export const PRIVACY = {
    [
     "Yang tidak kami lakukan",
     [
-     "• Tanpa akun, tanpa pesan, tanpa lokasi akurat (GPS).",
+     "• Tidak perlu membuat akun di tempat kami, tanpa pesan, tanpa lokasi akurat (GPS).",
      "• Tanpa akses ke kontak, foto, file, mikrofon, atau kamera.",
      "• Tanpa alat statistik milik kami sendiri, tanpa penjualan data."
     ]
@@ -1154,7 +1426,8 @@ export const PRIVACY = {
    [
     "Dasar hukum, penyimpanan, dan transfer",
     [
-     "Iklan yang dipersonalisasi dan akses ke informasi perangkat didasarkan pada persetujuanmu, yang bisa kamu tarik kapan saja. Memberikan dan memulihkan pembelian diperlukan untuk menyediakan apa yang kamu beli. Data di ponselmu disimpan selama game terpasang. Data yang dikumpulkan Google disimpan, dan dapat diproses di luar Uni Eropa, sesuai aturan Google dan dengan perlindungan yang diwajibkan hukum Eropa."
+     "Iklan yang dipersonalisasi dan akses ke informasi perangkat didasarkan pada persetujuanmu, yang bisa kamu tarik kapan saja. Memberikan dan memulihkan pembelian diperlukan untuk menyediakan apa yang kamu beli. Data di ponselmu disimpan selama game terpasang. Data yang dikumpulkan Google disimpan, dan dapat diproses di luar Uni Eropa, sesuai aturan Google dan dengan perlindungan yang diwajibkan hukum Eropa.",
+     "Simpan online dan pengingat hanya berfungsi jika kamu mengaktifkannya (masuk ke Google Play Game atau Game Center, mengizinkan notifikasi); kamu bisa menghentikannya kapan saja."
     ]
    ],
    [
@@ -1174,7 +1447,7 @@ export const PRIVACY = {
  "ja": {
   "name": "日本語",
   "title": "Yummy Trip プライバシーポリシー",
-  "updated": "最終更新日：2026年12月2日",
+  "updated": "最終更新日：2026年12月14日",
   "s": [
    [
     "運営者",
@@ -1186,7 +1459,7 @@ export const PRIVACY = {
     "ポイント",
     [
      "・アカウント登録は不要です。Deepfort Games はゲーム用のサーバーを持たず、お問い合わせをいただいた場合を除き、個人データを一切受け取りません。",
-     "・進行状況はお使いのスマートフォンにのみ保存されます。",
+     "• 進行状況はスマートフォンに保存されます。Google Play ゲーム（Android）または Game Center（iPhone）にサインインすると、別の端末で続きを遊べるようにアカウントにコピーが保存されます。",
      "・本ゲームは Google AdMob の広告により無料で提供されており、AdMob は一部のデータを収集します（下記参照）。欧州経済領域、英国、スイスでは、初回起動時に Google が選択を確認します。",
      "・購入は Google Play または App Store を通じて行われ、当社がお支払い情報を見ることはありません。"
     ]
@@ -1196,6 +1469,13 @@ export const PRIVACY = {
     [
      "ゲームは端末内に、進行状況（コイン、金のコック帽、星、アップグレード、選んだお店の名前）、設定（言語、効果音、音楽）、広告に関する選択、付与済みの購入の一覧を保存します。これらのデータが当社に送信されることはありません。",
      "ゲームをアンインストールするか、アプリのデータを消去すると削除されます。「設定」>「進行状況を消去」ですべてをリセットすることもできます。Google アカウントで Android のバックアップが有効な場合、新しいスマートフォンで復元できるよう Android がこれらのデータを Google に保存することがあります。このバックアップは当社ではなく Google が管理します。お店の名前は端末内に残るため、本名の使用は避けてください。"
+    ]
+   ],
+   [
+    "オンラインセーブ（Google Play ゲームと Game Center）",
+    [
+     "Google Play ゲーム（Android）または Game Center（iPhone）にサインインしている場合、ゲームは進行状況のコピー（スマートフォン上と同じデータ、上記参照）をアカウントに保存します。Google では Google Play ゲームのセーブデータに、Apple では iCloud に保存されます。これは別の端末で続きを遊ぶためだけに使われます。Deepfort Games はあなたのアカウントにアクセスできません。ゲームが読み取るのは、設定＞オンラインセーブに表示されるプレイヤー ID とニックネームだけです。",
+     "これらのサービスは、Google と Apple がそれぞれのプライバシーポリシーに基づいて提供しています。サインアウトやゲームデータの削除は、Google Play ゲームアプリまたは iPhone の iCloud 設定から行えます。"
     ]
    ],
    [
@@ -1222,6 +1502,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "お知らせとレビュー",
+    [
+     "同意した場合、ゲームはスマートフォンにお知らせを予約します。今日のプレゼントが届いたとき、そして3日または7日戻ってこなかったときです（通知は1日1回まで）。お知らせはスマートフォン自体が作成するため、データは一切送信されません。設定＞お知らせ、またはスマートフォンの設定でオフにできます。",
+     "いくつかのレベルをクリアすると、ゲームを評価するための Google Play または App Store の公式ウィンドウが一度だけ表示されることがあります。評価とレビューは Google または Apple が管理します。"
+    ]
+   ],
+   [
+    "インターネット接続",
+    [
+     "このゲームにはインターネットが必要です（広告、購入、オンラインセーブ）。接続を確認するため、ときどき Google のテスト用アドレス（www.gstatic.com）と、必要に応じて当社サイト deepfortgames.com に接続します。どの接続でも送られる情報（IP アドレス、端末の技術情報）以外は何も送信しません。"
+    ]
+   ],
+   [
     "お問い合わせいただいた場合",
     [
      "お問い合わせ（https://deepfortgames.com/support/ の「ヘルプとお問い合わせ」フォームまたはメール）をいただいた場合、メールアドレス、メッセージ、そしてゲームから開いた場合はゲーム名、バージョン、端末の種類（Android または iPhone）、ゲームが作成するランダムな技術 ID（個人を特定しません）を受け取ります。フォームは Web3Forms (https://web3forms.com) のサービスを通じて送信され、メッセージはメールで当社に転送されます。これらの情報は返信のためにのみ使用し（根拠：お問い合わせに対応する当社の正当な利益）、最後のやり取りから最長3年間保管します。"
@@ -1230,7 +1523,7 @@ export const PRIVACY = {
    [
     "当社が行わないこと",
     [
-     "・アカウント、メッセージ機能、正確な位置情報（GPS）の利用はありません。",
+     "• 当社でのアカウント作成は不要、メッセージ機能なし、正確な位置情報（GPS）なし。",
      "・連絡先、写真、ファイル、マイク、カメラにはアクセスしません。",
      "・独自の分析ツールは使わず、データの販売も行いません。"
     ]
@@ -1244,7 +1537,8 @@ export const PRIVACY = {
    [
     "法的根拠・保存期間・移転",
     [
-     "パーソナライズ広告と端末情報へのアクセスは、いつでも撤回できるご本人の同意に基づきます。購入の付与と復元は、購入いただいたものを提供するために必要です。端末内のデータはゲームがインストールされている間保存されます。Google が収集したデータは Google の規約に従って保存され、欧州の法律が定める保護措置のもとで欧州連合外で処理されることがあります。"
+     "パーソナライズ広告と端末情報へのアクセスは、いつでも撤回できるご本人の同意に基づきます。購入の付与と復元は、購入いただいたものを提供するために必要です。端末内のデータはゲームがインストールされている間保存されます。Google が収集したデータは Google の規約に従って保存され、欧州の法律が定める保護措置のもとで欧州連合外で処理されることがあります。",
+     "オンラインセーブとお知らせは、あなたがオンにした場合にのみ機能します（Google Play ゲームまたは Game Center へのサインイン、通知の許可）。いつでも停止できます。"
     ]
    ],
    [
@@ -1264,7 +1558,7 @@ export const PRIVACY = {
  "ko": {
   "name": "한국어",
   "title": "Yummy Trip 개인정보처리방침",
-  "updated": "최종 업데이트: 2026년 12월 2일",
+  "updated": "최종 업데이트: 2026년 12월 14일",
   "s": [
    [
     "운영자",
@@ -1276,7 +1570,7 @@ export const PRIVACY = {
     "요약",
     [
      "• 계정도 가입도 필요 없습니다. Deepfort Games는 게임용 서버가 없으며 문의하지 않는 한 어떤 개인정보도 받지 않습니다.",
-     "• 진행 상황은 사용자의 휴대전화에만 저장됩니다.",
+     "• 진행 상황은 휴대폰에 저장돼요. Google Play 게임즈(Android) 또는 Game Center(iPhone)에 로그인하면, 다른 기기에서 이어서 할 수 있도록 계정에 사본이 보관돼요.",
      "• 이 게임은 Google AdMob 광고 덕분에 무료이며, AdMob은 일부 데이터를 수집합니다(아래 참조). 유럽경제지역, 영국, 스위스에서는 처음 실행할 때 Google이 선택을 묻습니다.",
      "• 구매는 Google Play 또는 App Store를 통해 이루어지며, 당사는 결제 정보를 절대 볼 수 없습니다."
     ]
@@ -1286,6 +1580,13 @@ export const PRIVACY = {
     [
      "게임은 기기에 진행 상황(코인, 황금 모자, 별, 업그레이드, 직접 정한 가게 이름), 설정(언어, 효과음, 음악), 광고 관련 선택, 이미 지급된 구매 목록을 저장합니다. 이 데이터는 당사로 전송되지 않습니다.",
      "게임을 삭제하거나 앱 데이터를 지우면 삭제되며, 설정 > 진행 상황 지우기에서 모두 초기화할 수도 있습니다. Google 계정에서 Android 백업이 켜져 있으면 새 휴대전화에서 복원할 수 있도록 Android가 이 데이터를 Google에 백업할 수 있습니다. 이 백업은 당사가 아닌 Google이 관리합니다. 가게 이름은 휴대전화에만 남으니 실명은 쓰지 않는 것이 좋습니다."
+    ]
+   ],
+   [
+    "온라인 저장(Google Play 게임즈와 Game Center)",
+    [
+     "Google Play 게임즈(Android) 또는 Game Center(iPhone)에 로그인되어 있으면, 게임은 진행 상황의 사본(휴대폰에 있는 것과 같은 데이터, 위 참고)을 계정에 저장해요. Google에서는 Google Play 게임즈의 저장된 게임에, Apple에서는 iCloud에 저장돼요. 이 사본은 다른 기기에서 게임을 이어서 하는 용도로만 쓰여요. Deepfort Games는 계정에 접근할 수 없어요. 게임은 설정 > 온라인 저장에 표시되는 플레이어 ID와 닉네임만 읽어요.",
+     "이 서비스는 Google과 Apple이 각자의 개인정보처리방침에 따라 제공해요. Google Play 게임즈 앱이나 iPhone의 iCloud 설정에서 로그아웃하거나 게임 데이터를 삭제할 수 있어요."
     ]
    ],
    [
@@ -1312,6 +1613,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "알림과 리뷰",
+    [
+     "동의하면 게임이 휴대폰에 알림을 예약해요. 오늘의 선물이 준비됐을 때, 그리고 3일 또는 7일 동안 돌아오지 않았을 때예요(알림은 하루에 한 번까지). 알림은 휴대폰이 직접 만들기 때문에 이를 위해 어떤 데이터도 전송되지 않아요. 설정 > 알림 또는 휴대폰 설정에서 끌 수 있어요.",
+     "몇 레벨을 마치면 게임 평가를 위한 Google Play 또는 App Store의 공식 창이 한 번만 표시될 수 있어요. 평점과 리뷰는 Google 또는 Apple이 관리해요."
+    ]
+   ],
+   [
+    "인터넷 연결",
+    [
+     "이 게임은 인터넷이 필요해요(광고, 구매, 온라인 저장). 연결 여부를 확인하기 위해 가끔 Google의 테스트 주소(www.gstatic.com)와 필요하면 저희 사이트 deepfortgames.com에 접속하며, 모든 연결이 전송하는 정보(IP 주소, 기기의 기술 정보) 외에는 아무것도 보내지 않아요."
+    ]
+   ],
+   [
     "문의하는 경우",
     [
      "문의하시면(https://deepfortgames.com/support/ 의 “도움말 및 문의” 양식 또는 이메일) 이메일 주소와 메시지, 그리고 게임에서 들어온 경우 게임 이름, 버전, 휴대폰 종류(Android 또는 iPhone), 게임이 만든 무작위 기술 ID(개인을 식별하지 않음)를 받습니다. 양식은 Web3Forms (https://web3forms.com) 서비스를 통해 전달되며, 이 서비스가 메시지를 이메일로 당사에 전달합니다. 이 정보는 답변에만 사용하며(근거: 문의 처리에 관한 당사의 정당한 이익), 마지막 연락 후 최대 3년간 보관합니다."
@@ -1320,7 +1634,7 @@ export const PRIVACY = {
    [
     "당사가 하지 않는 일",
     [
-     "• 계정, 메시지 기능, 정확한 위치(GPS) 사용이 없습니다.",
+     "• 저희 쪽에 계정을 만들 필요 없음, 메시지 기능 없음, 정확한 위치(GPS) 없음.",
      "• 연락처, 사진, 파일, 마이크, 카메라에 접근하지 않습니다.",
      "• 자체 분석 도구가 없으며 데이터를 판매하지 않습니다."
     ]
@@ -1334,7 +1648,8 @@ export const PRIVACY = {
    [
     "법적 근거, 보관 기간, 국외 이전",
     [
-     "맞춤형 광고와 기기 정보 접근은 언제든 철회할 수 있는 사용자의 동의에 근거합니다. 구매 지급과 복원은 구매한 것을 제공하기 위해 필요합니다. 휴대전화의 데이터는 게임이 설치되어 있는 동안 보관됩니다. Google이 수집한 데이터는 Google의 정책에 따라 보관되며, 유럽 법률이 정한 보호 조치 아래 유럽연합 밖에서 처리될 수 있습니다."
+     "맞춤형 광고와 기기 정보 접근은 언제든 철회할 수 있는 사용자의 동의에 근거합니다. 구매 지급과 복원은 구매한 것을 제공하기 위해 필요합니다. 휴대전화의 데이터는 게임이 설치되어 있는 동안 보관됩니다. Google이 수집한 데이터는 Google의 정책에 따라 보관되며, 유럽 법률이 정한 보호 조치 아래 유럽연합 밖에서 처리될 수 있습니다.",
+     "온라인 저장과 알림은 직접 켠 경우에만 작동해요(Google Play 게임즈 또는 Game Center 로그인, 알림 허용). 언제든지 중지할 수 있어요."
     ]
    ],
    [
@@ -1354,7 +1669,7 @@ export const PRIVACY = {
  "zh": {
   "name": "中文（简体）",
   "title": "Yummy Trip 隐私政策",
-  "updated": "最后更新：2026年12月2日",
+  "updated": "最后更新：2026年12月14日",
   "s": [
    [
     "我们是谁",
@@ -1366,7 +1681,7 @@ export const PRIVACY = {
     "要点",
     [
      "• 无需账号，无需注册。Deepfort Games 没有为游戏设立服务器，除非你联系我们，否则不接收任何个人数据。",
-     "• 你的游戏进度只保存在你的手机上。",
+     "• 你的进度保存在手机上。如果你登录 Google Play 游戏（Android）或 Game Center（iPhone），你的账号中会保留一份副本，方便你在其他设备上继续游戏。",
      "• 游戏依靠 Google AdMob 广告免费提供，AdMob 会收集部分数据（见下文）。在欧洲经济区、英国和瑞士，Google 会在首次启动时询问你的选择。",
      "• 购买通过 Google Play 或 App Store 完成：我们永远看不到你的付款信息。"
     ]
@@ -1376,6 +1691,13 @@ export const PRIVACY = {
     [
      "游戏会在你的设备上保存：游戏进度（金币、金厨帽、星星、升级、你取的餐厅名称）、设置（语言、音效、音乐）、你的广告选择，以及已发放的购买记录。这些数据不会发送给我们。",
      "卸载游戏或清除其数据后，这些数据即被删除；你也可以在“设置 > 清除我的进度”中全部重置。如果你的 Google 账号开启了 Android 备份，Android 可能会把这些数据备份到 Google，以便在新手机上恢复；该备份由 Google 管理，而不是我们。餐厅名称只保存在你的手机上：请不要使用你的真实姓名。"
+    ]
+   ],
+   [
+    "在线存档（Google Play 游戏和 Game Center）",
+    [
+     "如果你已登录 Google Play 游戏（Android）或 Game Center（iPhone），游戏会把你的进度副本（与手机上的数据相同，见上文）保存到你的账号中：在 Google，保存在 Google Play 游戏的已保存游戏中；在 Apple，保存在你的 iCloud 中。它只用于在其他设备上继续游戏。Deepfort Games 无法访问你的账号：游戏只读取你的玩家 ID 和昵称，它们显示在“设置 > 在线存档”中。",
+     "这些服务由 Google 和 Apple 按照各自的隐私政策提供。你可以在 Google Play 游戏应用中或 iPhone 的 iCloud 设置中退出登录或删除游戏数据。"
     ]
    ],
    [
@@ -1402,6 +1724,19 @@ export const PRIVACY = {
     ]
    ],
    [
+    "提醒和评价",
+    [
+     "如果你同意，游戏会在手机上安排提醒：每日礼物准备好时，以及你 3 天或 7 天没有回来时（每天最多一条通知）。提醒由手机自己生成，不会为此发送任何数据。你可以在“设置 > 提醒”或手机设置中关闭它们。",
+     "完成几关后，游戏可能会显示一次 Google Play 或 App Store 的官方评分窗口。你的评分和评价由 Google 或 Apple 管理。"
+    ]
+   ],
+   [
+    "网络连接",
+    [
+     "游戏需要联网（广告、购买、在线存档）。为了确认你已联网，游戏会不时访问 Google 的测试地址（www.gstatic.com），必要时访问我们的网站 deepfortgames.com，除任何连接都会传输的信息（IP 地址、设备技术信息）外不发送其他内容。"
+    ]
+   ],
+   [
     "如果你联系我们",
     [
      "如果你联系我们（通过 https://deepfortgames.com/support/ 的“帮助与联系”表单或电子邮件），我们会收到你的邮箱地址、你的留言；如果你从游戏中打开，还会收到游戏名称、版本、手机类型（Android 或 iPhone）以及由游戏生成、无法识别你身份的随机技术 ID。表单通过 Web3Forms (https://web3forms.com) 服务发送，该服务会将留言通过电子邮件转发给我们。我们仅用这些信息回复你（依据：处理你的请求的正当利益），并在最后一次沟通后最多保存 3 年。"
@@ -1410,7 +1745,7 @@ export const PRIVACY = {
    [
     "我们不做的事",
     [
-     "• 没有账号，没有消息功能，不使用精确位置（GPS）。",
+     "• 无需在我们这里注册账号，没有消息功能，没有精确位置（GPS）。",
      "• 不访问你的通讯录、照片、文件、麦克风或摄像头。",
      "• 没有我们自己的统计工具，不出售任何数据。"
     ]
@@ -1424,7 +1759,8 @@ export const PRIVACY = {
    [
     "法律依据、保存期限与跨境传输",
     [
-     "个性化广告和访问设备信息基于你的同意，你可以随时撤回。发放和恢复购买是向你提供所购内容所必需的。手机上的数据在游戏安装期间一直保存。Google 收集的数据按 Google 的规则保存，并可能在欧洲法律规定的保障措施下于欧盟境外处理。"
+     "个性化广告和访问设备信息基于你的同意，你可以随时撤回。发放和恢复购买是向你提供所购内容所必需的。手机上的数据在游戏安装期间一直保存。Google 收集的数据按 Google 的规则保存，并可能在欧洲法律规定的保障措施下于欧盟境外处理。",
+     "在线存档和提醒只有在你开启后才会工作（登录 Google Play 游戏或 Game Center、允许通知）；你可以随时停止。"
     ]
    ],
    [
