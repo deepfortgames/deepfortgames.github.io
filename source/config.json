@@ -13,6 +13,6 @@
   "_web3forms": "Clé d'accès Web3Forms du formulaire de /support/ (gratuite, demandée sur web3forms.com avec l'adresse contact@). Vide : le bouton Envoyer ouvre l'appli mail du joueur, vers l'adresse ci-dessus.",
   "telephone": "[TÉLÉPHONE DE LA SOCIÉTÉ À COMPLÉTER]",
   "directeur_publication": "Aurélien Poquerusse, président",
-  "admob_publisher_id": "",
+  "admob_publisher_id": "pub-3215569780145386",
   "play_url": ""
 }
