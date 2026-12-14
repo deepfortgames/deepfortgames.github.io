@@ -1,3 +1,2 @@
-# app-ads.txt de Deepfort Games : à compléter quand le compte AdMob existera.
-# Ligne à mettre (copiée depuis AdMob > Applis > app-ads.txt) :
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# app-ads.txt de Deepfort Games (compte AdMob pub-3215569780145386)
+google.com, pub-3215569780145386, DIRECT, f08c47fec0942fa0
