@@ -19,6 +19,9 @@ import { fileURLToPath } from 'node:url';
 import { PRIVACY as YT_PRIVACY } from './textes/yummy-trip-confidentialite.mjs';
 import { SUPPORT as YT_FAQ } from './textes/yummy-trip-faq.mjs';
 import { TC_PRIVACY, TC_FAQ, SC_PRIVACY, SC_FAQ, MANQUANTES } from './textes/langues/index.mjs';
+import { PRIVACY as SK_PRIVACY } from './textes/sekaiden-confidentialite.mjs';
+import { CONDITIONS as SK_CONDITIONS, GARANTIE, MEDIATEUR_ATTENTE } from './textes/sekaiden-conditions.mjs';
+import { FAQ as SK_FAQ } from './textes/sekaiden-faq.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
@@ -58,6 +61,10 @@ const GAMES = [
     genre: T('Histoire à choix', 'Choice-driven story'),
     line: T('À la rue, sans un sou : à toi de remonter jusqu’au sommet. Chaque choix compte.', 'Broke and on the street: climb your way back to the top. Every choice counts.'),
     faq: SC_FAQ, privacy: SC_PRIVACY },
+  { id: 'sekaiden', name: 'Sekaiden', statut: 'bientot', page: true, icon: '/assets/sk-icon.webp', cls: 'skc', cover: '/assets/sk-couverture.webp',
+    genre: T('Jeu de rôle · Pixel art', 'Role-playing game · Pixel art'),
+    line: T('Éveille ton aura, forme ton équipe et pars à l’aventure dans un monde en pixel art.', 'Awaken your aura, build your team and set off on an adventure in a pixel art world.'),
+    faq: SK_FAQ, privacy: SK_PRIVACY, conditions: SK_CONDITIONS },
 ];
 const RELEASED = GAMES.filter(g => g.statut === 'sorti');
 /* jeux présents dans « Aide et contact » : ceux qui ont une FAQ (sortis ou à venir) */
@@ -151,7 +158,7 @@ main{padding:0 0 40px}
 .hero p{max-width:580px;margin:18px auto 30px;font-size:clamp(17px,2vw,19px);color:#F1EAFF;font-weight:550;text-shadow:0 2px 14px rgba(20,8,40,.85)}
 .hero .btn.p{background:#0D141F;color:#fff;box-shadow:0 12px 30px -10px rgba(40,10,40,.6)}.hero .btn.s{background:#fff;color:#0D141F;box-shadow:none}
 .hero .row{justify-content:center}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:22px}
 .gc{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:var(--tx);transition:transform .18s,border-color .18s}
 a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .gc .cover{aspect-ratio:16/9;background:var(--s2);overflow:hidden}.gc .cover img{display:block;width:100%;height:100%;object-fit:cover}
@@ -310,12 +317,46 @@ a.gc:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45)}
 .scc .soonb{color:#1A1430;background:linear-gradient(#FFF6DC,#E6C97F 45%,#B8862E);border-color:#6A4A18;box-shadow:0 3px 0 #3A2208;font-family:'Barlow SC',var(--ff)}
 .gc .cover img{object-position:50% 70%}
 .gc .cover .soonb{z-index:1}.ytsoon{font-family:'YT Logo',var(--ff);color:#3A2414;background:linear-gradient(#FFE27A,#FFC531);border-color:#D99A12;box-shadow:0 3px 0 #B57A0A;text-transform:none;letter-spacing:0}
+/* page Sekaiden : DA du jeu (Cercle de pierre au crépuscule, bois, laiton, parchemin) */
+.skg body{position:relative;min-height:100vh;background:#1C1230;color:#F3E3C2}
+.kbg{position:absolute;top:58px;left:0;right:0;height:min(47vw,900px);z-index:-1;background:url(/assets/sk-fond.webp) 50% 0/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.skg .nav{background:linear-gradient(#4A2C18,#331D10);border-bottom:2px solid #C08A3E;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.skg .nav a.lk.on{color:#FFD98A}.skg .lang{background:rgba(0,0,0,.3)}.skg .lang a{color:#EBD3A4}.skg .lang a.on{background:linear-gradient(#FFE2A0,#D09A48);color:#2C180C}
+.skg .crumb{background:rgba(51,29,16,.92);border:1.5px solid #C08A3E;color:#FFE2A8}
+.skg .gh{display:block;margin-top:calc(min(47vw,900px) - 130px)}
+.wood{position:relative;border:2px solid #C08A3E;border-radius:14px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.13) 0 2px,transparent 2px 46px),linear-gradient(180deg,#5A361E,#3A2113);box-shadow:0 0 0 4px #24130A,0 24px 50px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,220,160,.25)}
+.wood::before,.wood::after{content:'';position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9B4,#B07A30 60%,#5A3812)}.wood::before{left:10px}.wood::after{right:10px}
+.skg .gh .txt{max-width:860px;margin:0 auto;padding:34px 44px 36px;text-align:center;border-radius:14px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.13) 0 2px,transparent 2px 46px),linear-gradient(180deg,#5A361E,#3A2113);box-shadow:0 0 0 4px #24130A,0 24px 50px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,220,160,.25)}
+.skg .gh .txt p{color:#F0DDB8;max-width:660px;margin-left:auto;margin-right:auto}
+.skg .gh .row{justify-content:center}
+.kser{font-family:'SC Serif',Georgia,serif;font-weight:600;letter-spacing:.01em}
+.ktag{display:inline-block;margin-bottom:12px;padding:6px 16px;border-radius:99px;font-size:17px;color:#0D2F33;background:linear-gradient(#B8FFF4,#45D3C8);border:1.5px solid #1A6A6C}
+.skg h1{margin:0;font-size:clamp(34px,5.4vw,56px);line-height:1.05;color:#FFE2A0;text-shadow:0 3px 0 #24130A}
+.kvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skg .stat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px 18px;background:linear-gradient(180deg,#FBEFD0,#EBD5A6);border:2px solid #9A6A30;border-radius:12px;box-shadow:0 0 0 3px #24130A,0 14px 30px -16px rgba(0,0,0,.7)}
+.skg .stat .pic{display:grid;place-items:center;width:58px;height:58px;border-radius:12px;background:linear-gradient(#5A361E,#3A2113);border:1.5px solid #C08A3E}
+.skg .stat img{width:40px;height:40px;image-rendering:pixelated}
+.skg .stat b{font:600 27px/1.1 'SC Serif',Georgia,serif;color:#4A2810;margin:0}
+.skg .stat span{color:#6B4526;font-size:14.5px}.skg .stat b span{font:inherit;color:inherit}
+.ksec{margin-top:40px;padding:32px 28px}
+.ksec h2{text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:6px;color:#FFE2A0}
+.ksec>p{color:#F0DDB8;max-width:700px;margin:0 auto 24px;text-align:center;font-size:17px}
+.kshots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kshots figure{margin:0}.kshots figure:first-child{grid-column:1/-1}
+.kshots img{display:block;width:100%;height:auto;border-radius:10px;border:2px solid #C08A3E;box-shadow:0 0 0 3px #24130A}
+.kshots figcaption{margin-top:10px;font-size:15px;color:#F6E2B8;text-align:center;font-weight:600}
+.kgo{display:inline-flex;align-items:center;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:20px;color:#2C180C;background:linear-gradient(#FFE9B4,#E0AE5A 50%,#B07A30);border:1.5px solid #5A3812;box-shadow:0 4px 0 #24130A;transition:transform .12s}
+.kgo:hover{transform:translateY(-2px)}
+.skg footer{background:#160D24;border-top:2px solid #8A5E28}
+.skc .soonb{color:#0D2F33;background:linear-gradient(#B8FFF4,#45D3C8);border-color:#1A6A6C;box-shadow:0 3px 0 #0D3A3C}
+@media (max-width:700px){.kbg{height:112vw;background-image:url(/assets/sk-fond-m.webp);background-position:50% 0}.skg .gh{margin-top:calc(112vw - 95px)}.skg .gh .txt{padding:30px 20px}.kshots{grid-template-columns:1fr}.ksec{padding:28px 14px}}
 /* pages de texte */
 .doc{max-width:860px;margin:28px auto 0;padding:40px 44px 44px}
 .doc h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
 .doc h2{font-size:clamp(19px,2.4vw,23px);margin:34px 0 10px;letter-spacing:-.02em}
 .doc p{margin:.55em 0;color:#D5DEEA}.doc p.b{margin:.3em 0 .3em .8em}
 [dir=rtl] .doc p.b{margin:.3em .8em .3em 0}
+.doc .garantie{border:1.5px solid var(--line);border-radius:12px;padding:8px 18px;margin:12px 0}
 .doc .upd{color:var(--mu);font-size:14px}
 .doc a{color:var(--amber);overflow-wrap:anywhere}
 @media (max-width:640px){.doc{padding:28px 20px 30px}}
@@ -411,7 +452,7 @@ const page = ({ title, desc, body, cls = 'flat', on = '', bilingual = true, extr
 ${bilingual ? LANG_JS : ''}${extraHead}
 </head>
 <body>
-${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : cls === 'scg' ? SCBG : SCENE}
+${cls === 'game' ? '<div class="ybg" aria-hidden="true"></div>' : cls === 'tcg' ? TCBG() : cls === 'scg' ? SCBG : cls === 'skg' ? '<div class="kbg" aria-hidden="true"></div>' : SCENE}
 <header class="nav"><div class="bar">
   <a class="brand" href="/studio/" title="Le studio"><img src="/assets/logo-deepfort.webp" alt="" width="46" height="36"><span>Deepfort Games</span></a>
   <a class="lk${on === 'accueil' ? ' on' : ''}" href="/">${bilingual ? T('Accueil', 'Home') : 'Accueil'}</a>
@@ -639,6 +680,44 @@ write('studio/index.html', page({
   }));
 }
 
+/* ---------- page Sekaiden (à venir) : DA du jeu (écran de chargement validé, bois et parchemin), vraies captures de la version 7. Ne jamais y raconter la suite de l'histoire. ---------- */
+{
+  const stat = (ic, fr, en, dfr, den) => `<div class="stat"><i class="pic"><img src="/assets/sk-ui_${ic}.webp" alt="" width="40" height="40"></i><b>${T(fr, en)}</b><span>${T(dfr, den)}</span></div>`;
+  const SHOTS = [['1_combat', 'Des combats au tour par tour, en un contre un', 'Turn-based fights, one on one'], ['2_dojo', 'Maître Anselme et son dojo', 'Master Anselme and his dojo'], ['3_equipiers', 'Qui partira avec toi ?', 'Who will come with you?'], ['4_foret', 'La forêt et son étang noir', 'The forest and its black pond'], ['5_gorges', 'Les Gorges Rouges', 'The Red Gorges']];
+  write('sekaiden/index.html', page({
+    title: 'Sekaiden · jeu de rôle en pixel art · Deepfort Games', desc: 'Sekaiden, un jeu de rôle mobile en pixel art de Deepfort Games, en fabrication : éveille ton aura, forme ton équipe, gagne tes duels.',
+    cls: 'skg', on: 'jeux',
+    body: `<main class="wrap">
+  <a class="crumb" href="/#jeux">‹ ${T('Tous les jeux', 'All games')}</a>
+  <section class="gh">
+    <div class="txt wood">
+      <span class="ktag kser">${T('En fabrication', 'In the works')}</span>
+      <h1 class="kser"><span class="kvh" translate="no">Sekaiden : </span>${T('Éveille ton aura.', 'Awaken your aura.')}</h1>
+      <p>${T('Dans ce monde, chacun cache une force en soi : son aura. Ce soir, dans la ville de la Croisée, c’est ton tour d’entrer dans le Cercle. Mais rien ne se passe comme prévu. Prends la route, gagne la confiance de combattants tous différents et forme ton équipe.', 'In this world, everyone hides a strength within: their aura. Tonight, in the town of la Croisée, it is your turn to enter the Circle. But nothing goes as planned. Take the road, earn the trust of fighters who are all different and build your team.')}</p>
+      ${stores()}
+    </div>
+  </section>
+  <div class="stats">
+    ${stat('histoire', 'Explore', 'Explore', 'une ville, une forêt, des gorges et leurs secrets', 'a town, a forest, gorges and their secrets')}
+    ${stat('equipe', 'Rassemble', 'Gather', 'une équipe de six, recrutée par la confiance', 'a team of six, won over by trust')}
+    ${stat('carnet', 'Douze Voies', 'Twelve Paths', 'feu, eau, lame, ombre… chacune a ses forces', 'fire, water, blade, shadow… each has its strengths')}
+    ${stat('eveil', 'L’Éveil', 'Awakening', 'quand l’aura déborde en plein duel', 'when an aura overflows mid-duel')}
+  </div>
+  <section class="ksec wood">
+    <h2 class="kser">${T('Dans le jeu', 'In the game')}</h2>
+    <p>${T('Un monde inventé, dessiné en pixel art et vu de haut. Tu te promènes librement, puis chaque duel se joue de près.', 'An invented world, drawn in pixel art and seen from above. You roam freely, then every duel plays out up close.')}</p>
+    <div class="kshots">${SHOTS.map(([f, fr, en]) => `<figure><img src="/assets/sk-jeu_${f}.webp" alt="${esc(fr)}" width="1688" height="780" loading="lazy"><figcaption>${T(fr, en)}</figcaption></figure>`).join('')}</div>
+    <span class="tnote">${T('Images de la version en cours de développement : le jeu peut encore changer.', 'Images from the build in progress (in French): the game may still change.')}</span>
+  </section>
+  <section class="ksec wood">
+    <h2 class="kser">${T('Bientôt sur mobile et tablette', 'Coming soon to phones and tablets')}</h2>
+    <p>${T('Sekaiden est prévu sur iPhone, iPad et Android. Jeu gratuit, avec publicités et achats facultatifs, dont des tirages au hasard. La date de sortie arrivera ici.', 'Sekaiden is planned for iPhone, iPad and Android. Free to play, with ads and optional purchases, including random draws. The release date will show up here.')}</p>
+    <div class="ybtns"><a class="kgo kser" href="/support/?jeu=sekaiden">${T('Aide et contact', 'Help and contact')}</a><a class="kgo kser" href="/sekaiden/confidentialite/">${T('Confidentialité', 'Privacy')}</a><a class="kgo kser" href="/sekaiden/conditions/">${T('Conditions', 'Terms')}</a></div>
+  </section>
+</main>`,
+  }));
+}
+
 /* ---------- politique de confidentialité de chaque jeu (16 langues) ---------- */
 const polJs = L => `<script>document.documentElement.classList.add('js');
 (function(){var L=${JSON.stringify(L)};function pick(){var h=(location.hash||'').slice(1),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();var c=L.indexOf(h)>=0?h:L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'fr';document.querySelectorAll('.policy section').forEach(function(s){s.classList.toggle('hide',s.id!==c)});document.querySelectorAll('.langs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});}
@@ -660,6 +739,25 @@ for (const g of WITH_PRIVACY) {
     body: `<main class="wrap"><div class="doc policy card">
   <nav class="langs" aria-label="Langue / Language">${GL.map(c => `<a href="#${c}" lang="${c}">${esc(g.privacy[c].name)}</a>`).join('')}</nav>
   ${pol}
+</div></main>`,
+  }));
+}
+
+/* ---------- conditions d'utilisation et de vente (jeux qui en ont : g.conditions, fr et en) ---------- */
+for (const g of GAMES.filter(x => x.conditions)) {
+  const GL = LANGS.filter(c => g.conditions[c]);
+  const par = (p, code) => p === '{{GARANTIE}}' ? `<div class="garantie">${GARANTIE.map(x => `<p>${esc(x)}</p>`).join('')}</div>`
+    : p === '{{MEDIATEUR}}' ? `<p>${filled(C.mediateur) ? linkify(esc(C.mediateur)) : esc(MEDIATEUR_ATTENTE[code])}</p>` : `<p>${linkify(fill(esc(p)))}</p>`;
+  write(`${g.id}/conditions/index.html`, page({
+    title: `${g.name} · Conditions d’utilisation et de vente / Terms`, desc: g.conditions.fr.desc,
+    bilingual: false, extraHead: polJs(GL),
+    body: `<main class="wrap"><div class="doc policy card">
+  <nav class="langs" aria-label="Langue / Language">${GL.map(c => `<a href="#${c}" lang="${c}">${esc(g.conditions[c].name)}</a>`).join('')}</nav>
+  ${GL.map(code => `<section id="${code}" lang="${code}">
+  <h1>${esc(g.conditions[code].title)}</h1>
+  <p class="upd">${esc(g.conditions[code].updated)}</p>
+  ${g.conditions[code].s.map(([h, ps]) => `<h2>${esc(h)}</h2>\n  ${ps.map(p => par(p, code)).join('\n  ')}`).join('\n  ')}
+</section>`).join('\n')}
 </div></main>`,
   }));
 }
