@@ -25,7 +25,7 @@ kbd{font:600 13px/1 var(--ff);padding:5px 7px;border-radius:7px;background:#3A2A
 /* sections */
 section{position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;padding:100px clamp(16px,5vw,80px) clamp(24px,5vh,56px)}
-#fort{height:230vh}#salle{height:210vh}[data-g]{height:220vh}
+#fort{height:230vh}#jeux{height:240vh}[data-g]{height:220vh}
 .hero{align-self:flex-end;max-width:800px}
 .hero h1{font-size:clamp(38px,5.6vw,78px);text-shadow:0 3px 26px rgba(20,10,40,.65)}
 .hero p{margin:18px 0 26px;max-width:560px;font-size:clamp(17px,1.4vw,20px);font-weight:520;text-shadow:0 1px 3px rgba(20,10,40,.7),0 1px 16px rgba(20,10,40,.95)}

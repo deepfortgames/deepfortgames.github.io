@@ -51,7 +51,15 @@ function frame(now) {
   if (p.i !== near) { near = p.i; for (const j of [p.i, p.i + 1]) if (SC[j]) W.need(j); if (p.i === 1) [2, 3, 4, 5].forEach(j => W.need(j)); }
 }
 let near = -1, seen = -1;
-const jump = i => { const s = secs[i]; scrollTo({ top: s.offsetTop, behavior: 'instant' }); y = scrollY; };
+const jump = i => { arme = false; const s = secs[i]; scrollTo({ top: s.offsetTop, behavior: 'instant' }); y = scrollY; };
+/* arrêt sur le menu des jeux : l'élan de la molette s'arrête à l'arrivée dans la salle ; il faut un nouveau geste (ou insister) pour continuer vers un jeu */
+const PAUSE = 220, INSISTE = 1400; let arme = scrollY < innerHeight, tenu = 0, roue = 0;
+const halte = () => { if (Math.abs(scrollY - tops[1]) > .5) scrollTo({ top: tops[1], behavior: 'instant' }); };
+addEventListener('wheel', e => { if (e.ctrlKey || $('dialog[open]')) return; const n = performance.now(), calme = n - roue; if (e.deltaY < 0) { tenu = roue = 0; return; } if (!e.deltaY) return; roue = n;
+  if (tenu && (n - tenu > INSISTE || (calme > PAUSE && n - tenu > 450))) tenu = 0;
+  if (tenu) { e.preventDefault(); halte(); } }, { passive: false });
+addEventListener('scroll', () => { if (scrollY < tops[1] - 8) { arme = true; return; } if (tenu && performance.now() - roue < 400) return halte(); if (!arme) return; arme = false;
+  if (performance.now() - roue < 400) { tenu = performance.now(); halte(); } }, { passive: true });
 /* d'un lieu à l'autre : un portail s'ouvre, sans rechargement */
 async function go(i) { const p = place(); if (!W || calmQ.matches || i === p.i) { jump(i); return; } await Promise.race([W.need(i), new Promise(r => setTimeout(r, 380))]);
   if (!W.has(i)) { jump(i); return; } navigator.vibrate && navigator.vibrate(12); dive = { to: i, t: performance.now(), d: 720, r0: peek && W.R > 0 && W.b === i ? W.R : 0, P: W.P && W.R > 0 ? W.P.slice() : null }; peek = null; document.body.dataset.dive = 1; setTimeout(() => delete document.body.dataset.dive, 760); }
