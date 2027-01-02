@@ -23,6 +23,7 @@ import { PRIVACY as SK_PRIVACY } from './textes/sekaiden-confidentialite.mjs';
 import { CONDITIONS as SK_CONDITIONS, GARANTIE, MEDIATEUR_ATTENTE } from './textes/sekaiden-conditions.mjs';
 import { FAQ as SK_FAQ } from './textes/sekaiden-faq.mjs';
 import { SUPPORT_UI } from './textes/support-ui.mjs';
+import { accueil } from './accueil/accueil.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(SRC, '..');
@@ -473,59 +474,6 @@ ${body}
 `;
 const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 
-/* ---------- accueil ---------- */
-const gameCard = g => g.statut === 'sorti'
-  ? `<a class="gc card" href="/${g.id}/">
-      <div class="cover">${g.soon ? `<span class="soonb ytsoon">${T('Bientôt', 'Coming soon')}</span>` : ''}${g.shots.fr[0] ? `<img class="fr-only" src="/assets/${g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy"><img class="en-only" src="/assets/${g.shots.en[0] || g.shots.fr[0]}" alt="" width="1920" height="1080" loading="lazy">` : ''}</div>
-      <div class="body">
-        <div class="hd">${g.icon ? `<img src="${g.icon}" alt="" width="52" height="52">` : ''}<div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
-        <p class="mu">${g.line}</p>
-        <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
-      </div>
-    </a>`
-  : g.page ? `<a class="gc card ${g.cls || ''}" href="/${g.id}/">
-      <div class="cover"><img src="${g.cover}" alt="" width="1600" height="900" loading="lazy"><span class="soonb">${T('Bientôt', 'Coming soon')}</span></div>
-      <div class="body">
-        <div class="hd"><img src="${g.icon}" alt="" width="52" height="52"><div><h3>${esc(g.name)}</h3><small>${g.genre}</small></div></div>
-        <p class="mu">${g.line}</p>
-        <span class="go">${T('Découvrir le jeu →', 'Discover the game →')}</span>
-      </div>
-    </a>`
-  : `<div class="gc card soon"><div class="door"></div><h3>${esc(g.name)}</h3><p class="mu">${T('Prochain jeu du studio, bientôt disponible.', 'The studio’s next game, coming soon.')}</p></div>`;
-write('index.html', page({
-  title: 'Deepfort Games · studio de jeux mobiles', desc: 'Deepfort Games, studio indépendant de jeux mobiles. Yummy Trip : un tour du monde de la cuisine en 85 restaurants.',
-  cls: 'home', on: 'accueil',
-  body: `<main class="wrap">
-  <section class="hero">
-    <img class="logo" src="/assets/logo-deepfort.webp" alt="Deepfort Games" width="640" height="504">
-    <h1>${T('Des jeux mobiles qu’on a envie de relancer.', 'Mobile games you want to play again.')}</h1>
-    <p>${T('Deepfort Games est un studio indépendant. Nous faisons des jeux simples à prendre en main, colorés et soignés jusque dans les détails.', 'Deepfort Games is an independent studio. We make games that are easy to pick up, colorful and polished down to the details.')}</p>
-    <div class="row"><a class="btn p" href="#jeux">${T('Voir nos jeux', 'See our games')}</a><a class="btn s" href="/support/">${T('Aide et contact', 'Help and contact')}</a></div>
-  </section>
-  <section class="sec" id="jeux">
-    <span class="eyebrow">${T('Nos jeux', 'Our games')}</span>
-    <h2>${T('Choisis ton aventure', 'Pick your adventure')}</h2>
-    <p class="mu">${T('Chaque jeu a sa page : présentation, captures, aide et confidentialité.', 'Each game has its own page: overview, screenshots, help and privacy.')}</p>
-    <div class="games">
-      ${GAMES.map(gameCard).join('\n      ')}
-    </div>
-  </section>
-  <section class="sec studio">
-    <div class="card"><span class="eyebrow">${T('Le studio', 'The studio')}</span><h3>${T('Petit studio, jeux soignés', 'Small studio, polished games')}</h3>
-      <p class="mu">${T('Deepfort Games est un petit studio indépendant. Chaque jeu est pensé pour des parties courtes, où chaque détail compte.', 'Deepfort Games is a small independent studio. Every game is built for short sessions, where every detail counts.')}</p></div>
-    <div class="card"><ul class="vals">
-      <li><span><b>${T('Pas de pub au début', 'No ads at the start')}</b>${T('Les premiers niveaux se jouent sans publicité.', 'The first levels are ad-free.')}</span></li>
-      <li><span><b>${T('Achats facultatifs', 'Optional purchases')}</b>${T('Les achats restent toujours facultatifs.', 'Purchases always stay optional.')}</span></li>
-      <li><span><b>${T('Jouable d’une main', 'One-handed play')}</b>${T('Des parties courtes, à lancer n’importe où.', 'Short sessions you can start anywhere.')}</span></li>
-    </ul></div>
-  </section>
-  <section class="sec">
-    <div class="card help"><div><h3>${T('Une question, un souci dans un jeu ?', 'A question or a problem in a game?')}</h3><p class="mu">${T('Les réponses aux questions fréquentes et un formulaire pour nous écrire. Nous répondons en français et en anglais.', 'Answers to common questions and a form to write to us. We answer in English and French.')}</p></div>
-      <a class="btn p" href="/support/">${T('Aide et contact', 'Help and contact')}</a></div>
-  </section>
-</main>`,
-}));
-
 /* ---------- page du studio (lien « Deepfort Games » du menu) ---------- */
 write('studio/index.html', page({
   title: 'Le studio · Deepfort Games', desc: 'Deepfort Games, studio indépendant de jeux mobiles basé à Lyon : qui nous sommes, nos jeux, comment nous joindre.',
@@ -856,6 +804,9 @@ const orgLd = filled(C.siren) ? `<script type="application/ld+json">${JSON.strin
   vatID: filled(C.tva_intra) ? C.tva_intra.replace(/\s/g, '') : undefined,
   address: { '@type': 'PostalAddress', streetAddress: '64 rue Waldeck-Rousseau', postalCode: '69006', addressLocality: 'Lyon', addressCountry: 'FR' },
 }).replace(/</g, '\\u003c')}</script>` : '';
+/* ---------- accueil (source/accueil/) ---------- */
+accueil({ OUT, SRC, C, GAMES, LANGS, SUPPORT_UI, UR, esc, fill, orgLd });
+
 write('mentions-legales/index.html', page({
   title: 'Mentions légales · Deepfort Games', desc: 'Mentions légales du site et des jeux Deepfort Games.',
   bilingual: false, extraHead: orgLd,
